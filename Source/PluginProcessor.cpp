@@ -113,6 +113,8 @@ VoiceParams RatoProcessor::snapshotParams()
     vp.lfoTarget = (int) p (id::lfoTarget)->load();
 
     vp.glideSeconds = p (id::mono)->load() > 0.5f ? glideSeconds (p (id::glide)->load()) : 0.0f;
+    vp.pitchEnvSemis = p (id::pitchEnvAmt)->load();
+    vp.pitchEnvSeconds = pitchEnvSeconds (p (id::pitchEnvDecay)->load());
     vp.velAmp    = p (id::velAmp)->load();
     vp.velCutoff = p (id::velCutoff)->load();
     vp.pitchBendSemis = pitchBendSemis;

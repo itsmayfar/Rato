@@ -111,6 +111,8 @@ void PresetManager::loadPreset (int index)
 
     setParam (id::mono,  (bool) d["mono"] ? 1.0f : 0.0f);
     setParam (id::glide, num (d["glide"], 0.0f));
+    setParam (id::pitchEnvAmt, num (d["pitchEnv"]["amount"], 0.0f));
+    setParam (id::pitchEnvDecay, num (d["pitchEnv"]["decay"], 0.2f));
 
     const auto v = d["velocity"];
     setParam (id::velAmp,    num (v["toAmp"], 0.4f));

@@ -25,6 +25,7 @@ struct VoiceParams
     int   lfoTarget = ToCutoff;
 
     float glideSeconds = 0.0f;
+    float pitchEnvSemis = 0.0f, pitchEnvSeconds = 0.05f;   // pitch drop on each note (kicks, 808s, toms)
     float velAmp = 0.4f, velCutoff = 0.2f;
     float pitchBendSemis = 0.0f;
 };
@@ -77,6 +78,7 @@ private:
     std::array<std::array<float, maxUnison>, numOscillators> phase {};
     std::array<float, numOscillators> noiseState {};
     float lfoPhase = 0.0f;
+    float pitchEnvTime = 0.0f;
 
     juce::ADSR ampEnv, filterEnv;
     Svf svf[2][2]; // [channel][stage]

@@ -1041,6 +1041,7 @@ Content::Content (RatoProcessor& p)
       glide (apvts, id::glide, "Glide"), arpOctaves (apvts, id::arpOctaves, "Octaves", true),
       velAmp (apvts, id::velAmp, "Vel > Amp"), velCutoff (apvts, id::velCutoff, "Vel > Cut", true),
       keytrack (apvts, id::fltKeytrack, "Keytrack"),
+      pitchEnvAmt (apvts, id::pitchEnvAmt, "Pitch Env"), pitchEnvDecay (apvts, id::pitchEnvDecay, "P. Decay", true),
       reverb (apvts, id::fxReverb, "Reverb"), size (apvts, id::fxSize, "Size", true),
       delay (apvts, id::fxDelay, "Delay"), chorusKnob (apvts, id::fxChorus, "Chorus", true),
       dist (apvts, id::fxDist, "Distort"), lowCut (apvts, id::fxLowCut, "Low Cut", true),
@@ -1118,7 +1119,7 @@ Content::Content (RatoProcessor& p)
              &filterDisplay, &envDisplay, &lfoDisplay, &cutoff, &reso, &drive, &fenv, &keytrack,
              &attack, &decay, &sustain, &release, &lfoRate, &lfoAmount, &lfoTarget,
              &uniVoices, &uniDetune, &uniWidth, &monoButton, &glide, &arpButton, &arpRate, &arpOctaves,
-             &velAmp, &velCutoff, &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix, &keyboard })
+             &velAmp, &velCutoff, &pitchEnvAmt, &pitchEnvDecay, &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix, &keyboard })
         addAndMakeVisible (c);
 
     keyboard.setColour (juce::MidiKeyboardComponent::whiteNoteColourId, colour::white);
@@ -1348,7 +1349,7 @@ void Content::resized()
         monoButton.setBounds (toggles.removeFromTop (26));
         arpButton.setBounds (toggles.removeFromTop (26));
         arpRate.setBounds (toggles.removeFromTop (26).reduced (0, 3).withWidth (90));
-        knobRow (inner, { &glide, &arpOctaves, &velAmp, &velCutoff });
+        knobRow (inner, { &glide, &arpOctaves, &pitchEnvAmt, &pitchEnvDecay, &velAmp, &velCutoff });
     }
     {
         auto inner = fxBounds.reduced (12, 8);

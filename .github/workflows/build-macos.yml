@@ -13,7 +13,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 60
     env:
-      VERSION: "1.3.2"
+      VERSION: "1.4.0"
     steps:
       - uses: actions/checkout@v4
 
@@ -67,9 +67,9 @@ jobs:
         run: |
           cmake --build build --config Release --target RatoSnapshot -- -quiet 2>&1 | tail -20 > logs/snapshot-build.log
           S=$(find build -name RatoSnapshot -type f -perm -u+x | head -1)
-          "$S" logs/ui-pluck.png 230
+          "$S" logs/ui-pluck.png 250
           "$S" logs/ui-emotional.png 0
-          "$S" --audio previews 230 231 232 233 234 235 236 237 2 10 18 1
+          "$S" --audio previews 230 234 238 240 242 244 246 249 535 536 541 544 547 550 554 560
           mkdir -p logs/previews
           for f in previews/*.wav; do afconvert -f m4af -d aac -b 192000 "$f" "logs/previews/$(basename "${f%.wav}").m4a"; done
           ls logs/previews

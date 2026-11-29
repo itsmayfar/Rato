@@ -12,12 +12,18 @@ static void renderPreview (RatoProcessor& proc, int index, const juce::File& dir
     proc.prepareToPlay (sr, block);
 
     const auto& preset = proc.presets.getPreset (index);
-    const bool bass = preset.category == "Bass";
+    const bool bass = preset.category == "Bass" || preset.category == "Sub Bass";
+    const bool drum = preset.category == "World";
     const bool pluck = preset.category == "Pluck" || preset.name.endsWith ("Pluck");
 
     // note events: { start seconds, length seconds, note }
     std::vector<std::tuple<double, double, int>> notes;
-    if (bass)
+    if (drum)
+    {
+        // one hit every eighth note at C4 (the natural pitch), with a softer ghost hit in between
+        for (int i = 0; i < 16; ++i) notes.push_back ({ i * 0.25, 0.2, 60 });
+    }
+    else if (bass)
     {
         const int line[] = { 48, 48, 55, 48, 51, 48, 53, 46, 48, 48, 55, 48, 51, 53, 55, 58 };
         for (int i = 0; i < 16; ++i) notes.push_back ({ i * 0.25, 0.2, line[i] });

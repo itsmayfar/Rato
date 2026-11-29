@@ -64,6 +64,7 @@ void Voice::noteOn (int midiNote, float vel, bool legato, juce::uint64 newOrder)
         noiseState.fill (0.0f);
     }
     lfoPhase = 0.0f;
+    pitchEnvTime = 0.0f;
     active = gate = true;
     ampEnv.noteOn();
     filterEnv.noteOn();
@@ -110,7 +111,13 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
     const float lfoShape  = p.lfoTarget == ToShape  ? lfo * 0.5f : 0.0f;
     const float lfoVolume = p.lfoTarget == ToVolume ? 1.0f - 0.5f * p.lfoAmount * (1.0f + std::sin (twoPi * lfoPhase)) : 1.0f;
 
-    const float baseNote = currentNote + p.pitchBendSemis + lfoPitch;
+    // pitch envelope: starts at +amount semitones and falls back to the played note
+    const float pitchEnv = std::abs (p.pitchEnvSemis) > 0.01f
+                         ? p.pitchEnvSemis * std::exp (-(pitchEnvTime + 0.5f * blockSeconds) / juce::jmax (0.001f, p.pitchEnvSeconds))
+                         : 0.0f;
+    pitchEnvTime += blockSeconds;
+
+    const float baseNote = currentNote + p.pitchBendSemis + lfoPitch + pitchEnv;
 
     // ---- prepare oscillator stacks ----
     struct StackInfo { int count = 0; float inc[maxUnison]; float gainL[maxUnison]; float gainR[maxUnison]; float shape = 0; float level = 0; int wave = 0; };

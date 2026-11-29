@@ -44,6 +44,8 @@ namespace id
     inline const juce::String arpOctaves  = "arp_octaves";
     inline const juce::String mono        = "mono";
     inline const juce::String glide       = "glide";
+    inline const juce::String pitchEnvAmt   = "pitch_env_amt";
+    inline const juce::String pitchEnvDecay = "pitch_env_decay";
     inline const juce::String velAmp      = "vel_amp";
     inline const juce::String velCutoff   = "vel_cutoff";
     inline const juce::String fxReverb    = "fx_reverb";
@@ -61,5 +63,6 @@ inline float envTimeSeconds (float x)    { return 0.001f + 6.0f * std::pow (juce
 inline float cutoffHz (float x)          { return 20.0f * std::pow (1000.0f, juce::jlimit (0.0f, 1.0f, x)); }
 inline float lfoHz (float x)             { return 0.05f * std::pow (400.0f, juce::jlimit (0.0f, 1.0f, x)); }
 inline float glideSeconds (float x)      { return 0.5f * x * x; }
+inline float pitchEnvSeconds (float x)   { return 0.002f + x * x; }
 inline float masterGain (float x)        { return 2.0f * x * x; }
 } // namespace rato

@@ -72,6 +72,11 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
 
     layout.add (std::make_unique<AudioParameterBool> (ParameterID { id::mono, version }, "Mono", false));
     unit (id::glide, "Glide", 0.0f, glideFmt);
+    layout.add (std::make_unique<AudioParameterFloat> (ParameterID { id::pitchEnvAmt, version }, "Pitch Env",
+                                                       NormalisableRange<float> (-24.0f, 48.0f, 0.1f), 0.0f,
+                                                       AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int) { return String (v, 1) + " st"; })));
+    unit (id::pitchEnvDecay, "Pitch Env Decay", 0.2f,
+          [] (float v, int) { return String (roundToInt (pitchEnvSeconds (v) * 1000.0f)) + " ms"; });
     unit (id::velAmp,    "Velocity > Amp",    0.4f);
     unit (id::velCutoff, "Velocity > Cutoff", 0.2f);
 

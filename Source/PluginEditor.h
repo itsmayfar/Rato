@@ -202,7 +202,7 @@ private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> monoAttachment, arpAttachment;
     juce::ComboBox arpRate;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> arpRateAttachment;
-    Knob glide, arpOctaves, velAmp, velCutoff, keytrack;
+    Knob glide, arpOctaves, velAmp, velCutoff, keytrack, pitchEnvAmt, pitchEnvDecay;
     Knob reverb, size, delay, chorusKnob, dist, lowCut, mix;
 
     juce::MidiKeyboardComponent keyboard;
