@@ -5,7 +5,7 @@
 //             or ask Claude to read it from the product page.
 #define RATO_GUMROAD_PRODUCT_ID "dbU6jdcBpkR_bpJov3JOTA=="
 // Public product page where people can buy RATO
-#define RATO_BUY_URL "https://gumroad.com"
+#define RATO_BUY_URL "https://mayfar.gumroad.com/l/oeilii"
 
 namespace rato::licensing
 {
