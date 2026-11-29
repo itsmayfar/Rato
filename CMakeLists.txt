@@ -72,3 +72,26 @@ target_link_libraries(RATO
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
+
+# Optional helper that renders the interface to a PNG (used by CI for design review)
+option(RATO_BUILD_SNAPSHOT "Build the UI snapshot tool" OFF)
+if(RATO_BUILD_SNAPSHOT)
+    juce_add_console_app(RatoSnapshot PRODUCT_NAME "RatoSnapshot")
+    target_sources(RatoSnapshot PRIVATE
+        tools/Snapshot.cpp
+        Source/PluginProcessor.cpp
+        Source/PluginEditor.cpp
+        Source/SynthVoice.cpp
+        Source/PresetManager.cpp)
+    target_include_directories(RatoSnapshot PRIVATE Source)
+    target_compile_definitions(RatoSnapshot PRIVATE
+        JucePlugin_Name="RATO"
+        JUCE_MODAL_LOOPS_PERMITTED=1
+        JUCE_WEB_BROWSER=0
+        JUCE_USE_CURL=0)
+    target_link_libraries(RatoSnapshot PRIVATE
+        RATOData
+        juce::juce_audio_utils
+        juce::juce_dsp
+        juce::juce_recommended_config_flags)
+endif()
