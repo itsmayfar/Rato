@@ -85,6 +85,18 @@ juce::Path wordmarkPath (const juce::Font& font, float tracking)
     return out;
 }
 
+// Letter-spaced text centred on its visible ink, so tracking never pushes it off-centre.
+void drawTrackedCentred (juce::Graphics& g, const juce::String& text, const juce::Font& font, juce::Rectangle<float> area)
+{
+    juce::GlyphArrangement ga;
+    ga.addLineOfText (font, text, 0.0f, 0.0f);
+    juce::Path p;
+    ga.createPath (p);
+    const auto b = p.getBounds();
+    p.applyTransform (juce::AffineTransform::translation (area.getCentreX() - b.getCentreX(), area.getCentreY() - b.getCentreY()));
+    g.fillPath (p);
+}
+
 juce::Font uiFont (float height, bool bold) { return juce::Font (juce::FontOptions (height, bold ? juce::Font::bold : juce::Font::plain)); }
 
 // ============================================================== look and feel
@@ -413,8 +425,8 @@ void PresetBar::paint (juce::Graphics& g)
 
     auto text = getLocalBounds().reduced (40, 5);
     g.setColour (colour::dim);
-    g.setFont (uiFont (10.0f).withExtraKerningFactor (0.15f));
-    g.drawText (shownInfo, text.removeFromTop (text.getHeight() / 2 - 2), juce::Justification::centredBottom);
+    drawTrackedCentred (g, shownInfo, uiFont (10.0f).withExtraKerningFactor (0.15f),
+                        text.removeFromTop (text.getHeight() / 2 - 2).toFloat().withTrimmedTop (4.0f));
     g.setColour (colour::white);
     g.setFont (uiFont (17.0f, true));
     g.drawFittedText (shownName, text, juce::Justification::centredTop, 1);
@@ -633,8 +645,8 @@ void Content::paint (juce::Graphics& g)
     g.setColour (colour::red);
     g.fillRoundedRectangle (badge, 6.0f);
     g.setColour (colour::white);
-    g.setFont (uiFont (11.0f, true).withExtraKerningFactor (0.08f));
-    g.drawText (juce::String (proc.presets.getNumPresets()) + " PRESETS", badge, juce::Justification::centred);
+    drawTrackedCentred (g, juce::String (proc.presets.getNumPresets()) + " PRESETS",
+                        uiFont (11.0f, true).withExtraKerningFactor (0.08f), badge);
 
     g.setColour (colour::border);
     g.drawHorizontalLine (78, 16.0f, (float) getWidth() - 16.0f);
@@ -648,21 +660,22 @@ void Content::paint (juce::Graphics& g)
     panel (g, voiceBounds, "VOICE  /  ARP");
     panel (g, fxBounds, "FX");
 
-    // footer: MADE BY + MAYFAR wordmark
-    auto f = footerBounds;
+    // footer: "MADE BY" above the MAYFAR wordmark, both centred on the window
+    const auto f = footerBounds.toFloat();
+    const float madeByH = 8.0f, gapH = 9.0f, wordH = 17.0f;
+    const float top = f.getCentreY() - (madeByH + gapH + wordH) * 0.5f;
+    const float cx = (float) getWidth() * 0.5f;
+
     g.setColour (colour::dim);
-    g.setFont (uiFont (10.0f).withExtraKerningFactor (0.4f));
-    g.drawText ("MADE BY", f.removeFromTop (14), juce::Justification::centred);
+    drawTrackedCentred (g, "MADE BY", uiFont (10.0f).withExtraKerningFactor (0.4f),
+                        { cx - 100.0f, top, 200.0f, madeByH });
 
     auto word = wordmarkPath (brandFont (40.0f), 22.0f);
     const auto wb = word.getBounds();
-    const float targetHeight = 17.0f;
-    const float scale = targetHeight / wb.getHeight();
-    const auto area = f.toFloat();
-    word.applyTransform (juce::AffineTransform::translation (-wb.getX(), -wb.getY())
+    const float scale = wordH / wb.getHeight();
+    word.applyTransform (juce::AffineTransform::translation (-wb.getCentreX(), -wb.getY())
                              .scaled (scale)
-                             .translated (area.getCentreX() - wb.getWidth() * scale * 0.5f,
-                                          area.getCentreY() - targetHeight * 0.5f));
+                             .translated (cx, top + madeByH + gapH));
     g.setColour (juce::Colour (0xffe6e6e6));
     g.fillPath (word);
 }
@@ -678,9 +691,9 @@ void Content::resized()
     };
 
     // header
-    presetBar.setBounds (380, 14, 360, 50);
-    browseButton.setBounds (760, 26, 68, 26);
-    saveButton.setBounds (836, 26, 58, 26);
+    presetBar.setBounds ((getWidth() - 360) / 2, 14, 360, 50);
+    browseButton.setBounds (presetBar.getRight() + 16, 26, 68, 26);
+    saveButton.setBounds (browseButton.getRight() + 8, 26, 58, 26);
     master.setBounds (getWidth() - margin - 70, 6, 62, 66);
 
     // oscillator row
