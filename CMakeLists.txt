@@ -53,7 +53,8 @@ target_sources(RATO PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
     Source/SynthVoice.cpp
-    Source/PresetManager.cpp)
+    Source/PresetManager.cpp
+    Source/LicenseManager.cpp)
 
 target_include_directories(RATO PRIVATE Source)
 
@@ -68,6 +69,7 @@ target_link_libraries(RATO
         RATOData
         juce::juce_audio_utils
         juce::juce_dsp
+        juce::juce_cryptography
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
@@ -82,7 +84,8 @@ if(RATO_BUILD_SNAPSHOT)
         Source/PluginProcessor.cpp
         Source/PluginEditor.cpp
         Source/SynthVoice.cpp
-        Source/PresetManager.cpp)
+        Source/PresetManager.cpp
+        Source/LicenseManager.cpp)
     target_include_directories(RatoSnapshot PRIVATE Source)
     target_compile_definitions(RatoSnapshot PRIVATE
         JucePlugin_Name="RATO"
@@ -93,5 +96,6 @@ if(RATO_BUILD_SNAPSHOT)
         RATOData
         juce::juce_audio_utils
         juce::juce_dsp
+        juce::juce_cryptography
         juce::juce_recommended_config_flags)
 endif()

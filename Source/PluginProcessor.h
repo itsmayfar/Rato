@@ -3,13 +3,15 @@
 #include "ParamLayout.h"
 #include "SynthVoice.h"
 #include "PresetManager.h"
+#include "LicenseManager.h"
 #include <juce_dsp/juce_dsp.h>
 
-class RatoProcessor : public juce::AudioProcessor
+class RatoProcessor : public juce::AudioProcessor,
+                      private juce::ChangeListener
 {
 public:
     RatoProcessor();
-    ~RatoProcessor() override = default;
+    ~RatoProcessor() override;
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override {}
@@ -36,10 +38,14 @@ public:
     void setStateInformation (const void* data, int sizeInBytes) override;
 
     juce::AudioProcessorValueTreeState apvts;
+    juce::SharedResourcePointer<rato::LicenseManager> license;
     rato::PresetManager presets;
     juce::MidiKeyboardState keyboardState;
 
 private:
+    void changeListenerCallback (juce::ChangeBroadcaster*) override;
+    int programToPreset (int program) const;
+
     // ---- voices ----
     void handleMidi (const juce::MidiMessage& m);
     void startNote (int note, float velocity);

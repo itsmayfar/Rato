@@ -19,6 +19,13 @@ public:
     explicit PresetManager (juce::AudioProcessorValueTreeState& state);
 
     int getNumPresets() const noexcept                    { return presets.size(); }
+
+    // Demo mode: only a curated set of presets can be loaded until RATO is activated.
+    void setDemoMode (bool demo) noexcept                 { demoMode = demo; }
+    bool isDemoMode() const noexcept                      { return demoMode; }
+    bool isAvailable (int index) const                    { return ! demoMode || demoPresets.contains (index); }
+    const juce::Array<int>& getDemoPresets() const noexcept { return demoPresets; }
+    int getNumAvailable() const noexcept                  { return demoMode ? demoPresets.size() : presets.size(); }
     const Preset& getPreset (int index) const             { return presets.getReference (index); }
     const juce::StringArray& getCategories() const noexcept { return categories; }
 
@@ -46,6 +53,8 @@ private:
     juce::AudioProcessorValueTreeState& apvts;
     juce::Array<Preset> presets;
     juce::StringArray categories;
+    juce::Array<int> demoPresets;
+    bool demoMode = true;
     int currentIndex = 0;
     juce::String userPresetName;
 };

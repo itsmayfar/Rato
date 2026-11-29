@@ -24,6 +24,17 @@ PresetManager::PresetManager (juce::AudioProcessorValueTreeState& state) : apvts
             categories.addIfNotAlreadyThere (preset.category);
         }
     }
+
+    // 20 demo presets spread over the main categories
+    const std::pair<const char*, int> demoPlan[] = {
+        { "Emotional House", 3 }, { "Deep House", 3 }, { "Bass", 2 }, { "EDM", 2 }, { "Pluck", 2 },
+        { "Arp", 2 }, { "Pad", 2 }, { "Lead", 1 }, { "Keys", 1 }, { "Piano", 1 }, { "Brass", 1 } };
+    for (const auto& [category, count] : demoPlan)
+    {
+        int taken = 0;
+        for (int i = 0; i < presets.size() && taken < count; ++i)
+            if (presets.getReference (i).category == category) { demoPresets.add (i); ++taken; }
+    }
 }
 
 juce::String PresetManager::getCurrentName() const
@@ -46,7 +57,7 @@ void PresetManager::setParam (const juce::String& paramId, float realValue)
 
 void PresetManager::loadPreset (int index)
 {
-    if (! juce::isPositiveAndBelow (index, presets.size()))
+    if (! juce::isPositiveAndBelow (index, presets.size()) || ! isAvailable (index))
         return;
 
     currentIndex = index;
@@ -116,8 +127,19 @@ void PresetManager::loadPreset (int index)
     if (onPresetChanged) onPresetChanged();
 }
 
-void PresetManager::next()     { loadPreset ((currentIndex + 1) % presets.size()); }
-void PresetManager::previous() { loadPreset ((currentIndex + presets.size() - 1) % presets.size()); }
+void PresetManager::next()
+{
+    if (! demoMode) { loadPreset ((currentIndex + 1) % presets.size()); return; }
+    const int pos = demoPresets.indexOf (currentIndex);
+    loadPreset (demoPresets[(pos + 1) % demoPresets.size()]);
+}
+
+void PresetManager::previous()
+{
+    if (! demoMode) { loadPreset ((currentIndex + presets.size() - 1) % presets.size()); return; }
+    const int pos = juce::jmax (0, demoPresets.indexOf (currentIndex));
+    loadPreset (demoPresets[(pos + demoPresets.size() - 1) % demoPresets.size()]);
+}
 
 juce::File PresetManager::getUserPresetFolder()
 {
@@ -133,6 +155,7 @@ juce::Array<juce::File> PresetManager::getUserPresets() const
 
 bool PresetManager::saveUserPreset (const juce::File& file)
 {
+    if (demoMode) return false;
     auto state = apvts.copyState();
     if (auto xml = state.createXml())
     {
@@ -149,6 +172,7 @@ bool PresetManager::saveUserPreset (const juce::File& file)
 
 bool PresetManager::loadUserPreset (const juce::File& file)
 {
+    if (demoMode) return false;
     if (auto xml = juce::XmlDocument::parse (file))
     {
         auto tree = juce::ValueTree::fromXml (*xml);

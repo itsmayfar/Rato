@@ -71,6 +71,29 @@ private:
     float value (const juce::String& pid) const { return state.getRawParameterValue (pid)->load(); }
 };
 
+// Full-window overlay with the license key form (or the license details once activated).
+class ActivationPanel : public juce::Component, private juce::ChangeListener
+{
+public:
+    explicit ActivationPanel (LicenseManager&);
+    ~ActivationPanel() override;
+    void paint (juce::Graphics&) override;
+    void resized() override;
+    void mouseUp (const juce::MouseEvent&) override;
+    void show (const juce::String& reasonText = {});
+
+private:
+    void changeListenerCallback (juce::ChangeBroadcaster*) override { update(); }
+    void update();
+
+    LicenseManager& license;
+    juce::TextEditor keyEditor;
+    juce::TextButton pasteButton { "Paste" }, activateButton { "Activate" }, buyButton { "Buy RATO" },
+                     closeButton { "Close" }, deactivateButton { "Deactivate this computer" };
+    juce::String reason;
+    juce::Rectangle<int> card;
+};
+
 class PresetBar : public juce::Component
 {
 public:
@@ -79,6 +102,7 @@ public:
     void mouseUp (const juce::MouseEvent&) override;
     void showMenu();
     void refresh();
+    std::function<void()> onActivateRequested;
 
 private:
     RatoProcessor& proc;
@@ -102,7 +126,7 @@ private:
     juce::AudioProcessorValueTreeState& apvts;
 
     PresetBar presetBar;
-    juce::TextButton browseButton { "Browse" }, saveButton { "Save" };
+    juce::TextButton activateButton, browseButton { "Browse" }, saveButton { "Save" };
     Knob master;
 
     struct OscSection
@@ -130,6 +154,7 @@ private:
 
     juce::MidiKeyboardComponent keyboard;
     std::unique_ptr<juce::FileChooser> chooser;
+    ActivationPanel activation;   // last, so it sits on top of everything
 
     // section bounds (computed in resized, used by paint)
     std::array<juce::Rectangle<int>, numOscillators> oscBounds;

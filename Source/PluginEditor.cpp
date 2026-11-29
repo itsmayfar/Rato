@@ -1,5 +1,6 @@
 #include "PluginEditor.h"
 #include "BinaryData.h"
+#include "LicenseConfig.h"
 
 namespace rato::ui
 {
@@ -383,6 +384,146 @@ void Display::paint (juce::Graphics& g)
     g.restoreState();
 }
 
+// ============================================================== activation panel
+
+ActivationPanel::ActivationPanel (LicenseManager& lm) : license (lm)
+{
+    keyEditor.setFont (uiFont (15.0f));
+    keyEditor.setJustification (juce::Justification::centred);
+    keyEditor.setTextToShowWhenEmpty ("Paste your license key here", colour::dim);
+    keyEditor.setColour (juce::TextEditor::backgroundColourId, colour::bg);
+    keyEditor.setColour (juce::TextEditor::outlineColourId, colour::ring);
+    keyEditor.setColour (juce::TextEditor::focusedOutlineColourId, colour::red);
+    keyEditor.setColour (juce::TextEditor::textColourId, colour::white);
+    keyEditor.setColour (juce::TextEditor::highlightColourId, colour::red.withAlpha (0.4f));
+    keyEditor.setColour (juce::CaretComponent::caretColourId, colour::red);
+    keyEditor.onReturnKey = [this] { activateButton.triggerClick(); };
+
+    pasteButton.onClick = [this] { keyEditor.setText (juce::SystemClipboard::getTextFromClipboard().trim()); };
+    activateButton.setToggleState (true, juce::dontSendNotification);   // red, primary
+    activateButton.onClick = [this]
+    {
+        if (keyEditor.getText().trim().isEmpty()) { keyEditor.grabKeyboardFocus(); return; }
+        reason.clear();
+        license.activate (keyEditor.getText());
+    };
+    buyButton.onClick = [] { juce::URL (RATO_BUY_URL).launchInDefaultBrowser(); };
+    closeButton.onClick = [this] { setVisible (false); };
+    deactivateButton.onClick = [this] { license.deactivate(); };
+
+    for (auto* c : std::initializer_list<juce::Component*> { &keyEditor, &pasteButton, &activateButton, &buyButton,
+                                                              &closeButton, &deactivateButton })
+        addAndMakeVisible (c);
+
+    license.addChangeListener (this);
+    update();
+}
+
+ActivationPanel::~ActivationPanel() { license.removeChangeListener (this); }
+
+void ActivationPanel::show (const juce::String& reasonText)
+{
+    reason = reasonText;
+    update();
+    setVisible (true);
+    toFront (false);
+    if (! license.isActivated())
+        keyEditor.grabKeyboardFocus();
+}
+
+void ActivationPanel::update()
+{
+    const bool on = license.isActivated();
+    const bool busy = license.isBusy();
+    keyEditor.setVisible (! on);
+    pasteButton.setVisible (! on);
+    activateButton.setVisible (! on);
+    buyButton.setVisible (! on);
+    deactivateButton.setVisible (on);
+    activateButton.setEnabled (! busy);
+    activateButton.setButtonText (busy ? "Checking..." : "Activate");
+    repaint();
+}
+
+void ActivationPanel::mouseUp (const juce::MouseEvent& e)
+{
+    if (! card.contains (e.getPosition()) && ! license.isBusy())
+        setVisible (false);
+}
+
+void ActivationPanel::resized()
+{
+    card = getLocalBounds().withSizeKeepingCentre (500, 300);
+    auto r = card.reduced (32, 0);
+    r.removeFromTop (118);
+    auto keyRow = r.removeFromTop (38);
+    pasteButton.setBounds (keyRow.removeFromRight (70));
+    keyRow.removeFromRight (8);
+    keyEditor.setBounds (keyRow);
+    r.removeFromTop (50);
+    auto buttons = r.removeFromTop (34);
+    const int w = (buttons.getWidth() - 2 * 10) / 3;
+    activateButton.setBounds (buttons.removeFromLeft (w));
+    buttons.removeFromLeft (10);
+    buyButton.setBounds (buttons.removeFromLeft (w));
+    buttons.removeFromLeft (10);
+    closeButton.setBounds (buttons);
+    deactivateButton.setBounds (card.getX() + 32, activateButton.getY(), 2 * w + 10, 34);
+}
+
+void ActivationPanel::paint (juce::Graphics& g)
+{
+    g.fillAll (juce::Colours::black.withAlpha (0.78f));
+
+    const auto c = card.toFloat();
+    g.setColour (colour::panel);
+    g.fillRoundedRectangle (c, 12.0f);
+    g.setColour (colour::red.withAlpha (0.8f));
+    g.drawRoundedRectangle (c.reduced (0.5f), 12.0f, 1.0f);
+
+    const bool on = license.isActivated();
+    auto r = card.reduced (32, 26);
+
+    g.setColour (colour::red);
+    g.setFont (scriptFont (38.0f));
+    g.drawText ("Rato", r.removeFromTop (44), juce::Justification::centred);
+
+    g.setColour (colour::white);
+    g.setFont (uiFont (18.0f, true));
+    g.drawText (on ? "Full version activated" : "Activate RATO", r.removeFromTop (26), juce::Justification::centred);
+
+    g.setColour (colour::text);
+    g.setFont (uiFont (13.0f));
+    if (on)
+    {
+        r.removeFromTop (14);
+        g.drawText ("All " + juce::String ("515") + " presets and preset saving are unlocked.", r.removeFromTop (20), juce::Justification::centred);
+        const auto mail = license.getEmail();
+        if (mail.isNotEmpty())
+        {
+            g.setColour (colour::dim);
+            g.drawText ("Licensed to " + mail, r.removeFromTop (20), juce::Justification::centred);
+        }
+    }
+    else
+    {
+        g.drawText (reason.isNotEmpty() ? reason : juce::String ("Enter the license key from your purchase email to unlock all 515 presets."),
+                    r.removeFromTop (22), juce::Justification::centred);
+    }
+
+    // status line under the key field
+    const auto status = license.getStatusMessage();
+    if (status.isNotEmpty())
+    {
+        const bool good = on || license.isBusy();
+        g.setColour (good ? colour::text : colour::red);
+        g.setFont (uiFont (12.0f));
+        auto statusArea = juce::Rectangle<int> (card.getX() + 20, card.getY() + 166, card.getWidth() - 40, 40);
+        if (on) statusArea = statusArea.withY (card.getY() + 190);
+        g.drawFittedText (status, statusArea, juce::Justification::centred, 2);
+    }
+}
+
 // ============================================================== preset bar
 
 PresetBar::PresetBar (RatoProcessor& p) : proc (p)
@@ -397,7 +538,13 @@ void PresetBar::refresh()
     const auto name = pm.getCurrentName();
     juce::String info = pm.getCurrentCategory().toUpperCase();
     if (pm.getUserPresetName().isEmpty())
-        info << "  -  " << juce::String (pm.getCurrentIndex() + 1).paddedLeft ('0', 3) << " / " << pm.getNumPresets();
+    {
+        if (pm.isDemoMode())
+            info << "  -  DEMO " << juce::String (pm.getDemoPresets().indexOf (pm.getCurrentIndex()) + 1).paddedLeft ('0', 2)
+                 << " / " << pm.getDemoPresets().size();
+        else
+            info << "  -  " << juce::String (pm.getCurrentIndex() + 1).paddedLeft ('0', 3) << " / " << pm.getNumPresets();
+    }
 
     if (name != shownName || info != shownInfo)
     {
@@ -445,12 +592,21 @@ void PresetBar::showMenu()
     auto& pm = proc.presets;
     juce::PopupMenu menu;
 
+    if (pm.isDemoMode())
+    {
+        menu.addSectionHeader ("DEMO  -  " + juce::String (pm.getDemoPresets().size()) + " of "
+                               + juce::String (pm.getNumPresets()) + " presets");
+        menu.addItem (20002, "Activate RATO to unlock all presets");
+        menu.addSeparator();
+    }
+
     for (const auto& category : pm.getCategories())
     {
         juce::PopupMenu sub;
         for (int i = 0; i < pm.getNumPresets(); ++i)
             if (pm.getPreset (i).category == category)
-                sub.addItem (i + 1, pm.getPreset (i).name, true, pm.getUserPresetName().isEmpty() && i == pm.getCurrentIndex());
+                sub.addItem (i + 1, pm.getPreset (i).name, pm.isAvailable (i),
+                             pm.getUserPresetName().isEmpty() && i == pm.getCurrentIndex());
         menu.addSubMenu (category, sub);
     }
 
@@ -459,7 +615,7 @@ void PresetBar::showMenu()
     for (int i = 0; i < userFiles.size(); ++i)
         user.addItem (10000 + i, userFiles[i].getFileNameWithoutExtension());
     menu.addSeparator();
-    menu.addSubMenu ("User presets", user, ! userFiles.isEmpty());
+    menu.addSubMenu ("User presets", user, ! userFiles.isEmpty() && ! pm.isDemoMode());
     menu.addItem (20001, "Open presets folder");
 
     menu.setLookAndFeel (&getLookAndFeel());
@@ -470,6 +626,11 @@ void PresetBar::showMenu()
         if (safe == nullptr || result == 0) return;
         auto& presets = safe->proc.presets;
 
+        if (result == 20002)
+        {
+            if (safe->onActivateRequested) safe->onActivateRequested();
+            return;
+        }
         if (result >= 20001)
         {
             auto folder = presets.getUserPresetFolder();
@@ -507,9 +668,13 @@ Content::Content (RatoProcessor& p)
       delay (apvts, id::fxDelay, "Delay"), chorusKnob (apvts, id::fxChorus, "Chorus", true),
       dist (apvts, id::fxDist, "Distort"), lowCut (apvts, id::fxLowCut, "Low Cut", true),
       mix (apvts, id::fxMix, "Mix"),
-      keyboard (p.keyboardState, juce::MidiKeyboardComponent::horizontalKeyboard)
+      keyboard (p.keyboardState, juce::MidiKeyboardComponent::horizontalKeyboard),
+      activation (*p.license)
 {
     addAndMakeVisible (presetBar);
+    addAndMakeVisible (activateButton);
+    activateButton.onClick = [this] { activation.show(); };
+    presetBar.onActivateRequested = [this] { activation.show(); };
     addAndMakeVisible (browseButton);
     addAndMakeVisible (saveButton);
     addAndMakeVisible (master);
@@ -576,11 +741,17 @@ Content::Content (RatoProcessor& p)
     keyboard.setOctaveForMiddleC (5);   // same note names as FL Studio (middle C = C5)
 
     setSize (baseWidth, baseHeight);
+    addChildComponent (activation);
+    proc.license->recheckIfDue();
     startTimerHz (30);
 }
 
 void Content::timerCallback()
 {
+    const bool licensed = proc.license->isActivated();
+    activateButton.setButtonText (licensed ? "ACTIVATED" : "ACTIVATE");
+    activateButton.setToggleState (! licensed, juce::dontSendNotification);   // red while in demo
+
     presetBar.refresh();
     const int mode = (int) apvts.getRawParameterValue (id::fltMode)->load();
     for (int i = 0; i < 3; ++i)
@@ -599,6 +770,12 @@ void Content::timerCallback()
 
 void Content::savePreset()
 {
+    if (proc.presets.isDemoMode())
+    {
+        activation.show ("Saving your own presets is part of the full version.");
+        return;
+    }
+
     auto folder = PresetManager::getUserPresetFolder();
     folder.createDirectory();
     chooser = std::make_unique<juce::FileChooser> ("Save RATO preset",
@@ -640,13 +817,6 @@ void Content::paint (juce::Graphics& g)
         g.setFont (scriptFont (52.0f));
         g.drawText ("Rato", 26, 0, 170, 74, juce::Justification::centredLeft);
     }
-
-    auto badge = juce::Rectangle<float> (176.0f, 26.0f, 118.0f, 26.0f);
-    g.setColour (colour::red);
-    g.fillRoundedRectangle (badge, 6.0f);
-    g.setColour (colour::white);
-    drawTrackedCentred (g, juce::String (proc.presets.getNumPresets()) + " PRESETS",
-                        uiFont (11.0f, true).withExtraKerningFactor (0.08f), badge);
 
     g.setColour (colour::border);
     g.drawHorizontalLine (78, 16.0f, (float) getWidth() - 16.0f);
@@ -691,6 +861,8 @@ void Content::resized()
     };
 
     // header
+    activation.setBounds (getLocalBounds());
+    activateButton.setBounds (176, 26, 118, 26);
     presetBar.setBounds ((getWidth() - 360) / 2, 14, 360, 50);
     browseButton.setBounds (presetBar.getRight() + 16, 26, 68, 26);
     saveButton.setBounds (browseButton.getRight() + 8, 26, 58, 26);

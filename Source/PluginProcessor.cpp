@@ -22,7 +22,26 @@ RatoProcessor::RatoProcessor()
         oscPtrs[(size_t) i] = { p (id::osc (i, "wave")), p (id::osc (i, "pitch")), p (id::osc (i, "fine")),
                                 p (id::osc (i, "shape")), p (id::osc (i, "level")) };
 
+    presets.setDemoMode (! license->isActivated());
+    license->addChangeListener (this);
     presets.loadPreset (0);
+}
+
+RatoProcessor::~RatoProcessor()
+{
+    license->removeChangeListener (this);
+}
+
+void RatoProcessor::changeListenerCallback (juce::ChangeBroadcaster*)
+{
+    const bool demo = ! license->isActivated();
+    if (demo == presets.isDemoMode())
+        return;
+
+    presets.setDemoMode (demo);
+    if (demo && ! presets.isAvailable (presets.getCurrentIndex()))
+        presets.loadPreset (presets.getDemoPresets().getFirst());
+    updateHostDisplay (ChangeDetails().withProgramChanged (true));
 }
 
 bool RatoProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
@@ -450,11 +469,26 @@ void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBu
 
 // ------------------------------------------------------------------ programs & state
 
-int RatoProcessor::getNumPrograms()                         { return juce::jmax (1, presets.getNumPresets()); }
-int RatoProcessor::getCurrentProgram()                      { return presets.getCurrentIndex(); }
-void RatoProcessor::setCurrentProgram (int index)           { presets.loadPreset (index); }
-const juce::String RatoProcessor::getProgramName (int index)
+// The host's program list shows only what this copy may load: 20 demo presets, or all of them once activated.
+int RatoProcessor::programToPreset (int program) const
 {
+    if (! presets.isDemoMode()) return program;
+    return juce::isPositiveAndBelow (program, presets.getDemoPresets().size()) ? presets.getDemoPresets()[program] : -1;
+}
+
+int RatoProcessor::getNumPrograms()  { return juce::jmax (1, presets.getNumAvailable()); }
+
+int RatoProcessor::getCurrentProgram()
+{
+    const int index = presets.getCurrentIndex();
+    return presets.isDemoMode() ? juce::jmax (0, presets.getDemoPresets().indexOf (index)) : index;
+}
+
+void RatoProcessor::setCurrentProgram (int program) { presets.loadPreset (programToPreset (program)); }
+
+const juce::String RatoProcessor::getProgramName (int program)
+{
+    const int index = programToPreset (program);
     return juce::isPositiveAndBelow (index, presets.getNumPresets()) ? presets.getPreset (index).name : juce::String ("Init");
 }
 

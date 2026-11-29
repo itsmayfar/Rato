@@ -67,7 +67,7 @@ jobs:
         run: |
           cmake --build build --config Release --target RatoSnapshot -- -quiet 2>&1 | tail -20 > logs/snapshot-build.log
           S=$(find build -name RatoSnapshot -type f -perm -u+x | head -1)
-          "$S" logs/ui-pluck.png 275
+          "$S" logs/ui-pluck.png 230
           "$S" logs/ui-emotional.png 0
 
       - name: Build installer
