@@ -96,6 +96,7 @@ VoiceParams RatoProcessor::snapshotParams()
     vp.uniWidth  = p (id::uniWidth)->load();
 
     vp.fltMode   = (int) p (id::fltMode)->load();
+    vp.filterOn  = p (id::fltOn)->load() > 0.5f;
     vp.cutoff    = cutoffSmoothed.getCurrentValue();
     vp.reso      = p (id::fltReso)->load();
     vp.drive     = p (id::fltDrive)->load();

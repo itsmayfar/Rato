@@ -16,6 +16,7 @@ struct VoiceParams
     float uniDetune = 0.0f, uniWidth = 0.0f;
 
     int   fltMode = LP24;
+    bool  filterOn = true;
     float cutoff = 0.7f, reso = 0.2f, drive = 0.0f, envAmount = 0.0f, keytrack = 0.5f;
 
     float attack = 0.01f, decay = 0.3f, sustain = 0.7f, release = 0.3f; // seconds / level
@@ -71,6 +72,7 @@ private:
     juce::uint64 order = 0;
 
     float currentNote = 60.0f, targetNote = 60.0f;
+    float filterMix = 1.0f;   // 1 = filtered, 0 = filter bypassed
 
     std::array<std::array<float, maxUnison>, numOscillators> phase {};
     std::array<float, numOscillators> noiseState {};

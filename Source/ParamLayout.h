@@ -55,6 +55,7 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
     unit (id::fltDrive,    "Drive",           0.1f);
     unit (id::fltEnv,      "Filter Env",      0.3f);
     unit (id::fltKeytrack, "Keytrack",        0.5f);
+    layout.add (std::make_unique<AudioParameterBool> (ParameterID { id::fltOn, version }, "Filter On", true));
 
     unit (id::attack,  "Attack",  0.05f, seconds);
     unit (id::decay,   "Decay",   0.4f, seconds);

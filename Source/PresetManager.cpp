@@ -89,6 +89,7 @@ void PresetManager::loadPreset (int index)
     setParam (id::fltDrive,    num (f["drive"], 0.0f));
     setParam (id::fltEnv,      num (f["envAmount"], 0.3f));
     setParam (id::fltKeytrack, num (f["keytrack"], 0.5f));
+    setParam (id::fltOn, f.hasProperty ("enabled") ? ((bool) f["enabled"] ? 1.0f : 0.0f) : 1.0f);
 
     const auto e = d["ampEnvelope"];
     setParam (id::attack,  num (e["attack"], 0.05f));

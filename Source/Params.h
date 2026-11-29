@@ -31,6 +31,7 @@ namespace id
     inline const juce::String fltDrive    = "flt_drive";
     inline const juce::String fltEnv      = "flt_env";
     inline const juce::String fltKeytrack = "flt_keytrack";
+    inline const juce::String fltOn       = "flt_on";
     inline const juce::String attack      = "env_attack";
     inline const juce::String decay       = "env_decay";
     inline const juce::String sustain     = "env_sustain";

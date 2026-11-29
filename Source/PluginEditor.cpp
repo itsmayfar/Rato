@@ -629,6 +629,7 @@ void Spectrum::setParam (const juce::String& pid, float normalised)
 
 void Spectrum::mouseDown (const juce::MouseEvent& e)
 {
+    if (proc.apvts.getRawParameterValue (id::fltOn)->load() < 0.5f) return;
     dragging = true;
     for (auto* pid : { &id::fltCutoff, &id::fltReso })
         if (auto* param = proc.apvts.getParameter (*pid)) param->beginChangeGesture();
@@ -638,6 +639,7 @@ void Spectrum::mouseDown (const juce::MouseEvent& e)
 
 void Spectrum::mouseDrag (const juce::MouseEvent& e)
 {
+    if (! dragging) return;
     // cutoff follows the mouse; the analyser axis maps 1:1 to the cutoff knob's frequency
     const float hz = hzForX ((float) e.x);
     setParam (id::fltCutoff, std::log (hz / 20.0f) / std::log (1000.0f));
@@ -647,6 +649,7 @@ void Spectrum::mouseDrag (const juce::MouseEvent& e)
 
 void Spectrum::mouseUp (const juce::MouseEvent&)
 {
+    if (! dragging) return;   // the drag never started (filter off)
     dragging = false;
     for (auto* pid : { &id::fltCutoff, &id::fltReso })
         if (auto* param = proc.apvts.getParameter (*pid)) param->endChangeGesture();
@@ -774,6 +777,14 @@ void Spectrum::paint (juce::Graphics& g)
             g.setColour (colour::white.withAlpha (0.85f));
             g.fillRect (x, area.getBottom() - p * area.getHeight() - 2.0f, barW, 1.5f);
         }
+    }
+
+    if (proc.apvts.getRawParameterValue (id::fltOn)->load() < 0.5f)
+    {
+        g.setColour (colour::dim);
+        g.setFont (uiFont (10.0f, true));
+        g.drawText ("FILTER OFF", juce::Rectangle<float> (area.getRight() - 90.0f, area.getY(), 90.0f, 14.0f), juce::Justification::centredRight);
+        return;
     }
 
     // ---- filter curve overlay: shows exactly what the Cutoff / Reso knobs do ----
@@ -981,13 +992,16 @@ Content::Content (RatoProcessor& p)
     addAndMakeVisible (analyserCutoff);
     addAndMakeVisible (analyserSwitch);
     {
-        const bool on = (bool) apvts.state.getProperty ("analyzerOn", true);
-        analyserSwitch.setOn (on, false);
-        spectrum.setActive (on);
+        analyserSwitch.setOn (apvts.getRawParameterValue (id::fltOn)->load() > 0.5f, false);
         analyserSwitch.onChange = [this] (bool isOn)
         {
-            spectrum.setActive (isOn);
-            apvts.state.setProperty ("analyzerOn", isOn, nullptr);   // remembered with the project
+            // OFF = the filter is bypassed, as if it were not used at all; ON restores the preset's cutoff
+            if (auto* param = apvts.getParameter (id::fltOn))
+            {
+                param->beginChangeGesture();
+                param->setValueNotifyingHost (isOn ? 1.0f : 0.0f);
+                param->endChangeGesture();
+            }
         };
     }
     addAndMakeVisible (activateButton);
@@ -1066,6 +1080,13 @@ Content::Content (RatoProcessor& p)
 
 void Content::timerCallback()
 {
+    const bool filterOn = apvts.getRawParameterValue (id::fltOn)->load() > 0.5f;
+    if (analyserSwitch.isOn() != filterOn) analyserSwitch.setOn (filterOn, true);
+    for (juce::Component* c : std::initializer_list<juce::Component*> { &analyserCutoff, &cutoff, &reso, &drive, &fenv, &keytrack,
+                                                                         &filterButtons[0], &filterButtons[1], &filterButtons[2] })
+        c->setEnabled (filterOn);
+    filterDisplay.setAlpha (filterOn ? 1.0f : 0.35f);
+
     const bool licensed = proc.license->isActivated();
     activateButton.setButtonText (licensed ? "ACTIVATED" : "ACTIVATE");
     activateButton.setToggleState (! licensed, juce::dontSendNotification);   // red while in demo
@@ -1144,7 +1165,7 @@ void Content::paint (juce::Graphics& g)
     g.setColour (colour::border);
     g.drawVerticalLine (analyserControls.getX(), (float) spectrumBounds.getY() + 10.0f, (float) spectrumBounds.getBottom() - 10.0f);
     g.setColour (colour::dim);
-    drawTrackedCentred (g, "ANALYZER", uiFont (9.0f).withExtraKerningFactor (0.25f),
+    drawTrackedCentred (g, "FILTER", uiFont (9.0f).withExtraKerningFactor (0.25f),
                         juce::Rectangle<float> ((float) analyserControls.getX() + 8.0f, (float) analyserSwitch.getY(),
                                                 (float) (analyserSwitch.getX() - analyserControls.getX() - 12), (float) analyserSwitch.getHeight()));
 

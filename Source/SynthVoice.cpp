@@ -169,6 +169,8 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
     const float maxFc = 0.45f * fs;
 
     float g = 0.0f;
+    const float mixStep = 1.0f / (0.01f * fs);
+    constexpr float bypassGain = 0.62f;
 
     for (int i = 0; i < numSamples; ++i)
     {
@@ -247,13 +249,27 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
         float in[2] = { std::tanh (l * driveGain) * driveComp, std::tanh (r * driveGain) * driveComp };
         float out[2];
 
-        for (int c = 0; c < 2; ++c)
+        // Filter on/off crossfades over ~10 ms (no click). When off, the oscillators pass
+        // straight through, level-matched (-4 dB) so switching does not jump in loudness.
+        filterMix += juce::jlimit (-mixStep, mixStep, (p.filterOn ? 1.0f : 0.0f) - filterMix);
+        out[0] = out[1] = 0.0f;
+        if (filterMix > 0.0f)
         {
-            float lp, bp, hp;
-            svf[c][0].process (in[c], g, k1, lp, bp, hp);
-            if (p.fltMode == LP24)      { float lp2, bp2, hp2; svf[c][1].process (lp, g, k2, lp2, bp2, hp2); out[c] = lp2; }
-            else if (p.fltMode == HP)   { float lp2, bp2, hp2; svf[c][1].process (hp, g, k2, lp2, bp2, hp2); out[c] = hp2; }
-            else                        { out[c] = bp * k1; }
+            for (int c = 0; c < 2; ++c)
+            {
+                float lp, bp, hp, o;
+                svf[c][0].process (in[c], g, k1, lp, bp, hp);
+                if (p.fltMode == LP24)      { float lp2, bp2, hp2; svf[c][1].process (lp, g, k2, lp2, bp2, hp2); o = lp2; }
+                else if (p.fltMode == HP)   { float lp2, bp2, hp2; svf[c][1].process (hp, g, k2, lp2, bp2, hp2); o = hp2; }
+                else                        { o = bp * k1; }
+                out[c] = o * filterMix;
+            }
+        }
+        if (filterMix < 1.0f)
+        {
+            const float dry = (1.0f - filterMix) * bypassGain;
+            out[0] += l * dry;
+            out[1] += r * dry;
         }
 
         const float amp = ampEnv.getNextSample() * voiceGain;
