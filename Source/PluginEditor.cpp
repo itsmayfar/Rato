@@ -643,7 +643,7 @@ void Spectrum::timerCallback()
         // gentle tilt so highs read like a mixing analyser (+3 dB per octave)
         const float tilt = 3.0f * std::log2 (juce::jmax (30.0f, 0.5f * (f0 + f1)) / 1000.0f);
         const float db = juce::Decibels::gainToDecibels (mag * norm, -100.0f) + tilt;
-        const float target = juce::jlimit (0.0f, 1.0f, (db + 66.0f) / 66.0f);
+        const float target = juce::jlimit (0.0f, 1.0f, (db + 60.0f) / 54.0f);   // -60 dB floor, top at -6 dB
 
         auto& level = levels[(size_t) b];
         const float next = target > level ? level + (target - level) * 0.6f : juce::jmax (target, level - 0.025f);
@@ -696,7 +696,7 @@ void Spectrum::paint (juce::Graphics& g)
             g.fillRoundedRectangle (x, area.getBottom() - h, barW, h, 1.5f);
         }
         const float p = peaks[(size_t) b];
-        if (p > 0.01f)
+        if (p > 0.12f)   // no peak caps on the noise floor
         {
             g.setColour (colour::white.withAlpha (0.85f));
             g.fillRect (x, area.getBottom() - p * area.getHeight() - 2.0f, barW, 1.5f);
