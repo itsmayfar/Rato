@@ -539,8 +539,69 @@ void ActivationPanel::paint (juce::Graphics& g)
 
 Spectrum::Spectrum (RatoProcessor& p) : proc (p)
 {
-    setInterceptsMouseClicks (false, false);
+    setMouseCursor (juce::MouseCursor::LeftRightResizeCursor);
     startTimerHz (60);
+}
+
+juce::Rectangle<float> Spectrum::plotArea() const
+{
+    auto area = getLocalBounds().toFloat().reduced (14.0f, 10.0f);
+    area.removeFromBottom (12.0f);
+    return area;
+}
+
+float Spectrum::xForHz (float hz) const
+{
+    const auto a = plotArea();
+    return a.getX() + a.getWidth() * std::log (juce::jlimit (30.0f, 18000.0f, hz) / 30.0f) / std::log (18000.0f / 30.0f);
+}
+
+float Spectrum::hzForX (float x) const
+{
+    const auto a = plotArea();
+    return 30.0f * std::pow (18000.0f / 30.0f, juce::jlimit (0.0f, 1.0f, (x - a.getX()) / a.getWidth()));
+}
+
+void Spectrum::setParam (const juce::String& pid, float normalised)
+{
+    if (auto* param = proc.apvts.getParameter (pid))
+        param->setValueNotifyingHost (juce::jlimit (0.0f, 1.0f, normalised));
+}
+
+void Spectrum::mouseDown (const juce::MouseEvent& e)
+{
+    dragging = true;
+    for (auto* pid : { &id::fltCutoff, &id::fltReso })
+        if (auto* param = proc.apvts.getParameter (*pid)) param->beginChangeGesture();
+    dragStartReso = proc.apvts.getRawParameterValue (id::fltReso)->load();
+    mouseDrag (e);
+}
+
+void Spectrum::mouseDrag (const juce::MouseEvent& e)
+{
+    // cutoff follows the mouse; the analyser axis maps 1:1 to the cutoff knob's frequency
+    const float hz = hzForX ((float) e.x);
+    setParam (id::fltCutoff, std::log (hz / 20.0f) / std::log (1000.0f));
+    setParam (id::fltReso, dragStartReso - (float) e.getDistanceFromDragStartY() / 120.0f);
+    repaint();
+}
+
+void Spectrum::mouseUp (const juce::MouseEvent&)
+{
+    dragging = false;
+    for (auto* pid : { &id::fltCutoff, &id::fltReso })
+        if (auto* param = proc.apvts.getParameter (*pid)) param->endChangeGesture();
+}
+
+void Spectrum::mouseDoubleClick (const juce::MouseEvent&)
+{
+    for (auto* pid : { &id::fltCutoff, &id::fltReso })
+        if (auto* param = proc.apvts.getParameter (*pid))
+        {
+            param->beginChangeGesture();
+            param->setValueNotifyingHost (param->getDefaultValue());
+            param->endChangeGesture();
+        }
 }
 
 void Spectrum::timerCallback()
@@ -596,7 +657,8 @@ void Spectrum::timerCallback()
         if (peak > 0.001f) changed = true;
     }
 
-    if (changed) repaint();
+    juce::ignoreUnused (changed);
+    repaint();
 }
 
 void Spectrum::paint (juce::Graphics& g)
@@ -607,12 +669,8 @@ void Spectrum::paint (juce::Graphics& g)
     g.setColour (colour::border);
     g.drawRoundedRectangle (r.reduced (0.5f), 8.0f, 1.0f);
 
-    auto area = r.reduced (14.0f, 10.0f);
-    area.removeFromBottom (12.0f);
-
-    // frequency grid
-    const float logSpan = std::log (18000.0f / 30.0f);
-    auto xFor = [&] (float hz) { return area.getX() + area.getWidth() * std::log (hz / 30.0f) / logSpan; };
+    const auto area = plotArea();
+    auto xFor = [this] (float hz) { return xForHz (hz); };
     g.setFont (uiFont (9.0f));
     for (auto [hz, label] : { std::pair<float, const char*> { 100.0f, "100" }, { 1000.0f, "1k" }, { 10000.0f, "10k" } })
     {
@@ -644,6 +702,56 @@ void Spectrum::paint (juce::Graphics& g)
             g.fillRect (x, area.getBottom() - p * area.getHeight() - 2.0f, barW, 1.5f);
         }
     }
+
+    // ---- filter curve overlay: shows exactly what the Cutoff / Reso knobs do ----
+    auto value = [this] (const juce::String& pid) { return proc.apvts.getRawParameterValue (pid)->load(); };
+    const int mode = (int) value (id::fltMode);
+    const float fc = cutoffHz (value (id::fltCutoff));
+    const float reso = value (id::fltReso);
+    const float q = 1.0f / juce::jmax (0.06f, 2.0f - 1.94f * reso);
+
+    juce::Path curve;
+    const int points = 160;
+    for (int i = 0; i <= points; ++i)
+    {
+        const float x = area.getX() + area.getWidth() * (float) i / (float) points;
+        const float f = hzForX (x);
+        const float w = f / fc;
+        const float den = std::sqrt ((1.0f - w * w) * (1.0f - w * w) + (w / q) * (w / q));
+        const float den2 = std::sqrt ((1.0f - w * w) * (1.0f - w * w) + 2.0f * w * w);
+        float mag;
+        if (mode == LP24)    mag = (1.0f / den) * (1.0f / den2);
+        else if (mode == HP) mag = (w * w / den) * (w * w / den2);
+        else                 mag = (w / q) / den * (2.0f - 1.94f * reso);
+        const float db = juce::jlimit (-48.0f, 18.0f, juce::Decibels::gainToDecibels (mag, -100.0f));
+        const float y = area.getY() + area.getHeight() * (1.0f - (db + 48.0f) / 66.0f);
+        if (i == 0) curve.startNewSubPath (x, y); else curve.lineTo (x, y);
+    }
+
+    juce::Path fill (curve);
+    fill.lineTo (area.getRight(), area.getBottom());
+    fill.lineTo (area.getX(), area.getBottom());
+    fill.closeSubPath();
+    g.setColour (colour::white.withAlpha (0.05f));
+    g.fillPath (fill);
+    g.setColour (colour::white.withAlpha (dragging || isMouseOver() ? 0.95f : 0.7f));
+    g.strokePath (curve, juce::PathStrokeType (1.5f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+
+    // cutoff handle + readout
+    const float cx = xForHz (fc);
+    g.setColour (colour::red.withAlpha (0.5f));
+    g.drawVerticalLine ((int) cx, area.getY(), area.getBottom());
+    const float cy = juce::jlimit (area.getY() + 5.0f, area.getBottom() - 5.0f, area.getY() + area.getHeight() * (1.0f - 48.0f / 66.0f));
+    g.setColour (colour::red);
+    g.fillEllipse (cx - 5.0f, cy - 5.0f, 10.0f, 10.0f);
+    g.setColour (colour::white);
+    g.drawEllipse (cx - 5.0f, cy - 5.0f, 10.0f, 10.0f, 1.2f);
+
+    const auto hzText = fc < 1000.0f ? juce::String (juce::roundToInt (fc)) + " Hz" : juce::String (fc / 1000.0f, 1) + " kHz";
+    g.setFont (uiFont (11.0f, true));
+    const float tx = cx > area.getRight() - 70.0f ? cx - 66.0f : cx + 8.0f;
+    g.drawText ("CUTOFF  " + hzText, juce::Rectangle<float> (tx, area.getY(), 120.0f, 14.0f),
+                cx > area.getRight() - 70.0f ? juce::Justification::centredRight : juce::Justification::centredLeft);
 }
 
 // ============================================================== preset bar

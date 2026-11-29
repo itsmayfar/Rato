@@ -100,9 +100,19 @@ class Spectrum : public juce::Component, private juce::Timer
 public:
     explicit Spectrum (RatoProcessor&);
     void paint (juce::Graphics&) override;
+    void mouseDown (const juce::MouseEvent&) override;
+    void mouseDrag (const juce::MouseEvent&) override;
+    void mouseUp (const juce::MouseEvent&) override;
+    void mouseDoubleClick (const juce::MouseEvent&) override;
 
 private:
     void timerCallback() override;
+    juce::Rectangle<float> plotArea() const;
+    float xForHz (float hz) const;
+    float hzForX (float x) const;
+    void setParam (const juce::String& pid, float normalised);
+    float dragStartReso = 0.0f;
+    bool dragging = false;
 
     static constexpr int fftOrder = 11, fftSize = 1 << fftOrder, numBars = 96;
     RatoProcessor& proc;
