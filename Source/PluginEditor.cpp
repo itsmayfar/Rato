@@ -535,6 +535,45 @@ void ActivationPanel::paint (juce::Graphics& g)
     }
 }
 
+// ============================================================== toggle switch
+
+void ToggleSwitch::setOn (bool shouldBeOn, bool animate)
+{
+    on = shouldBeOn;
+    if (animate) startTimerHz (60);
+    else { position = on ? 1.0f : 0.0f; repaint(); }
+}
+
+void ToggleSwitch::mouseUp (const juce::MouseEvent& e)
+{
+    if (! getLocalBounds().contains (e.getPosition())) return;
+    setOn (! on, true);
+    if (onChange) onChange (on);
+}
+
+void ToggleSwitch::timerCallback()
+{
+    const float target = on ? 1.0f : 0.0f;
+    position += (target - position) * 0.35f;
+    if (std::abs (target - position) < 0.01f) { position = target; stopTimer(); }
+    repaint();
+}
+
+void ToggleSwitch::paint (juce::Graphics& g)
+{
+    const auto r = getLocalBounds().toFloat().reduced (1.0f);
+    const float h = r.getHeight();
+    g.setColour (colour::ring.interpolatedWith (colour::red, position));
+    g.fillRoundedRectangle (r, h * 0.5f);
+
+    const float d = h - 4.0f;
+    const float x = r.getX() + 2.0f + position * (r.getWidth() - d - 4.0f);
+    g.setColour (juce::Colours::black.withAlpha (0.25f));
+    g.fillEllipse (x, r.getY() + 3.0f, d, d);
+    g.setColour (colour::white);
+    g.fillEllipse (x, r.getY() + 2.0f, d, d);
+}
+
 // ============================================================== spectrum
 
 Spectrum::Spectrum (RatoProcessor& p) : proc (p)
@@ -606,6 +645,13 @@ void Spectrum::mouseDoubleClick (const juce::MouseEvent&)
 
 void Spectrum::timerCallback()
 {
+    if (! active)
+    {
+        while (proc.pullScopeSamples (incoming.data(), (int) incoming.size()) > 0) {}   // keep the queue fresh
+        repaint();   // filter curve still follows the knobs
+        return;
+    }
+
     // append new output samples to the analysis history
     for (;;)
     {
@@ -661,14 +707,15 @@ void Spectrum::timerCallback()
     repaint();
 }
 
+void Spectrum::setActive (bool shouldBeActive)
+{
+    active = shouldBeActive;
+    if (! active) { levels.fill (0.0f); peaks.fill (0.0f); history.fill (0.0f); }
+    repaint();
+}
+
 void Spectrum::paint (juce::Graphics& g)
 {
-    const auto r = getLocalBounds().toFloat();
-    g.setColour (colour::panel);
-    g.fillRoundedRectangle (r, 8.0f);
-    g.setColour (colour::border);
-    g.drawRoundedRectangle (r.reduced (0.5f), 8.0f, 1.0f);
-
     const auto area = plotArea();
     auto xFor = [this] (float hz) { return xForHz (hz); };
     g.setFont (uiFont (9.0f));
@@ -686,7 +733,13 @@ void Spectrum::paint (juce::Graphics& g)
     const juce::ColourGradient grad (colour::red.brighter (0.15f), area.getX(), area.getY(),
                                      colour::red.darker (0.9f), area.getX(), area.getBottom(), false);
 
-    for (int b = 0; b < numBars; ++b)
+    if (! active)
+    {
+        g.setColour (colour::dim);
+        drawTrackedCentred (g, "ANALYZER OFF", uiFont (11.0f).withExtraKerningFactor (0.3f), area);
+    }
+
+    for (int b = 0; active && b < numBars; ++b)
     {
         const float x = area.getX() + (float) b * slot + 1.0f;
         const float h = levels[(size_t) b] * area.getHeight();
@@ -882,6 +935,7 @@ Content::Content (RatoProcessor& p)
     : proc (p), apvts (p.apvts), presetBar (p),
       master (apvts, id::master, "Master"),
       spectrum (p),
+      analyserCutoff (apvts, id::fltCutoff, "Cutoff"),
       filterDisplay (apvts, Display::Kind::Filter),
       envDisplay (apvts, Display::Kind::Envelope),
       lfoDisplay (apvts, Display::Kind::Lfo),
@@ -904,6 +958,18 @@ Content::Content (RatoProcessor& p)
 {
     addAndMakeVisible (presetBar);
     addAndMakeVisible (spectrum);
+    addAndMakeVisible (analyserCutoff);
+    addAndMakeVisible (analyserSwitch);
+    {
+        const bool on = (bool) apvts.state.getProperty ("analyzerOn", true);
+        analyserSwitch.setOn (on, false);
+        spectrum.setActive (on);
+        analyserSwitch.onChange = [this] (bool isOn)
+        {
+            spectrum.setActive (isOn);
+            apvts.state.setProperty ("analyzerOn", isOn, nullptr);   // remembered with the project
+        };
+    }
     addAndMakeVisible (activateButton);
     activateButton.onClick = [this] { activation.show(); };
     presetBar.onActivateRequested = [this] { activation.show(); };
@@ -1053,6 +1119,15 @@ void Content::paint (juce::Graphics& g)
     g.setColour (colour::border);
     g.drawHorizontalLine (78, 16.0f, (float) getWidth() - 16.0f);
 
+    // analyser panel with its cutoff knob and on/off switch on the right
+    panel (g, spectrumBounds, {});
+    g.setColour (colour::border);
+    g.drawVerticalLine (analyserControls.getX(), (float) spectrumBounds.getY() + 10.0f, (float) spectrumBounds.getBottom() - 10.0f);
+    g.setColour (colour::dim);
+    drawTrackedCentred (g, "ANALYZER", uiFont (9.0f).withExtraKerningFactor (0.25f),
+                        juce::Rectangle<float> ((float) analyserControls.getX() + 8.0f, (float) analyserSwitch.getY(),
+                                                (float) (analyserSwitch.getX() - analyserControls.getX() - 12), (float) analyserSwitch.getHeight()));
+
     for (int i = 0; i < numOscillators; ++i)
         panel (g, oscBounds[(size_t) i], "OSC " + juce::String (i + 1));
     panel (g, filterBounds, "FILTER");
@@ -1094,7 +1169,17 @@ void Content::resized()
 
     // header
     activation.setBounds (getLocalBounds());
-    spectrum.setBounds (margin, 90, getWidth() - 2 * margin, 66);
+    spectrumBounds = { margin, 90, getWidth() - 2 * margin, 92 };
+    {
+        auto r = spectrumBounds;
+        analyserControls = r.removeFromRight (124);
+        spectrum.setBounds (r);
+        auto c = analyserControls.reduced (8, 6);
+        analyserCutoff.setBounds (c.removeFromTop (60).withSizeKeepingCentre (62, 60));
+        c.removeFromTop (2);
+        auto row = c.removeFromTop (16);
+        analyserSwitch.setBounds (row.removeFromRight (30).translated (-6, 0));
+    }
     activateButton.setBounds (176, 26, 118, 26);
     presetBar.setBounds ((getWidth() - 360) / 2, 14, 360, 50);
     browseButton.setBounds (presetBar.getRight() + 16, 26, 68, 26);
@@ -1105,7 +1190,7 @@ void Content::resized()
     const int oscW = (getWidth() - 2 * margin - 3 * gap) / 4;
     for (int i = 0; i < numOscillators; ++i)
     {
-        auto r = juce::Rectangle<int> (margin + i * (oscW + gap), 168, oscW, 156);
+        auto r = juce::Rectangle<int> (margin + i * (oscW + gap), 194, oscW, 156);
         oscBounds[(size_t) i] = r;
         auto& o = oscs[(size_t) i];
         auto inner = r.reduced (12, 8);
@@ -1117,7 +1202,7 @@ void Content::resized()
 
     // second row
     int x = margin;
-    const int rowY = 336, rowH = 156;
+    const int rowY = 362, rowH = 156;
     filterBounds = { x, rowY, 330, rowH };  x += 330 + gap;
     envBounds    = { x, rowY, 300, rowH };  x += 300 + gap;
     lfoBounds    = { x, rowY, 206, rowH };  x += 206 + gap;

@@ -94,12 +94,30 @@ private:
     juce::Rectangle<int> card;
 };
 
+// Small on/off switch with a sliding thumb (animated).
+class ToggleSwitch : public juce::Component, private juce::Timer
+{
+public:
+    ToggleSwitch() { setMouseCursor (juce::MouseCursor::PointingHandCursor); }
+    void setOn (bool shouldBeOn, bool animate);
+    bool isOn() const noexcept { return on; }
+    std::function<void (bool)> onChange;
+    void paint (juce::Graphics&) override;
+    void mouseUp (const juce::MouseEvent&) override;
+
+private:
+    void timerCallback() override;
+    bool on = true;
+    float position = 1.0f;   // 0 = off, 1 = on (thumb position)
+};
+
 // Real-time spectrum of RATO's output, drawn as a full-width bar analyser.
 class Spectrum : public juce::Component, private juce::Timer
 {
 public:
     explicit Spectrum (RatoProcessor&);
     void paint (juce::Graphics&) override;
+    void setActive (bool shouldBeActive);
     void mouseDown (const juce::MouseEvent&) override;
     void mouseDrag (const juce::MouseEvent&) override;
     void mouseUp (const juce::MouseEvent&) override;
@@ -112,7 +130,7 @@ private:
     float hzForX (float x) const;
     void setParam (const juce::String& pid, float normalised);
     float dragStartReso = 0.0f;
-    bool dragging = false;
+    bool dragging = false, active = true;
 
     static constexpr int fftOrder = 11, fftSize = 1 << fftOrder, numBars = 96;
     RatoProcessor& proc;
@@ -146,7 +164,7 @@ public:
     explicit Content (RatoProcessor&);
     void paint (juce::Graphics&) override;
     void resized() override;
-    static constexpr int baseWidth = 1100, baseHeight = 800;
+    static constexpr int baseWidth = 1100, baseHeight = 826;
 
 private:
     void timerCallback() override;
@@ -170,6 +188,9 @@ private:
     std::array<OscSection, numOscillators> oscs;
 
     Spectrum spectrum;
+    Knob analyserCutoff;
+    ToggleSwitch analyserSwitch;
+    juce::Rectangle<int> spectrumBounds, analyserControls;
     Display filterDisplay, envDisplay, lfoDisplay;
     std::array<juce::TextButton, 3> filterButtons;
     Knob cutoff, reso, drive, fenv, attack, decay, sustain, release, lfoRate, lfoAmount;

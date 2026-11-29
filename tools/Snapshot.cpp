@@ -11,7 +11,7 @@ int main (int argc, char** argv)
     proc.presets.loadPreset (argc > 2 ? juce::String (argv[2]).getIntValue() : 0);
 
     std::unique_ptr<juce::AudioProcessorEditor> editor (proc.createEditor());
-    editor->setSize (1100, 800);
+    editor->setSize (1100, 826);
 
     // play a chord for a moment so the spectrum display has something to show
     proc.prepareToPlay (48000.0, 512);
