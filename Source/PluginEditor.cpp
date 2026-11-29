@@ -28,15 +28,63 @@ namespace
             options = options.withTypeface (tf);
         return juce::Font (options);
     }
-
-    juce::Image loadLogo()
-    {
-        return juce::ImageCache::getFromMemory (BinaryData::mayfar_logo_png, BinaryData::mayfar_logo_pngSize);
-    }
 }
 
 juce::Font scriptFont (float height) { static auto tf = loadTypeface ("Kaushan"); return fontFrom (tf, height); }
 juce::Font brandFont (float height)  { static auto tf = loadTypeface ("Lexend");  return fontFrom (tf, height); }
+// MAYFAR wordmark as vector paths: every letter shares one cap height and baseline,
+// and each "A" is drawn as the brand's crossbar-free Λ with the font's own stem weight.
+juce::Path wordmarkPath (const juce::Font& font, float tracking)
+{
+    auto glyphPath = [&font] (const juce::String& text)
+    {
+        juce::GlyphArrangement ga;
+        ga.addLineOfText (font, text, 0.0f, 0.0f);
+        juce::Path p;
+        ga.createPath (p);
+        return p;
+    };
+
+    const auto ref = glyphPath ("I").getBounds();
+    const float stem = juce::jmax (1.0f, ref.getWidth());
+    const float top = ref.getY(), base = ref.getBottom();
+
+    juce::Path out;
+    float x = 0.0f;
+
+    for (auto ch : juce::String ("MAYFAR"))
+    {
+        juce::Path letter;
+        juce::Rectangle<float> b;
+
+        if (ch == 'A')
+        {
+            const float w = glyphPath ("A").getBounds().getWidth();
+            const float half = w * 0.5f;
+            const float apex = stem * 0.62f;
+            letter.startNewSubPath (0.0f, base);
+            letter.lineTo (half - apex, top);
+            letter.lineTo (half + apex, top);
+            letter.lineTo (w, base);
+            letter.lineTo (w - stem * 1.08f, base);
+            letter.lineTo (half, top + stem * 2.3f);
+            letter.lineTo (stem * 1.08f, base);
+            letter.closeSubPath();
+            b = { 0.0f, top, w, base - top };
+        }
+        else
+        {
+            letter = glyphPath (juce::String::charToString (ch));
+            b = letter.getBounds();
+        }
+
+        letter.applyTransform (juce::AffineTransform::translation (x - b.getX(), 0.0f));
+        out.addPath (letter);
+        x += b.getWidth() + tracking;
+    }
+    return out;
+}
+
 juce::Font uiFont (float height, bool bold) { return juce::Font (juce::FontOptions (height, bold ? juce::Font::bold : juce::Font::plain)); }
 
 // ============================================================== look and feel
@@ -515,7 +563,6 @@ Content::Content (RatoProcessor& p)
     keyboard.setLowestVisibleKey (36);
     keyboard.setOctaveForMiddleC (4);
 
-    logo = loadLogo();
     setSize (baseWidth, baseHeight);
     startTimerHz (30);
 }
@@ -601,27 +648,23 @@ void Content::paint (juce::Graphics& g)
     panel (g, voiceBounds, "VOICE  /  ARP");
     panel (g, fxBounds, "FX");
 
-    // footer: MADE BY + logo + wordmark
+    // footer: MADE BY + MAYFAR wordmark
     auto f = footerBounds;
     g.setColour (colour::dim);
     g.setFont (uiFont (10.0f).withExtraKerningFactor (0.4f));
     g.drawText ("MADE BY", f.removeFromTop (14), juce::Justification::centred);
 
-    const auto word = juce::String (juce::CharPointer_UTF8 ("M\xce\x9bYF\xce\x9bR"));
-    const auto font = brandFont (22.0f).withExtraKerningFactor (0.55f);
-    juce::GlyphArrangement ga;
-    ga.addLineOfText (font, word, 0.0f, 0.0f);
-    const float wordWidth = ga.getBoundingBox (0, -1, true).getWidth();
-    const float logoSize = 30.0f;
-    const float total = logoSize + 12.0f + wordWidth;
-    float x = (float) f.getCentreX() - total * 0.5f;
-
-    if (logo.isValid())
-        g.drawImage (logo, juce::Rectangle<float> (x, (float) f.getY() + 2.0f, logoSize * 0.94f, logoSize), juce::RectanglePlacement::centred);
-    x += logoSize + 12.0f;
+    auto word = wordmarkPath (brandFont (40.0f), 22.0f);
+    const auto wb = word.getBounds();
+    const float targetHeight = 17.0f;
+    const float scale = targetHeight / wb.getHeight();
+    const auto area = f.toFloat();
+    word.applyTransform (juce::AffineTransform::translation (-wb.getX(), -wb.getY())
+                             .scaled (scale)
+                             .translated (area.getCentreX() - wb.getWidth() * scale * 0.5f,
+                                          area.getCentreY() - targetHeight * 0.5f));
     g.setColour (juce::Colour (0xffe6e6e6));
-    g.setFont (font);
-    g.drawText (word, juce::Rectangle<float> (x, (float) f.getY(), wordWidth + 20.0f, (float) f.getHeight()), juce::Justification::centredLeft);
+    g.fillPath (word);
 }
 
 void Content::resized()

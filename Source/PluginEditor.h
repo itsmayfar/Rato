@@ -21,6 +21,7 @@ namespace colour
 juce::Font scriptFont (float height);
 juce::Font brandFont (float height);
 juce::Font uiFont (float height, bool bold = false);
+juce::Path wordmarkPath (const juce::Font& font, float tracking);
 
 class LookAndFeel : public juce::LookAndFeel_V4
 {
@@ -128,7 +129,6 @@ private:
     Knob reverb, size, delay, chorusKnob, dist, lowCut, mix;
 
     juce::MidiKeyboardComponent keyboard;
-    juce::Image logo;
     std::unique_ptr<juce::FileChooser> chooser;
 
     // section bounds (computed in resized, used by paint)

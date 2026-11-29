@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(RATO VERSION 1.1.0 LANGUAGES C CXX)
+project(RATO VERSION 1.1.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -47,7 +47,6 @@ file(GLOB RATO_FONTS "${CMAKE_CURRENT_SOURCE_DIR}/Resources/*.ttf")
 
 juce_add_binary_data(RATOData SOURCES
     Resources/presets.json
-    Resources/mayfar_logo.png
     ${RATO_FONTS})
 
 target_sources(RATO PRIVATE
