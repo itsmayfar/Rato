@@ -13,6 +13,7 @@ static void renderPreview (RatoProcessor& proc, int index, const juce::File& dir
 
     const auto& preset = proc.presets.getPreset (index);
     const bool bass = preset.category == "Bass";
+    const bool pluck = preset.category == "Pluck" || preset.name.endsWith ("Pluck");
 
     // note events: { start seconds, length seconds, note }
     std::vector<std::tuple<double, double, int>> notes;
@@ -20,6 +21,12 @@ static void renderPreview (RatoProcessor& proc, int index, const juce::File& dir
     {
         const int line[] = { 48, 48, 55, 48, 51, 48, 53, 46, 48, 48, 55, 48, 51, 53, 55, 58 };
         for (int i = 0; i < 16; ++i) notes.push_back ({ i * 0.25, 0.2, line[i] });
+    }
+    else if (pluck)
+    {
+        // broken chords in eighth notes at 120 BPM: Am9 then Fmaj9
+        const int line[] = { 57, 64, 67, 71, 72, 71, 67, 64, 53, 60, 64, 67, 69, 67, 64, 60 };
+        for (int i = 0; i < 16; ++i) notes.push_back ({ i * 0.25, 0.22, line[i] });
     }
     else
     {

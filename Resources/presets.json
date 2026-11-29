@@ -71,7 +71,7 @@
     "reverbSize": 0.763,
     "lowCut": 150
    },
-   "master": 0.575,
+   "master": 0.564,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -151,7 +151,7 @@
     "reverbSize": 0.864,
     "lowCut": 150
    },
-   "master": 0.686,
+   "master": 0.674,
    "unison": {
     "voices": 5,
     "detune": 0.137,
@@ -173,22 +173,22 @@
      "wave": "Triangle",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.2,
-     "level": 0.8
+     "shape": 0.15,
+     "level": 0.75
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
     },
     {
      "wave": "Sine",
      "pitch": 12,
      "fine": 0.0,
-     "shape": 0.262,
-     "level": 0.35
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.3,
-     "level": 0.0
+     "shape": 0.1,
+     "level": 0.12
     },
     {
      "wave": "Sine",
@@ -200,21 +200,21 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.511,
-    "resonance": 0.08,
-    "drive": 0.0,
-    "envAmount": 0.184,
-    "keytrack": 0.5
+    "cutoff": 0.257,
+    "resonance": 0.111,
+    "drive": 0.058,
+    "envAmount": 0.566,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.047,
-    "decay": 0.356,
-    "sustain": 0.146,
-    "release": 0.489
+    "attack": 0.038,
+    "decay": 0.364,
+    "sustain": 0.05,
+    "release": 0.44
    },
    "lfo": {
-    "rate": 0.252,
-    "amount": 0.104,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -223,23 +223,23 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.58,
-    "delay": 0.234,
-    "chorus": 0.36,
+    "reverb": 0.492,
+    "delay": 0.265,
+    "chorus": 0.267,
     "distortion": 0.0,
-    "mix": 0.472,
-    "reverbSize": 0.86,
-    "lowCut": 150
+    "mix": 0.506,
+    "reverbSize": 0.771,
+    "lowCut": 200
    },
-   "master": 0.587,
+   "master": 0.565,
    "unison": {
     "voices": 3,
-    "detune": 0.08,
-    "width": 0.6
+    "detune": 0.058,
+    "width": 0.586
    },
    "velocity": {
-    "toAmp": 0.5,
-    "toCutoff": 0.35
+    "toAmp": 0.55,
+    "toCutoff": 0.45
    },
    "mono": false,
    "glide": 0.0
@@ -311,7 +311,7 @@
     "reverbSize": 0.865,
     "lowCut": 150
    },
-   "master": 0.814,
+   "master": 0.796,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -391,7 +391,7 @@
     "reverbSize": 0.751,
     "lowCut": 150
    },
-   "master": 0.632,
+   "master": 0.644,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -471,7 +471,7 @@
     "reverbSize": 0.791,
     "lowCut": 150
    },
-   "master": 0.65,
+   "master": 0.665,
    "unison": {
     "voices": 3,
     "detune": 0.1,
@@ -551,7 +551,7 @@
     "reverbSize": 0.769,
     "lowCut": 150
    },
-   "master": 0.748,
+   "master": 0.776,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -631,7 +631,7 @@
     "reverbSize": 0.825,
     "lowCut": 150
    },
-   "master": 0.898,
+   "master": 0.88,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -711,7 +711,7 @@
     "reverbSize": 0.799,
     "lowCut": 150
    },
-   "master": 0.621,
+   "master": 0.62,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -791,7 +791,7 @@
     "reverbSize": 0.827,
     "lowCut": 150
    },
-   "master": 0.656,
+   "master": 0.687,
    "unison": {
     "voices": 5,
     "detune": 0.101,
@@ -810,25 +810,25 @@
    "category": "Emotional",
    "oscillators": [
     {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.05,
+     "level": 0.55
+    },
+    {
      "wave": "Triangle",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.2,
-     "level": 0.8
+     "shape": 0.1,
+     "level": 0.45
     },
     {
      "wave": "Sine",
-     "pitch": 12,
+     "pitch": -12,
      "fine": 0.0,
-     "shape": 0.287,
-     "level": 0.35
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.3,
-     "level": 0.0
+     "shape": 0,
+     "level": 0.2
     },
     {
      "wave": "Sine",
@@ -840,21 +840,21 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.472,
-    "resonance": 0.048,
-    "drive": 0.0,
-    "envAmount": 0.191,
-    "keytrack": 0.5
+    "cutoff": 0.292,
+    "resonance": 0.123,
+    "drive": 0.028,
+    "envAmount": 0.611,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.037,
-    "decay": 0.372,
-    "sustain": 0.168,
-    "release": 0.487
+    "attack": 0.035,
+    "decay": 0.381,
+    "sustain": 0.097,
+    "release": 0.465
    },
    "lfo": {
-    "rate": 0.188,
-    "amount": 0.084,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -863,23 +863,23 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.576,
-    "delay": 0.179,
-    "chorus": 0.413,
+    "reverb": 0.504,
+    "delay": 0.328,
+    "chorus": 0.201,
     "distortion": 0.0,
-    "mix": 0.439,
-    "reverbSize": 0.842,
-    "lowCut": 150
+    "mix": 0.464,
+    "reverbSize": 0.717,
+    "lowCut": 200
    },
-   "master": 0.583,
+   "master": 0.665,
    "unison": {
     "voices": 3,
-    "detune": 0.08,
-    "width": 0.6
+    "detune": 0.063,
+    "width": 0.564
    },
    "velocity": {
-    "toAmp": 0.5,
-    "toCutoff": 0.35
+    "toAmp": 0.55,
+    "toCutoff": 0.45
    },
    "mono": false,
    "glide": 0.0
@@ -951,7 +951,7 @@
     "reverbSize": 0.815,
     "lowCut": 150
    },
-   "master": 0.709,
+   "master": 0.755,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -1031,7 +1031,7 @@
     "reverbSize": 0.858,
     "lowCut": 150
    },
-   "master": 0.65,
+   "master": 0.68,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -1111,7 +1111,7 @@
     "reverbSize": 0.763,
     "lowCut": 150
    },
-   "master": 0.697,
+   "master": 0.661,
    "unison": {
     "voices": 3,
     "detune": 0.1,
@@ -1191,7 +1191,7 @@
     "reverbSize": 0.752,
     "lowCut": 150
    },
-   "master": 0.762,
+   "master": 0.732,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -1271,7 +1271,7 @@
     "reverbSize": 0.791,
     "lowCut": 150
    },
-   "master": 0.753,
+   "master": 0.763,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -1351,7 +1351,7 @@
     "reverbSize": 0.869,
     "lowCut": 150
    },
-   "master": 0.626,
+   "master": 0.628,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -1431,7 +1431,7 @@
     "reverbSize": 0.825,
     "lowCut": 150
    },
-   "master": 0.677,
+   "master": 0.739,
    "unison": {
     "voices": 5,
     "detune": 0.129,
@@ -1450,25 +1450,25 @@
    "category": "Emotional",
    "oscillators": [
     {
-     "wave": "Triangle",
+     "wave": "Wavetable",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.2,
-     "level": 0.8
+     "shape": 0.343,
+     "level": 0.65
     },
     {
      "wave": "Sine",
-     "pitch": 12,
+     "pitch": 24,
      "fine": 0.0,
-     "shape": 0.283,
-     "level": 0.35
+     "shape": 0.1,
+     "level": 0.08
     },
     {
      "wave": "Sine",
-     "pitch": 0,
+     "pitch": -12,
      "fine": 0.0,
-     "shape": 0.3,
-     "level": 0.0
+     "shape": 0,
+     "level": 0.2
     },
     {
      "wave": "Sine",
@@ -1480,21 +1480,21 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.455,
-    "resonance": 0.033,
-    "drive": 0.0,
-    "envAmount": 0.166,
-    "keytrack": 0.5
+    "cutoff": 0.35,
+    "resonance": 0.136,
+    "drive": 0.057,
+    "envAmount": 0.545,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.038,
-    "decay": 0.384,
-    "sustain": 0.166,
-    "release": 0.557
+    "attack": 0.033,
+    "decay": 0.323,
+    "sustain": 0.095,
+    "release": 0.469
    },
    "lfo": {
-    "rate": 0.272,
-    "amount": 0.084,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -1503,23 +1503,23 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.583,
-    "delay": 0.222,
-    "chorus": 0.334,
+    "reverb": 0.483,
+    "delay": 0.243,
+    "chorus": 0.278,
     "distortion": 0.0,
-    "mix": 0.422,
-    "reverbSize": 0.82,
-    "lowCut": 150
+    "mix": 0.509,
+    "reverbSize": 0.727,
+    "lowCut": 200
    },
-   "master": 0.628,
+   "master": 0.645,
    "unison": {
     "voices": 3,
-    "detune": 0.08,
-    "width": 0.6
+    "detune": 0.062,
+    "width": 0.68
    },
    "velocity": {
-    "toAmp": 0.5,
-    "toCutoff": 0.35
+    "toAmp": 0.55,
+    "toCutoff": 0.45
    },
    "mono": false,
    "glide": 0.0
@@ -1591,7 +1591,7 @@
     "reverbSize": 0.751,
     "lowCut": 150
    },
-   "master": 0.669,
+   "master": 0.672,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -1671,7 +1671,7 @@
     "reverbSize": 0.833,
     "lowCut": 150
    },
-   "master": 0.601,
+   "master": 0.623,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -1751,7 +1751,7 @@
     "reverbSize": 0.789,
     "lowCut": 150
    },
-   "master": 0.691,
+   "master": 0.74,
    "unison": {
     "voices": 3,
     "detune": 0.1,
@@ -1831,7 +1831,7 @@
     "reverbSize": 0.771,
     "lowCut": 150
    },
-   "master": 0.714,
+   "master": 0.684,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -1911,7 +1911,7 @@
     "reverbSize": 0.832,
     "lowCut": 150
    },
-   "master": 0.767,
+   "master": 0.791,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -1991,7 +1991,7 @@
     "reverbSize": 0.758,
     "lowCut": 150
    },
-   "master": 0.659,
+   "master": 0.645,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -2071,7 +2071,7 @@
     "reverbSize": 0.797,
     "lowCut": 150
    },
-   "master": 0.798,
+   "master": 0.805,
    "unison": {
     "voices": 5,
     "detune": 0.133,
@@ -2093,22 +2093,22 @@
      "wave": "Triangle",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.2,
-     "level": 0.8
+     "shape": 0.15,
+     "level": 0.75
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
     },
     {
      "wave": "Sine",
      "pitch": 12,
      "fine": 0.0,
-     "shape": 0.384,
-     "level": 0.35
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.3,
-     "level": 0.0
+     "shape": 0.1,
+     "level": 0.12
     },
     {
      "wave": "Sine",
@@ -2120,21 +2120,21 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.502,
-    "resonance": 0.054,
-    "drive": 0.0,
-    "envAmount": 0.159,
-    "keytrack": 0.5
+    "cutoff": 0.256,
+    "resonance": 0.076,
+    "drive": 0.058,
+    "envAmount": 0.517,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.037,
-    "decay": 0.335,
-    "sustain": 0.198,
-    "release": 0.561
+    "attack": 0.026,
+    "decay": 0.342,
+    "sustain": 0.067,
+    "release": 0.468
    },
    "lfo": {
-    "rate": 0.209,
-    "amount": 0.075,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -2143,23 +2143,23 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.534,
-    "delay": 0.162,
-    "chorus": 0.435,
+    "reverb": 0.508,
+    "delay": 0.254,
+    "chorus": 0.207,
     "distortion": 0.0,
-    "mix": 0.486,
-    "reverbSize": 0.814,
-    "lowCut": 150
+    "mix": 0.494,
+    "reverbSize": 0.745,
+    "lowCut": 200
    },
-   "master": 0.622,
+   "master": 0.586,
    "unison": {
     "voices": 3,
-    "detune": 0.08,
-    "width": 0.6
+    "detune": 0.041,
+    "width": 0.569
    },
    "velocity": {
-    "toAmp": 0.5,
-    "toCutoff": 0.35
+    "toAmp": 0.55,
+    "toCutoff": 0.45
    },
    "mono": false,
    "glide": 0.0
@@ -2231,7 +2231,7 @@
     "reverbSize": 0.859,
     "lowCut": 150
    },
-   "master": 0.695,
+   "master": 0.719,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -2311,7 +2311,7 @@
     "reverbSize": 0.803,
     "lowCut": 150
    },
-   "master": 0.639,
+   "master": 0.632,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -2391,7 +2391,7 @@
     "reverbSize": 0.783,
     "lowCut": 150
    },
-   "master": 0.699,
+   "master": 0.674,
    "unison": {
     "voices": 3,
     "detune": 0.1,
@@ -2471,7 +2471,7 @@
     "reverbSize": 0.817,
     "lowCut": 150
    },
-   "master": 0.683,
+   "master": 0.728,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -2551,7 +2551,7 @@
     "reverbSize": 0.839,
     "lowCut": 150
    },
-   "master": 0.862,
+   "master": 0.851,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -2631,7 +2631,7 @@
     "reverbSize": 0.767,
     "lowCut": 150
    },
-   "master": 0.599,
+   "master": 0.603,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -2711,7 +2711,7 @@
     "reverbSize": 0.789,
     "lowCut": 150
    },
-   "master": 0.753,
+   "master": 0.794,
    "unison": {
     "voices": 5,
     "detune": 0.116,
@@ -2730,25 +2730,25 @@
    "category": "Emotional",
    "oscillators": [
     {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.05,
+     "level": 0.55
+    },
+    {
      "wave": "Triangle",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.2,
-     "level": 0.8
+     "shape": 0.1,
+     "level": 0.45
     },
     {
      "wave": "Sine",
-     "pitch": 12,
+     "pitch": -12,
      "fine": 0.0,
-     "shape": 0.323,
-     "level": 0.35
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.3,
-     "level": 0.0
+     "shape": 0,
+     "level": 0.2
     },
     {
      "wave": "Sine",
@@ -2760,21 +2760,21 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.493,
+    "cutoff": 0.294,
     "resonance": 0.062,
-    "drive": 0.0,
-    "envAmount": 0.089,
-    "keytrack": 0.5
+    "drive": 0.028,
+    "envAmount": 0.599,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.047,
-    "decay": 0.398,
-    "sustain": 0.16,
-    "release": 0.529
+    "attack": 0.028,
+    "decay": 0.365,
+    "sustain": 0.097,
+    "release": 0.442
    },
    "lfo": {
-    "rate": 0.276,
-    "amount": 0.104,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -2783,23 +2783,23 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.564,
-    "delay": 0.245,
-    "chorus": 0.444,
+    "reverb": 0.428,
+    "delay": 0.321,
+    "chorus": 0.263,
     "distortion": 0.0,
-    "mix": 0.473,
-    "reverbSize": 0.863,
-    "lowCut": 150
+    "mix": 0.457,
+    "reverbSize": 0.771,
+    "lowCut": 200
    },
-   "master": 0.647,
+   "master": 0.725,
    "unison": {
     "voices": 3,
-    "detune": 0.08,
-    "width": 0.6
+    "detune": 0.051,
+    "width": 0.558
    },
    "velocity": {
-    "toAmp": 0.5,
-    "toCutoff": 0.35
+    "toAmp": 0.55,
+    "toCutoff": 0.45
    },
    "mono": false,
    "glide": 0.0
@@ -2871,7 +2871,7 @@
     "reverbSize": 0.797,
     "lowCut": 150
    },
-   "master": 0.668,
+   "master": 0.814,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -2951,7 +2951,7 @@
     "reverbSize": 0.857,
     "lowCut": 150
    },
-   "master": 0.627,
+   "master": 0.659,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -3031,7 +3031,7 @@
     "reverbSize": 0.762,
     "lowCut": 150
    },
-   "master": 0.656,
+   "master": 0.649,
    "unison": {
     "voices": 3,
     "detune": 0.1,
@@ -3111,7 +3111,7 @@
     "reverbSize": 0.805,
     "lowCut": 150
    },
-   "master": 0.759,
+   "master": 0.768,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -3191,7 +3191,7 @@
     "reverbSize": 0.872,
     "lowCut": 150
    },
-   "master": 0.785,
+   "master": 0.78,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -3271,7 +3271,7 @@
     "reverbSize": 0.785,
     "lowCut": 150
    },
-   "master": 0.597,
+   "master": 0.602,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -3351,7 +3351,7 @@
     "reverbSize": 0.848,
     "lowCut": 150
    },
-   "master": 0.685,
+   "master": 0.743,
    "unison": {
     "voices": 5,
     "detune": 0.104,
@@ -3373,22 +3373,22 @@
      "wave": "Triangle",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.2,
-     "level": 0.8
+     "shape": 0.15,
+     "level": 0.75
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
     },
     {
      "wave": "Sine",
      "pitch": 12,
      "fine": 0.0,
-     "shape": 0.292,
-     "level": 0.35
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.3,
-     "level": 0.0
+     "shape": 0.1,
+     "level": 0.12
     },
     {
      "wave": "Sine",
@@ -3400,21 +3400,21 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.448,
-    "resonance": 0.055,
-    "drive": 0.0,
-    "envAmount": 0.084,
-    "keytrack": 0.5
+    "cutoff": 0.28,
+    "resonance": 0.12,
+    "drive": 0.053,
+    "envAmount": 0.54,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.037,
-    "decay": 0.388,
-    "sustain": 0.153,
-    "release": 0.533
+    "attack": 0.029,
+    "decay": 0.392,
+    "sustain": 0.056,
+    "release": 0.443
    },
    "lfo": {
-    "rate": 0.28,
-    "amount": 0.046,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -3423,23 +3423,23 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.588,
-    "delay": 0.193,
-    "chorus": 0.358,
+    "reverb": 0.466,
+    "delay": 0.298,
+    "chorus": 0.274,
     "distortion": 0.0,
-    "mix": 0.485,
-    "reverbSize": 0.825,
-    "lowCut": 150
+    "mix": 0.451,
+    "reverbSize": 0.778,
+    "lowCut": 200
    },
-   "master": 0.714,
+   "master": 0.582,
    "unison": {
     "voices": 3,
-    "detune": 0.08,
-    "width": 0.6
+    "detune": 0.065,
+    "width": 0.618
    },
    "velocity": {
-    "toAmp": 0.5,
-    "toCutoff": 0.35
+    "toAmp": 0.55,
+    "toCutoff": 0.45
    },
    "mono": false,
    "glide": 0.0
@@ -3511,7 +3511,7 @@
     "reverbSize": 0.861,
     "lowCut": 150
    },
-   "master": 0.638,
+   "master": 0.754,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -3591,7 +3591,7 @@
     "reverbSize": 0.827,
     "lowCut": 150
    },
-   "master": 0.63,
+   "master": 0.626,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -3671,7 +3671,7 @@
     "reverbSize": 0.772,
     "lowCut": 150
    },
-   "master": 0.653,
+   "master": 0.614,
    "unison": {
     "voices": 3,
     "detune": 0.1,
@@ -3751,7 +3751,7 @@
     "reverbSize": 0.818,
     "lowCut": 150
    },
-   "master": 0.777,
+   "master": 0.845,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -3831,7 +3831,7 @@
     "reverbSize": 0.817,
     "lowCut": 150
    },
-   "master": 0.767,
+   "master": 0.711,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -3911,7 +3911,7 @@
     "reverbSize": 0.817,
     "lowCut": 150
    },
-   "master": 0.628,
+   "master": 0.626,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -3991,7 +3991,7 @@
     "reverbSize": 0.802,
     "lowCut": 150
    },
-   "master": 0.827,
+   "master": 0.779,
    "unison": {
     "voices": 5,
     "detune": 0.101,
@@ -4013,22 +4013,22 @@
      "wave": "Triangle",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.2,
-     "level": 0.8
+     "shape": 0.15,
+     "level": 0.75
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
     },
     {
      "wave": "Sine",
      "pitch": 12,
      "fine": 0.0,
-     "shape": 0.294,
-     "level": 0.35
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.3,
-     "level": 0.0
+     "shape": 0.1,
+     "level": 0.12
     },
     {
      "wave": "Sine",
@@ -4040,21 +4040,21 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.485,
-    "resonance": 0.077,
-    "drive": 0.0,
-    "envAmount": 0.109,
-    "keytrack": 0.5
+    "cutoff": 0.253,
+    "resonance": 0.137,
+    "drive": 0.022,
+    "envAmount": 0.516,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.03,
-    "decay": 0.335,
-    "sustain": 0.175,
-    "release": 0.578
+    "attack": 0.034,
+    "decay": 0.356,
+    "sustain": 0.096,
+    "release": 0.467
    },
    "lfo": {
-    "rate": 0.319,
-    "amount": 0.11,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -4063,23 +4063,23 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.472,
-    "delay": 0.224,
-    "chorus": 0.326,
+    "reverb": 0.465,
+    "delay": 0.257,
+    "chorus": 0.245,
     "distortion": 0.0,
-    "mix": 0.475,
-    "reverbSize": 0.768,
-    "lowCut": 150
+    "mix": 0.457,
+    "reverbSize": 0.741,
+    "lowCut": 200
    },
-   "master": 0.671,
+   "master": 0.582,
    "unison": {
     "voices": 3,
-    "detune": 0.08,
-    "width": 0.6
+    "detune": 0.067,
+    "width": 0.666
    },
    "velocity": {
-    "toAmp": 0.5,
-    "toCutoff": 0.35
+    "toAmp": 0.55,
+    "toCutoff": 0.45
    },
    "mono": false,
    "glide": 0.0
@@ -4151,7 +4151,7 @@
     "reverbSize": 0.825,
     "lowCut": 150
    },
-   "master": 0.679,
+   "master": 0.708,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -4231,7 +4231,7 @@
     "reverbSize": 0.759,
     "lowCut": 150
    },
-   "master": 0.675,
+   "master": 0.658,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -4311,7 +4311,7 @@
     "reverbSize": 0.8,
     "lowCut": 150
    },
-   "master": 0.74,
+   "master": 0.71,
    "unison": {
     "voices": 3,
     "detune": 0.1,
@@ -4391,7 +4391,7 @@
     "reverbSize": 0.849,
     "lowCut": 150
    },
-   "master": 0.703,
+   "master": 0.739,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -4471,7 +4471,7 @@
     "reverbSize": 0.863,
     "lowCut": 150
    },
-   "master": 0.829,
+   "master": 0.851,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -4551,7 +4551,7 @@
     "reverbSize": 0.804,
     "lowCut": 150
    },
-   "master": 0.605,
+   "master": 0.6,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -4631,7 +4631,7 @@
     "reverbSize": 0.799,
     "lowCut": 150
    },
-   "master": 0.783,
+   "master": 0.694,
    "unison": {
     "voices": 5,
     "detune": 0.116,
@@ -4653,22 +4653,22 @@
      "wave": "Triangle",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.2,
-     "level": 0.8
+     "shape": 0.1,
+     "level": 0.7
     },
     {
-     "wave": "Sine",
-     "pitch": 12,
-     "fine": 0.0,
-     "shape": 0.221,
-     "level": 0.35
-    },
-    {
-     "wave": "Sine",
+     "wave": "Saw",
      "pitch": 0,
+     "fine": 0.051,
+     "shape": 0.05,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
      "fine": 0.0,
-     "shape": 0.3,
-     "level": 0.0
+     "shape": 0,
+     "level": 0.25
     },
     {
      "wave": "Sine",
@@ -4680,21 +4680,21 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.453,
-    "resonance": 0.076,
-    "drive": 0.0,
-    "envAmount": 0.125,
-    "keytrack": 0.5
+    "cutoff": 0.305,
+    "resonance": 0.105,
+    "drive": 0.05,
+    "envAmount": 0.543,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.034,
-    "decay": 0.364,
-    "sustain": 0.139,
-    "release": 0.58
+    "attack": 0.025,
+    "decay": 0.343,
+    "sustain": 0.088,
+    "release": 0.421
    },
    "lfo": {
-    "rate": 0.273,
-    "amount": 0.119,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -4703,23 +4703,23 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.468,
-    "delay": 0.172,
-    "chorus": 0.369,
+    "reverb": 0.42,
+    "delay": 0.334,
+    "chorus": 0.284,
     "distortion": 0.0,
-    "mix": 0.455,
-    "reverbSize": 0.817,
-    "lowCut": 150
+    "mix": 0.47,
+    "reverbSize": 0.697,
+    "lowCut": 200
    },
-   "master": 0.589,
+   "master": 0.639,
    "unison": {
     "voices": 3,
-    "detune": 0.08,
-    "width": 0.6
+    "detune": 0.061,
+    "width": 0.592
    },
    "velocity": {
-    "toAmp": 0.5,
-    "toCutoff": 0.35
+    "toAmp": 0.55,
+    "toCutoff": 0.45
    },
    "mono": false,
    "glide": 0.0
@@ -4791,7 +4791,7 @@
     "reverbSize": 0.766,
     "lowCut": 150
    },
-   "master": 0.906,
+   "master": 0.753,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -18186,679 +18186,55 @@
   },
   {
    "id": 231,
-   "name": "PL Airy Raindrop",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": 0.04,
-     "shape": 0.01,
-     "level": 0.65
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.04,
-     "shape": 0.57,
-     "level": 0.72
-    },
-    {
-     "wave": "Sine",
-     "pitch": 12,
-     "fine": -0.08,
-     "shape": 0.46,
-     "level": 0.72
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.14,
-     "shape": 0.07,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.41,
-    "resonance": 0.16,
-    "drive": 0.21,
-    "envAmount": 0.57,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.18,
-    "sustain": 0.13,
-    "release": 0.34
-   },
-   "lfo": {
-    "rate": 0.12,
-    "amount": 0.09,
-    "target": "Volume"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.33,
-    "delay": 0.21,
-    "chorus": 0.03,
-    "distortion": 0.03,
-    "mix": 0.53,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.716,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 232,
-   "name": "PL Tiny Marimba",
+   "name": "PL Warm Light Deep Pluck",
    "category": "Pluck",
    "oscillators": [
     {
      "wave": "Triangle",
      "pitch": 0,
-     "fine": -0.11,
-     "shape": 0.05,
-     "level": 0.85
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.07,
-     "shape": 0.55,
-     "level": 0.67
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": -0.11,
+     "fine": 0.0,
      "shape": 0.15,
-     "level": 0.85
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": -0.14,
-     "shape": 0.37,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.77,
-    "resonance": 0.29,
-    "drive": 0.23,
-    "envAmount": 0.63,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.21,
-    "sustain": 0.02,
-    "release": 0.24
-   },
-   "lfo": {
-    "rate": 0.55,
-    "amount": 0.09,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.5,
-    "delay": 0.28,
-    "chorus": 0.1,
-    "distortion": 0.08,
-    "mix": 0.49,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.651,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 233,
-   "name": "PL Soft Stab",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.06,
-     "shape": 0.96,
-     "level": 0.76
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.03,
-     "shape": 0.34,
-     "level": 0.85
+     "level": 0.75
     },
     {
      "wave": "Sine",
      "pitch": -12,
-     "fine": -0.05,
-     "shape": 0.81,
-     "level": 0.0
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
     },
     {
-     "wave": "Triangle",
+     "wave": "Sine",
      "pitch": 12,
-     "fine": 0.15,
-     "shape": 0.39,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.73,
-    "resonance": 0.24,
-    "drive": 0.24,
-    "envAmount": 0.14,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.22,
-    "sustain": 0.14,
-    "release": 0.34
-   },
-   "lfo": {
-    "rate": 0.43,
-    "amount": 0.15,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.3,
-    "delay": 0.41,
-    "chorus": 0.02,
-    "distortion": 0.03,
-    "mix": 0.64,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.475,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 234,
-   "name": "PL Woody Drops",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.07,
-     "shape": 0.76,
-     "level": 0.78
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.13,
-     "shape": 0.41,
-     "level": 0.69
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.03,
-     "shape": 0.89,
-     "level": 0.85
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.12
     },
     {
      "wave": "Sine",
      "pitch": 0,
-     "fine": 0.01,
-     "shape": 0.38,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.69,
-    "resonance": 0.36,
-    "drive": 0.05,
-    "envAmount": 0.39,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.15,
-    "sustain": 0.12,
-    "release": 0.3
-   },
-   "lfo": {
-    "rate": 0.67,
-    "amount": 0.08,
-    "target": "Volume"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.45,
-    "delay": 0.46,
-    "chorus": 0.13,
-    "distortion": 0.08,
-    "mix": 0.66,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.526,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 235,
-   "name": "PL Bright Stab",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": -12,
-     "fine": -0.07,
-     "shape": 0.51,
-     "level": 0.64
-    },
-    {
-     "wave": "Triangle",
-     "pitch": -12,
-     "fine": -0.11,
-     "shape": 0.57,
-     "level": 0.73
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 12,
-     "fine": 0.05,
-     "shape": 0.83,
-     "level": 0.0
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.06,
-     "shape": 0.78,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.73,
-    "resonance": 0.33,
-    "drive": 0.16,
-    "envAmount": 0.37,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.25,
-    "sustain": 0.14,
-    "release": 0.19
-   },
-   "lfo": {
-    "rate": 0.58,
-    "amount": 0.04,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.28,
-    "delay": 0.36,
-    "chorus": 0.16,
-    "distortion": 0.01,
-    "mix": 0.38,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.62,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 236,
-   "name": "PL Woody Tick",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.06,
-     "shape": 0.94,
-     "level": 0.52
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.08,
-     "shape": 0.98,
-     "level": 0.85
-    },
-    {
-     "wave": "Saw",
-     "pitch": 12,
-     "fine": 0.03,
-     "shape": 0.04,
-     "level": 0.85
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.14,
-     "shape": 0.87,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.7,
-    "resonance": 0.18,
-    "drive": 0.22,
-    "envAmount": 0.49,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.11,
-    "sustain": 0.1,
-    "release": 0.24
-   },
-   "lfo": {
-    "rate": 0.42,
-    "amount": 0.21,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.56,
-    "delay": 0.29,
-    "chorus": 0.08,
-    "distortion": 0.02,
-    "mix": 0.64,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.604,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 237,
-   "name": "PL Shiny Stab",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.04,
-     "shape": 0.04,
-     "level": 0.69
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.03,
-     "shape": 0.41,
-     "level": 0.85
-    },
-    {
-     "wave": "Saw",
-     "pitch": 12,
-     "fine": 0.08,
-     "shape": 0.78,
-     "level": 0.52
-    },
-    {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": 0.02,
+     "fine": 0.0,
      "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.79,
-    "resonance": 0.16,
-    "drive": 0.07,
-    "envAmount": 0.61,
-    "keytrack": 0.5
+    "cutoff": 0.293,
+    "resonance": 0.098,
+    "drive": 0.033,
+    "envAmount": 0.519,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.23,
-    "sustain": 0.07,
-    "release": 0.16
+    "attack": 0.009,
+    "decay": 0.389,
+    "sustain": 0.077,
+    "release": 0.432
    },
    "lfo": {
-    "rate": 0.15,
-    "amount": 0.11,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.2,
-    "delay": 0.34,
-    "chorus": 0.03,
-    "distortion": 0.12,
-    "mix": 0.46,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.633,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 238,
-   "name": "PL Soft Bubble",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": 0.03,
-     "shape": 0.46,
-     "level": 0.65
-    },
-    {
-     "wave": "Saw",
-     "pitch": -12,
-     "fine": -0.03,
-     "shape": 0.72,
-     "level": 0.85
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": -0.12,
-     "shape": 0.19,
-     "level": 0.0
-    },
-    {
-     "wave": "Saw",
-     "pitch": 12,
-     "fine": -0.11,
-     "shape": 0.73,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.52,
-    "resonance": 0.18,
-    "drive": 0.16,
-    "envAmount": 0.35,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.1,
-    "sustain": 0.14,
-    "release": 0.36
-   },
-   "lfo": {
-    "rate": 0.25,
-    "amount": 0.14,
-    "target": "Volume"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.48,
-    "delay": 0.35,
-    "chorus": 0.18,
-    "distortion": 0.06,
-    "mix": 0.55,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.805,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 239,
-   "name": "PL Bright Kalimba",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.11,
-     "shape": 0.05,
-     "level": 0.79
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.06,
-     "shape": 0.33,
-     "level": 0.52
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.15,
-     "shape": 0.24,
-     "level": 0.0
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.06,
-     "shape": 0.05,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.73,
-    "resonance": 0.24,
-    "drive": 0.26,
-    "envAmount": 0.27,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.29,
-    "sustain": 0.14,
-    "release": 0.23
-   },
-   "lfo": {
-    "rate": 0.32,
-    "amount": 0.05,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -18867,700 +18243,78 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.41,
-    "delay": 0.26,
-    "chorus": 0.2,
-    "distortion": 0.13,
-    "mix": 0.5,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.385,
+    "delay": 0.243,
+    "chorus": 0.296,
+    "distortion": 0.0,
+    "mix": 0.462,
+    "reverbSize": 0.761,
+    "lowCut": 200
    },
-   "master": 0.584,
+   "master": 0.614,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.059,
+    "width": 0.625
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 240,
-   "name": "PL Tiny Glass",
+   "id": 232,
+   "name": "PL Golden Nylon Pluck",
    "category": "Pluck",
    "oscillators": [
     {
      "wave": "Saw",
      "pitch": 0,
-     "fine": -0.12,
-     "shape": 0.73,
-     "level": 0.85
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 12,
-     "fine": 0.09,
-     "shape": 0.82,
-     "level": 0.83
-    },
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": -0.12,
-     "shape": 0.09,
-     "level": 0.79
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": -0.0,
-     "shape": 0.54,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.64,
-    "resonance": 0.25,
-    "drive": 0.17,
-    "envAmount": 0.58,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.22,
-    "sustain": 0.02,
-    "release": 0.31
-   },
-   "lfo": {
-    "rate": 0.62,
-    "amount": 0.21,
-    "target": "Volume"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.33,
-    "delay": 0.47,
-    "chorus": 0.08,
-    "distortion": 0.04,
-    "mix": 0.43,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.665,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 241,
-   "name": "PL Soft Bell",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Sine",
-     "pitch": 12,
-     "fine": 0.14,
-     "shape": 0.34,
-     "level": 0.65
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.03,
-     "shape": 0.31,
-     "level": 0.66
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.05,
-     "shape": 0.11,
-     "level": 0.0
-    },
-    {
-     "wave": "Sine",
-     "pitch": -12,
-     "fine": 0.08,
-     "shape": 0.31,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.75,
-    "resonance": 0.2,
-    "drive": 0.04,
-    "envAmount": 0.66,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.26,
-    "sustain": 0.08,
-    "release": 0.31
-   },
-   "lfo": {
-    "rate": 0.45,
-    "amount": 0.09,
-    "target": "Cutoff"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.23,
-    "delay": 0.39,
-    "chorus": 0.14,
-    "distortion": 0.09,
-    "mix": 0.34,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.573,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 242,
-   "name": "PL Glassy Marimba",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": -0.06,
-     "shape": 0.67,
-     "level": 0.74
-    },
-    {
-     "wave": "Sine",
-     "pitch": -12,
-     "fine": 0.14,
-     "shape": 0.01,
-     "level": 0.52
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.05,
-     "shape": 0.7,
-     "level": 0.75
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.1,
-     "shape": 0.19,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.43,
-    "resonance": 0.35,
-    "drive": 0.18,
-    "envAmount": 0.19,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.27,
-    "sustain": 0.07,
-    "release": 0.21
-   },
-   "lfo": {
-    "rate": 0.56,
-    "amount": 0.03,
-    "target": "Volume"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.21,
-    "delay": 0.3,
-    "chorus": 0.06,
-    "distortion": 0.06,
-    "mix": 0.35,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.507,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 243,
-   "name": "PL Shiny Kalimba",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": 0.02,
-     "shape": 0.96,
-     "level": 0.85
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.08,
-     "shape": 0.41,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": -0.14,
-     "shape": 0.67,
-     "level": 0.0
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.08,
-     "shape": 0.62,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.46,
-    "resonance": 0.29,
-    "drive": 0.15,
-    "envAmount": 0.5,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.29,
-    "sustain": 0.06,
-    "release": 0.2
-   },
-   "lfo": {
-    "rate": 0.44,
-    "amount": 0.23,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.34,
-    "delay": 0.41,
-    "chorus": 0.02,
-    "distortion": 0.1,
-    "mix": 0.37,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.437,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 244,
-   "name": "PL Tropical Drops",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.07,
-     "shape": 0.97,
-     "level": 0.66
-    },
-    {
-     "wave": "Saw",
-     "pitch": -12,
-     "fine": 0.04,
-     "shape": 0.84,
-     "level": 0.56
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.01,
-     "shape": 0.84,
-     "level": 0.82
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.04,
-     "shape": 0.74,
-     "level": 0.7
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.46,
-    "resonance": 0.28,
-    "drive": 0.24,
-    "envAmount": 0.12,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.14,
-    "sustain": 0.14,
-    "release": 0.22
-   },
-   "lfo": {
-    "rate": 0.37,
-    "amount": 0.13,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.32,
-    "delay": 0.46,
-    "chorus": 0.17,
-    "distortion": 0.11,
-    "mix": 0.69,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.653,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 245,
-   "name": "PL Airy Pluck",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.06,
-     "shape": 0.81,
-     "level": 0.84
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.05,
-     "shape": 0.21,
-     "level": 0.72
-    },
-    {
-     "wave": "Saw",
-     "pitch": 12,
      "fine": 0.0,
-     "shape": 0.72,
-     "level": 0.72
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.1,
-     "shape": 0.76,
-     "level": 0.85
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.65,
-    "resonance": 0.35,
-    "drive": 0.17,
-    "envAmount": 0.56,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.14,
-    "sustain": 0.13,
-    "release": 0.29
-   },
-   "lfo": {
-    "rate": 0.59,
-    "amount": 0.08,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.47,
-    "delay": 0.4,
-    "chorus": 0.05,
-    "distortion": 0.14,
-    "mix": 0.59,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.603,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 246,
-   "name": "PL Airy Pizz",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": 0.1,
-     "shape": 0.09,
-     "level": 0.57
-    },
-    {
-     "wave": "Saw",
-     "pitch": -12,
-     "fine": 0.08,
-     "shape": 0.74,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.01,
-     "shape": 0.44,
-     "level": 0.76
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.03,
      "shape": 0.05,
-     "level": 0.58
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.49,
-    "resonance": 0.3,
-    "drive": 0.28,
-    "envAmount": 0.41,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.12,
-    "sustain": 0.13,
-    "release": 0.17
-   },
-   "lfo": {
-    "rate": 0.55,
-    "amount": 0.18,
-    "target": "Volume"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.27,
-    "delay": 0.44,
-    "chorus": 0.09,
-    "distortion": 0.1,
-    "mix": 0.67,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.822,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 247,
-   "name": "PL Airy Marimba",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.15,
-     "shape": 0.12,
-     "level": 0.69
+     "level": 0.55
     },
     {
-     "wave": "Square",
+     "wave": "Triangle",
      "pitch": 0,
-     "fine": -0.08,
-     "shape": 0.67,
-     "level": 0.85
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.0,
+     "fine": 0.0,
      "shape": 0.1,
-     "level": 0.53
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
     },
     {
      "wave": "Sine",
      "pitch": 0,
-     "fine": -0.04,
-     "shape": 0.23,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.65,
-    "resonance": 0.36,
-    "drive": 0.01,
-    "envAmount": 0.42,
-    "keytrack": 0.5
+    "cutoff": 0.307,
+    "resonance": 0.103,
+    "drive": 0.012,
+    "envAmount": 0.573,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.29,
-    "sustain": 0.15,
-    "release": 0.2
+    "attack": 0.013,
+    "decay": 0.365,
+    "sustain": 0.052,
+    "release": 0.426
    },
    "lfo": {
-    "rate": 0.54,
-    "amount": 0.05,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.36,
-    "delay": 0.41,
-    "chorus": 0.16,
-    "distortion": 0.11,
-    "mix": 0.65,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.467,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 248,
-   "name": "PL Short Tick",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.12,
-     "shape": 0.49,
-     "level": 0.62
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": -0.07,
-     "shape": 0.51,
-     "level": 0.71
-    },
-    {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": -0.1,
-     "shape": 0.43,
-     "level": 0.81
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.12,
-     "shape": 0.53,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.57,
-    "resonance": 0.21,
-    "drive": 0.3,
-    "envAmount": 0.34,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.27,
-    "sustain": 0.14,
-    "release": 0.33
-   },
-   "lfo": {
-    "rate": 0.56,
-    "amount": 0.15,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -19569,310 +18323,78 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.43,
-    "delay": 0.23,
-    "chorus": 0.19,
-    "distortion": 0.11,
-    "mix": 0.45,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.344,
+    "delay": 0.31,
+    "chorus": 0.208,
+    "distortion": 0.0,
+    "mix": 0.509,
+    "reverbSize": 0.778,
+    "lowCut": 200
    },
-   "master": 0.565,
+   "master": 0.663,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.046,
+    "width": 0.634
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 249,
-   "name": "PL Short Stab",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.15,
-     "shape": 0.16,
-     "level": 0.53
-    },
-    {
-     "wave": "Sine",
-     "pitch": 12,
-     "fine": -0.07,
-     "shape": 0.65,
-     "level": 0.67
-    },
-    {
-     "wave": "Saw",
-     "pitch": -12,
-     "fine": 0.04,
-     "shape": 0.63,
-     "level": 0.85
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": -0.15,
-     "shape": 0.75,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.55,
-    "resonance": 0.26,
-    "drive": 0.07,
-    "envAmount": 0.69,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.13,
-    "sustain": 0.08,
-    "release": 0.32
-   },
-   "lfo": {
-    "rate": 0.54,
-    "amount": 0.13,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.33,
-    "delay": 0.33,
-    "chorus": 0.07,
-    "distortion": 0.02,
-    "mix": 0.53,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.772,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 250,
-   "name": "PL Shiny Pizz",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": -12,
-     "fine": -0.09,
-     "shape": 0.58,
-     "level": 0.61
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.14,
-     "shape": 0.58,
-     "level": 0.53
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.11,
-     "shape": 0.11,
-     "level": 0.0
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.14,
-     "shape": 0.47,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.77,
-    "resonance": 0.27,
-    "drive": 0.05,
-    "envAmount": 0.45,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.26,
-    "sustain": 0.15,
-    "release": 0.15
-   },
-   "lfo": {
-    "rate": 0.24,
-    "amount": 0.03,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.46,
-    "delay": 0.44,
-    "chorus": 0.13,
-    "distortion": 0.15,
-    "mix": 0.41,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.539,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 251,
-   "name": "PL Short Pluck",
+   "id": 233,
+   "name": "PL Honey Marimba Pluck",
    "category": "Pluck",
    "oscillators": [
     {
      "wave": "Sine",
-     "pitch": 12,
-     "fine": -0.05,
-     "shape": 0.82,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
      "pitch": 0,
-     "fine": 0.04,
-     "shape": 0.49,
-     "level": 0.85
-    },
-    {
-     "wave": "Sine",
-     "pitch": 12,
-     "fine": 0.12,
-     "shape": 0.22,
+     "fine": 0.0,
+     "shape": 0.474,
      "level": 0.8
     },
     {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": -0.14,
-     "shape": 0.22,
-     "level": 0.83
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.72,
-    "resonance": 0.26,
-    "drive": 0.15,
-    "envAmount": 0.29,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.18,
-    "sustain": 0.1,
-    "release": 0.31
-   },
-   "lfo": {
-    "rate": 0.69,
-    "amount": 0.15,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.45,
-    "delay": 0.29,
-    "chorus": 0.1,
-    "distortion": 0.05,
-    "mix": 0.57,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.565,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 252,
-   "name": "PL Shiny Pop",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.09,
-     "shape": 0.04,
-     "level": 0.85
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.18
     },
     {
-     "wave": "Triangle",
+     "wave": "Sine",
      "pitch": 0,
-     "fine": 0.06,
-     "shape": 0.26,
-     "level": 0.62
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.06,
-     "shape": 0.8,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     },
     {
      "wave": "Sine",
      "pitch": 0,
-     "fine": 0.13,
-     "shape": 0.32,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.72,
-    "resonance": 0.36,
-    "drive": 0.22,
-    "envAmount": 0.25,
-    "keytrack": 0.5
+    "cutoff": 0.451,
+    "resonance": 0.123,
+    "drive": 0.032,
+    "envAmount": 0.357,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.11,
-    "sustain": 0.11,
-    "release": 0.25
+    "attack": 0.009,
+    "decay": 0.303,
+    "sustain": 0.046,
+    "release": 0.456
    },
    "lfo": {
-    "rate": 0.65,
-    "amount": 0.19,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -19881,77 +18403,79 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.22,
-    "delay": 0.4,
-    "chorus": 0.08,
-    "distortion": 0.02,
-    "mix": 0.53,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.312,
+    "delay": 0.334,
+    "chorus": 0.206,
+    "distortion": 0.0,
+    "mix": 0.509,
+    "reverbSize": 0.777,
+    "lowCut": 200
    },
-   "master": 0.801,
+   "master": 0.676,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.063,
+    "width": 0.633
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 253,
-   "name": "PL Shiny Crystal",
+   "id": 234,
+   "name": "PL Cotton Kalimba Pluck",
    "category": "Pluck",
    "oscillators": [
     {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.03,
-     "shape": 0.75,
-     "level": 0.85
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.522,
+     "level": 0.6
     },
     {
      "wave": "Triangle",
-     "pitch": 12,
-     "fine": 0.04,
-     "shape": 0.64,
-     "level": 0.75
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.45
     },
     {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": -0.01,
-     "shape": 0.66,
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     },
     {
      "wave": "Sine",
      "pitch": 0,
-     "fine": -0.02,
-     "shape": 0.24,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.42,
-    "resonance": 0.15,
-    "drive": 0.09,
-    "envAmount": 0.57,
-    "keytrack": 0.5
+    "cutoff": 0.448,
+    "resonance": 0.136,
+    "drive": 0.002,
+    "envAmount": 0.359,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.12,
-    "sustain": 0.09,
-    "release": 0.24
+    "attack": 0.011,
+    "decay": 0.338,
+    "sustain": 0.07,
+    "release": 0.423
    },
    "lfo": {
-    "rate": 0.21,
-    "amount": 0.18,
-    "target": "Volume"
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
    },
    "arp": {
     "enabled": false,
@@ -19959,77 +18483,79 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.28,
-    "delay": 0.44,
-    "chorus": 0.11,
-    "distortion": 0.13,
-    "mix": 0.56,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.312,
+    "delay": 0.339,
+    "chorus": 0.291,
+    "distortion": 0.0,
+    "mix": 0.498,
+    "reverbSize": 0.686,
+    "lowCut": 200
    },
-   "master": 0.803,
+   "master": 0.71,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.051,
+    "width": 0.698
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 254,
-   "name": "PL Shiny Bell",
+   "id": 235,
+   "name": "PL Cedar Glass Pluck",
    "category": "Pluck",
    "oscillators": [
     {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": -0.13,
-     "shape": 0.67,
-     "level": 0.78
+     "wave": "Wavetable",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.382,
+     "level": 0.65
     },
     {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.13,
-     "shape": 0.83,
-     "level": 0.85
+     "wave": "Sine",
+     "pitch": 24,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.08
     },
     {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.1,
-     "shape": 0.32,
-     "level": 0.0
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
     },
     {
      "wave": "Sine",
      "pitch": 0,
-     "fine": 0.06,
-     "shape": 0.93,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.77,
-    "resonance": 0.19,
-    "drive": 0.15,
-    "envAmount": 0.35,
-    "keytrack": 0.5
+    "cutoff": 0.379,
+    "resonance": 0.099,
+    "drive": 0.021,
+    "envAmount": 0.49,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.24,
-    "sustain": 0.12,
-    "release": 0.17
+    "attack": 0.008,
+    "decay": 0.352,
+    "sustain": 0.089,
+    "release": 0.453
    },
    "lfo": {
-    "rate": 0.2,
-    "amount": 0.19,
-    "target": "Volume"
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
    },
    "arp": {
     "enabled": false,
@@ -20037,155 +18563,159 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.3,
-    "delay": 0.21,
-    "chorus": 0.18,
-    "distortion": 0.04,
-    "mix": 0.48,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.315,
+    "delay": 0.323,
+    "chorus": 0.29,
+    "distortion": 0.0,
+    "mix": 0.499,
+    "reverbSize": 0.704,
+    "lowCut": 200
    },
-   "master": 0.536,
+   "master": 0.756,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.04,
+    "width": 0.669
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 255,
-   "name": "PL Short Drops",
+   "id": 236,
+   "name": "PL Fireplace Tropical Pluck",
    "category": "Pluck",
    "oscillators": [
     {
      "wave": "Square",
      "pitch": 0,
-     "fine": -0.11,
-     "shape": 0.08,
-     "level": 0.67
+     "fine": 0.0,
+     "shape": 0.461,
+     "level": 0.5
     },
     {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": -0.0,
-     "shape": 0.24,
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.336,
+    "resonance": 0.081,
+    "drive": 0.046,
+    "envAmount": 0.529,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.009,
+    "decay": 0.305,
+    "sustain": 0.045,
+    "release": 0.433
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.323,
+    "delay": 0.29,
+    "chorus": 0.238,
+    "distortion": 0.0,
+    "mix": 0.519,
+    "reverbSize": 0.751,
+    "lowCut": 200
+   },
+   "master": 0.564,
+   "unison": {
+    "voices": 3,
+    "detune": 0.041,
+    "width": 0.694
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 237,
+   "name": "PL Harbour Pop Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
      "level": 0.7
     },
     {
      "wave": "Saw",
      "pitch": 0,
-     "fine": -0.11,
-     "shape": 1.0,
-     "level": 0.79
+     "fine": 0.055,
+     "shape": 0.05,
+     "level": 0.25
     },
     {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": -0.02,
-     "shape": 0.13,
-     "level": 0.51
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.52,
-    "resonance": 0.22,
-    "drive": 0.24,
-    "envAmount": 0.65,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.19,
-    "sustain": 0.06,
-    "release": 0.35
-   },
-   "lfo": {
-    "rate": 0.33,
-    "amount": 0.0,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.28,
-    "delay": 0.43,
-    "chorus": 0.09,
-    "distortion": 0.02,
-    "mix": 0.51,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.598,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 256,
-   "name": "PL Shiny Drops",
-   "category": "Pluck",
-   "oscillators": [
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.25
+    },
     {
      "wave": "Sine",
      "pitch": 0,
-     "fine": -0.0,
-     "shape": 0.89,
-     "level": 0.79
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.09,
-     "shape": 0.36,
-     "level": 0.85
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.11,
-     "shape": 0.94,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": 0.06,
-     "shape": 0.33,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.64,
-    "resonance": 0.17,
-    "drive": 0.14,
-    "envAmount": 0.55,
-    "keytrack": 0.5
+    "cutoff": 0.321,
+    "resonance": 0.084,
+    "drive": 0.017,
+    "envAmount": 0.57,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.23,
-    "sustain": 0.11,
-    "release": 0.4
+    "attack": 0.012,
+    "decay": 0.335,
+    "sustain": 0.067,
+    "release": 0.435
    },
    "lfo": {
-    "rate": 0.6,
-    "amount": 0.22,
-    "target": "Volume"
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
    },
    "arp": {
     "enabled": false,
@@ -20193,77 +18723,79 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.59,
-    "delay": 0.29,
-    "chorus": 0.16,
-    "distortion": 0.09,
-    "mix": 0.46,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.302,
+    "delay": 0.254,
+    "chorus": 0.209,
+    "distortion": 0.0,
+    "mix": 0.511,
+    "reverbSize": 0.731,
+    "lowCut": 200
    },
-   "master": 0.598,
+   "master": 0.66,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.058,
+    "width": 0.561
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 257,
-   "name": "PL Glassy Pizz",
+   "id": 238,
+   "name": "PL Velvet Wide Pluck",
    "category": "Pluck",
    "oscillators": [
     {
-     "wave": "Triangle",
-     "pitch": 12,
-     "fine": -0.15,
-     "shape": 0.17,
-     "level": 0.74
+     "wave": "Supersaw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.228,
+     "level": 0.55
     },
     {
      "wave": "Sine",
-     "pitch": 12,
-     "fine": 0.14,
-     "shape": 0.26,
-     "level": 0.81
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.3
     },
     {
-     "wave": "Square",
+     "wave": "Sine",
      "pitch": 0,
-     "fine": -0.0,
-     "shape": 0.36,
-     "level": 0.85
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
     },
     {
-     "wave": "Square",
+     "wave": "Sine",
      "pitch": 0,
-     "fine": -0.01,
-     "shape": 0.65,
-     "level": 0.52
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.77,
-    "resonance": 0.28,
-    "drive": 0.06,
-    "envAmount": 0.16,
-    "keytrack": 0.5
+    "cutoff": 0.287,
+    "resonance": 0.099,
+    "drive": 0.042,
+    "envAmount": 0.637,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.17,
-    "sustain": 0.0,
-    "release": 0.29
+    "attack": 0.011,
+    "decay": 0.335,
+    "sustain": 0.086,
+    "release": 0.436
    },
    "lfo": {
-    "rate": 0.21,
-    "amount": 0.03,
-    "target": "Volume"
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
    },
    "arp": {
     "enabled": false,
@@ -20271,77 +18803,159 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.22,
-    "delay": 0.48,
-    "chorus": 0.08,
-    "distortion": 0.07,
+    "reverb": 0.325,
+    "delay": 0.326,
+    "chorus": 0.287,
+    "distortion": 0.0,
     "mix": 0.51,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverbSize": 0.712,
+    "lowCut": 200
    },
-   "master": 0.546,
+   "master": 0.771,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.065,
+    "width": 0.614
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 258,
-   "name": "PL Woody Snap",
+   "id": 239,
+   "name": "PL Honey Deep Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.75
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.311,
+    "resonance": 0.098,
+    "drive": 0.045,
+    "envAmount": 0.578,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.015,
+    "decay": 0.385,
+    "sustain": 0.087,
+    "release": 0.462
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.387,
+    "delay": 0.278,
+    "chorus": 0.275,
+    "distortion": 0.0,
+    "mix": 0.489,
+    "reverbSize": 0.751,
+    "lowCut": 200
+   },
+   "master": 0.628,
+   "unison": {
+    "voices": 3,
+    "detune": 0.055,
+    "width": 0.61
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 240,
+   "name": "PL Studio Nylon Pluck",
    "category": "Pluck",
    "oscillators": [
     {
      "wave": "Saw",
-     "pitch": -12,
-     "fine": -0.12,
-     "shape": 0.88,
-     "level": 0.85
-    },
-    {
-     "wave": "Sine",
      "pitch": 0,
-     "fine": -0.15,
-     "shape": 0.12,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": -0.12,
-     "shape": 0.66,
-     "level": 0.0
+     "fine": 0.0,
+     "shape": 0.05,
+     "level": 0.55
     },
     {
      "wave": "Triangle",
      "pitch": 0,
-     "fine": 0.06,
-     "shape": 0.23,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.7,
-    "resonance": 0.23,
-    "drive": 0.25,
-    "envAmount": 0.36,
-    "keytrack": 0.5
+    "cutoff": 0.337,
+    "resonance": 0.134,
+    "drive": 0.042,
+    "envAmount": 0.569,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.21,
-    "sustain": 0.13,
-    "release": 0.37
+    "attack": 0.009,
+    "decay": 0.366,
+    "sustain": 0.053,
+    "release": 0.486
    },
    "lfo": {
-    "rate": 0.39,
-    "amount": 0.02,
-    "target": "Volume"
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
    },
    "arp": {
     "enabled": false,
@@ -20349,310 +18963,478 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.51,
-    "delay": 0.47,
-    "chorus": 0.12,
-    "distortion": 0.01,
-    "mix": 0.35,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.358,
+    "delay": 0.293,
+    "chorus": 0.286,
+    "distortion": 0.0,
+    "mix": 0.517,
+    "reverbSize": 0.692,
+    "lowCut": 200
+   },
+   "master": 0.668,
+   "unison": {
+    "voices": 3,
+    "detune": 0.059,
+    "width": 0.641
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 241,
+   "name": "PL Wooden Marimba Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.427,
+     "level": 0.8
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.18
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.41,
+    "resonance": 0.11,
+    "drive": 0.057,
+    "envAmount": 0.418,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.012,
+    "decay": 0.283,
+    "sustain": 0.045,
+    "release": 0.476
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.362,
+    "delay": 0.325,
+    "chorus": 0.205,
+    "distortion": 0.0,
+    "mix": 0.502,
+    "reverbSize": 0.695,
+    "lowCut": 200
+   },
+   "master": 0.66,
+   "unison": {
+    "voices": 3,
+    "detune": 0.042,
+    "width": 0.618
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 242,
+   "name": "PL Golden Kalimba Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.579,
+     "level": 0.6
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.452,
+    "resonance": 0.09,
+    "drive": 0.008,
+    "envAmount": 0.366,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.009,
+    "decay": 0.321,
+    "sustain": 0.095,
+    "release": 0.471
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.326,
+    "delay": 0.331,
+    "chorus": 0.217,
+    "distortion": 0.0,
+    "mix": 0.512,
+    "reverbSize": 0.689,
+    "lowCut": 200
+   },
+   "master": 0.78,
+   "unison": {
+    "voices": 3,
+    "detune": 0.048,
+    "width": 0.64
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 243,
+   "name": "PL Coastline Glass Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Wavetable",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.355,
+     "level": 0.65
+    },
+    {
+     "wave": "Sine",
+     "pitch": 24,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.08
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.399,
+    "resonance": 0.099,
+    "drive": 0.032,
+    "envAmount": 0.507,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.009,
+    "decay": 0.363,
+    "sustain": 0.086,
+    "release": 0.446
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.358,
+    "delay": 0.334,
+    "chorus": 0.239,
+    "distortion": 0.0,
+    "mix": 0.496,
+    "reverbSize": 0.736,
+    "lowCut": 200
+   },
+   "master": 0.666,
+   "unison": {
+    "voices": 3,
+    "detune": 0.054,
+    "width": 0.578
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 244,
+   "name": "PL Honey Tropical Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.49,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.324,
+    "resonance": 0.111,
+    "drive": 0.02,
+    "envAmount": 0.547,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.013,
+    "decay": 0.296,
+    "sustain": 0.098,
+    "release": 0.454
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.364,
+    "delay": 0.265,
+    "chorus": 0.28,
+    "distortion": 0.0,
+    "mix": 0.516,
+    "reverbSize": 0.714,
+    "lowCut": 200
+   },
+   "master": 0.559,
+   "unison": {
+    "voices": 3,
+    "detune": 0.055,
+    "width": 0.603
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 245,
+   "name": "PL Wooden Pop Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.7
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.065,
+     "shape": 0.05,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.331,
+    "resonance": 0.135,
+    "drive": 0.029,
+    "envAmount": 0.547,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.01,
+    "decay": 0.345,
+    "sustain": 0.081,
+    "release": 0.442
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.33,
+    "delay": 0.282,
+    "chorus": 0.252,
+    "distortion": 0.0,
+    "mix": 0.493,
+    "reverbSize": 0.749,
+    "lowCut": 200
    },
    "master": 0.638,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.045,
+    "width": 0.551
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 259,
-   "name": "PL Airy Snap",
+   "id": 246,
+   "name": "PL Paper Wide Pluck",
    "category": "Pluck",
    "oscillators": [
     {
-     "wave": "Sine",
-     "pitch": -12,
-     "fine": -0.1,
-     "shape": 0.18,
-     "level": 0.85
-    },
-    {
-     "wave": "Sine",
-     "pitch": -12,
-     "fine": 0.03,
-     "shape": 0.5,
-     "level": 0.73
-    },
-    {
-     "wave": "Triangle",
-     "pitch": -12,
-     "fine": 0.04,
-     "shape": 0.28,
-     "level": 0.0
-    },
-    {
-     "wave": "Triangle",
+     "wave": "Supersaw",
      "pitch": 0,
-     "fine": -0.1,
-     "shape": 0.92,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.62,
-    "resonance": 0.24,
-    "drive": 0.18,
-    "envAmount": 0.19,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.25,
-    "sustain": 0.07,
-    "release": 0.36
-   },
-   "lfo": {
-    "rate": 0.39,
-    "amount": 0.06,
-    "target": "Volume"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.55,
-    "delay": 0.35,
-    "chorus": 0.07,
-    "distortion": 0.03,
-    "mix": 0.3,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.63,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 260,
-   "name": "PL Soft Crystal",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Sine",
-     "pitch": 12,
-     "fine": -0.02,
-     "shape": 0.17,
-     "level": 0.71
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.03,
-     "shape": 0.99,
-     "level": 0.75
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.12,
-     "shape": 0.34,
-     "level": 0.56
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.15,
-     "shape": 0.52,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.6,
-    "resonance": 0.23,
-    "drive": 0.26,
-    "envAmount": 0.12,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.18,
-    "sustain": 0.04,
-    "release": 0.24
-   },
-   "lfo": {
-    "rate": 0.43,
-    "amount": 0.09,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.37,
-    "delay": 0.35,
-    "chorus": 0.18,
-    "distortion": 0.01,
-    "mix": 0.63,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.527,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 261,
-   "name": "PL Short Kalimba",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.09,
-     "shape": 0.67,
-     "level": 0.77
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 12,
-     "fine": 0.1,
-     "shape": 0.46,
-     "level": 0.68
-    },
-    {
-     "wave": "Sine",
-     "pitch": 12,
      "fine": 0.0,
-     "shape": 0.48,
-     "level": 0.69
+     "shape": 0.219,
+     "level": 0.55
     },
     {
-     "wave": "Saw",
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.3
+    },
+    {
+     "wave": "Sine",
      "pitch": 0,
-     "fine": -0.07,
-     "shape": 0.83,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.41,
-    "resonance": 0.25,
-    "drive": 0.21,
-    "envAmount": 0.21,
-    "keytrack": 0.5
+    "cutoff": 0.312,
+    "resonance": 0.131,
+    "drive": 0.023,
+    "envAmount": 0.613,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.28,
-    "sustain": 0.14,
-    "release": 0.19
+    "attack": 0.014,
+    "decay": 0.339,
+    "sustain": 0.092,
+    "release": 0.454
    },
    "lfo": {
-    "rate": 0.28,
-    "amount": 0.22,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.47,
-    "delay": 0.36,
-    "chorus": 0.09,
-    "distortion": 0.06,
-    "mix": 0.65,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.767,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 262,
-   "name": "PL Tropical Raindrop",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.11,
-     "shape": 0.66,
-     "level": 0.79
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.07,
-     "shape": 0.87,
-     "level": 0.85
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.08,
-     "shape": 0.16,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.05,
-     "shape": 0.86,
-     "level": 0.64
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.71,
-    "resonance": 0.21,
-    "drive": 0.29,
-    "envAmount": 0.2,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.14,
-    "sustain": 0.06,
-    "release": 0.24
-   },
-   "lfo": {
-    "rate": 0.33,
-    "amount": 0.1,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -20661,154 +19443,558 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.59,
-    "delay": 0.36,
-    "chorus": 0.17,
-    "distortion": 0.07,
-    "mix": 0.4,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.359,
+    "delay": 0.335,
+    "chorus": 0.244,
+    "distortion": 0.0,
+    "mix": 0.511,
+    "reverbSize": 0.748,
+    "lowCut": 200
    },
-   "master": 0.661,
+   "master": 0.737,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.063,
+    "width": 0.554
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 263,
-   "name": "PL Airy Bell",
+   "id": 247,
+   "name": "PL Sunday Deep Pluck",
    "category": "Pluck",
    "oscillators": [
     {
-     "wave": "Square",
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.75
+    },
+    {
+     "wave": "Sine",
      "pitch": -12,
-     "fine": -0.01,
-     "shape": 0.83,
-     "level": 0.79
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.303,
+    "resonance": 0.081,
+    "drive": 0.06,
+    "envAmount": 0.531,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.011,
+    "decay": 0.394,
+    "sustain": 0.047,
+    "release": 0.449
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.314,
+    "delay": 0.245,
+    "chorus": 0.258,
+    "distortion": 0.0,
+    "mix": 0.474,
+    "reverbSize": 0.775,
+    "lowCut": 200
+   },
+   "master": 0.641,
+   "unison": {
+    "voices": 3,
+    "detune": 0.044,
+    "width": 0.655
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 248,
+   "name": "PL Warm Light Nylon Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.05,
+     "level": 0.55
     },
     {
      "wave": "Triangle",
      "pitch": 0,
-     "fine": -0.02,
-     "shape": 0.26,
-     "level": 0.58
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.331,
+    "resonance": 0.098,
+    "drive": 0.006,
+    "envAmount": 0.56,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.013,
+    "decay": 0.38,
+    "sustain": 0.078,
+    "release": 0.439
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.394,
+    "delay": 0.333,
+    "chorus": 0.211,
+    "distortion": 0.0,
+    "mix": 0.52,
+    "reverbSize": 0.771,
+    "lowCut": 200
+   },
+   "master": 0.726,
+   "unison": {
+    "voices": 3,
+    "detune": 0.062,
+    "width": 0.638
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 249,
+   "name": "PL Velvet Marimba Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.403,
+     "level": 0.8
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.18
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.444,
+    "resonance": 0.13,
+    "drive": 0.031,
+    "envAmount": 0.384,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.012,
+    "decay": 0.294,
+    "sustain": 0.071,
+    "release": 0.467
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.366,
+    "delay": 0.298,
+    "chorus": 0.272,
+    "distortion": 0.0,
+    "mix": 0.462,
+    "reverbSize": 0.763,
+    "lowCut": 200
+   },
+   "master": 0.681,
+   "unison": {
+    "voices": 3,
+    "detune": 0.066,
+    "width": 0.555
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 250,
+   "name": "PL Honey Kalimba Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.528,
+     "level": 0.6
     },
     {
      "wave": "Triangle",
-     "pitch": 12,
-     "fine": 0.01,
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.477,
+    "resonance": 0.075,
+    "drive": 0.038,
+    "envAmount": 0.304,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.009,
+    "decay": 0.327,
+    "sustain": 0.082,
+    "release": 0.458
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.345,
+    "delay": 0.278,
+    "chorus": 0.241,
+    "distortion": 0.0,
+    "mix": 0.482,
+    "reverbSize": 0.717,
+    "lowCut": 200
+   },
+   "master": 0.695,
+   "unison": {
+    "voices": 3,
+    "detune": 0.047,
+    "width": 0.632
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 251,
+   "name": "PL Paper Glass Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Wavetable",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.364,
+     "level": 0.65
+    },
+    {
+     "wave": "Sine",
+     "pitch": 24,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.08
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.354,
+    "resonance": 0.081,
+    "drive": 0.056,
+    "envAmount": 0.536,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.01,
+    "decay": 0.35,
+    "sustain": 0.062,
+    "release": 0.445
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.303,
+    "delay": 0.335,
+    "chorus": 0.225,
+    "distortion": 0.0,
+    "mix": 0.518,
+    "reverbSize": 0.763,
+    "lowCut": 200
+   },
+   "master": 0.66,
+   "unison": {
+    "voices": 3,
+    "detune": 0.067,
+    "width": 0.554
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 252,
+   "name": "PL Sunday Tropical Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.492,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.324,
+    "resonance": 0.078,
+    "drive": 0.029,
+    "envAmount": 0.512,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.015,
+    "decay": 0.3,
+    "sustain": 0.087,
+    "release": 0.444
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.312,
+    "delay": 0.273,
+    "chorus": 0.259,
+    "distortion": 0.0,
+    "mix": 0.485,
+    "reverbSize": 0.775,
+    "lowCut": 200
+   },
+   "master": 0.558,
+   "unison": {
+    "voices": 3,
+    "detune": 0.047,
+    "width": 0.665
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 253,
+   "name": "PL Cedar Pop Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
      "shape": 0.1,
      "level": 0.7
     },
     {
      "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.068,
+     "shape": 0.05,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
      "pitch": -12,
-     "fine": -0.13,
-     "shape": 0.97,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.77,
-    "resonance": 0.3,
-    "drive": 0.2,
-    "envAmount": 0.16,
-    "keytrack": 0.5
+    "cutoff": 0.316,
+    "resonance": 0.138,
+    "drive": 0.058,
+    "envAmount": 0.522,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.25,
-    "sustain": 0.08,
-    "release": 0.35
+    "attack": 0.009,
+    "decay": 0.332,
+    "sustain": 0.069,
+    "release": 0.465
    },
    "lfo": {
-    "rate": 0.41,
-    "amount": 0.05,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.59,
-    "delay": 0.21,
-    "chorus": 0.1,
-    "distortion": 0.01,
-    "mix": 0.39,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.474,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 264,
-   "name": "PL Tropical Pluck",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.08,
-     "shape": 0.83,
-     "level": 0.54
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.01,
-     "shape": 0.15,
-     "level": 0.52
-    },
-    {
-     "wave": "Saw",
-     "pitch": -12,
-     "fine": 0.06,
-     "shape": 0.57,
-     "level": 0.58
-    },
-    {
-     "wave": "Triangle",
-     "pitch": -12,
-     "fine": -0.1,
-     "shape": 0.5,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.51,
-    "resonance": 0.28,
-    "drive": 0.09,
-    "envAmount": 0.64,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.11,
-    "sustain": 0.08,
-    "release": 0.31
-   },
-   "lfo": {
-    "rate": 0.28,
-    "amount": 0.24,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -20817,544 +20003,78 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.44,
-    "delay": 0.29,
-    "chorus": 0.16,
-    "distortion": 0.15,
-    "mix": 0.3,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.877,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 265,
-   "name": "PL Crisp Pluck",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.1,
-     "shape": 0.78,
-     "level": 0.85
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.1,
-     "shape": 0.36,
-     "level": 0.56
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 12,
-     "fine": -0.03,
-     "shape": 0.11,
-     "level": 0.0
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.03,
-     "shape": 0.34,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.5,
-    "resonance": 0.39,
-    "drive": 0.26,
-    "envAmount": 0.51,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.13,
-    "sustain": 0.11,
-    "release": 0.29
-   },
-   "lfo": {
-    "rate": 0.64,
-    "amount": 0.11,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.47,
-    "delay": 0.27,
-    "chorus": 0.13,
-    "distortion": 0.07,
-    "mix": 0.4,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.753,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 266,
-   "name": "PL Tiny Raindrop",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.08,
-     "shape": 0.65,
-     "level": 0.64
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.04,
-     "shape": 0.58,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": 0.12,
-     "shape": 0.77,
-     "level": 0.0
-    },
-    {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": -0.11,
-     "shape": 0.26,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.52,
-    "resonance": 0.28,
-    "drive": 0.07,
-    "envAmount": 0.49,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.26,
-    "sustain": 0.12,
-    "release": 0.31
-   },
-   "lfo": {
-    "rate": 0.46,
-    "amount": 0.24,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.5,
-    "delay": 0.22,
-    "chorus": 0.05,
-    "distortion": 0.1,
-    "mix": 0.62,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.619,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 267,
-   "name": "PL Crisp Kalimba",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.15,
-     "shape": 0.36,
-     "level": 0.58
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.02,
-     "shape": 0.91,
-     "level": 0.6
-    },
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": 0.05,
-     "shape": 0.5,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": 0.05,
-     "shape": 0.63,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.73,
-    "resonance": 0.19,
-    "drive": 0.16,
-    "envAmount": 0.57,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.23,
-    "sustain": 0.05,
-    "release": 0.22
-   },
-   "lfo": {
-    "rate": 0.12,
-    "amount": 0.01,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.3,
-    "delay": 0.48,
-    "chorus": 0.13,
-    "distortion": 0.13,
-    "mix": 0.57,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.541,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 268,
-   "name": "PL Short Crystal",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.02,
-     "shape": 1.0,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.07,
-     "shape": 0.32,
-     "level": 0.65
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.08,
-     "shape": 0.74,
-     "level": 0.85
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.02,
-     "shape": 0.42,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.76,
-    "resonance": 0.18,
-    "drive": 0.27,
-    "envAmount": 0.41,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.16,
-    "sustain": 0.12,
-    "release": 0.25
-   },
-   "lfo": {
-    "rate": 0.54,
-    "amount": 0.04,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.31,
-    "delay": 0.43,
-    "chorus": 0.1,
+    "reverb": 0.342,
+    "delay": 0.33,
+    "chorus": 0.255,
     "distortion": 0.0,
-    "mix": 0.63,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "mix": 0.493,
+    "reverbSize": 0.771,
+    "lowCut": 200
    },
-   "master": 0.507,
+   "master": 0.632,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.055,
+    "width": 0.674
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 269,
-   "name": "PL Shiny Snap",
+   "id": 254,
+   "name": "PL Coastline Wide Pluck",
    "category": "Pluck",
    "oscillators": [
     {
-     "wave": "Triangle",
+     "wave": "Supersaw",
      "pitch": 0,
-     "fine": 0.06,
-     "shape": 0.92,
-     "level": 0.82
+     "fine": 0.0,
+     "shape": 0.164,
+     "level": 0.55
     },
     {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.06,
-     "shape": 0.62,
-     "level": 0.63
-    },
-    {
-     "wave": "Square",
+     "wave": "Sine",
      "pitch": -12,
-     "fine": -0.04,
-     "shape": 0.27,
-     "level": 0.85
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.3
     },
     {
      "wave": "Sine",
      "pitch": 0,
-     "fine": -0.13,
-     "shape": 0.23,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.4,
-    "resonance": 0.16,
-    "drive": 0.18,
-    "envAmount": 0.53,
-    "keytrack": 0.5
+    "cutoff": 0.295,
+    "resonance": 0.135,
+    "drive": 0.055,
+    "envAmount": 0.638,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.2,
-    "sustain": 0.02,
-    "release": 0.31
+    "attack": 0.013,
+    "decay": 0.327,
+    "sustain": 0.085,
+    "release": 0.494
    },
    "lfo": {
-    "rate": 0.29,
-    "amount": 0.17,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.57,
-    "delay": 0.21,
-    "chorus": 0.07,
-    "distortion": 0.02,
-    "mix": 0.44,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.624,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 270,
-   "name": "PL Tiny Tick",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": -0.1,
-     "shape": 0.87,
-     "level": 0.64
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.04,
-     "shape": 0.16,
-     "level": 0.85
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.08,
-     "shape": 0.24,
-     "level": 0.61
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": -0.04,
-     "shape": 0.31,
-     "level": 0.68
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.64,
-    "resonance": 0.38,
-    "drive": 0.18,
-    "envAmount": 0.14,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.25,
-    "sustain": 0.07,
-    "release": 0.39
-   },
-   "lfo": {
-    "rate": 0.54,
-    "amount": 0.14,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.46,
-    "delay": 0.39,
-    "chorus": 0.08,
-    "distortion": 0.09,
-    "mix": 0.44,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.683,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 271,
-   "name": "PL Airy Bubble",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.02,
-     "shape": 0.04,
-     "level": 0.5
-    },
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": -0.05,
-     "shape": 0.29,
-     "level": 0.57
-    },
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": -0.14,
-     "shape": 0.77,
-     "level": 0.85
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.07,
-     "shape": 0.42,
-     "level": 0.85
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.79,
-    "resonance": 0.35,
-    "drive": 0.24,
-    "envAmount": 0.62,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.02,
-    "decay": 0.27,
-    "sustain": 0.07,
-    "release": 0.33
-   },
-   "lfo": {
-    "rate": 0.48,
-    "amount": 0.19,
+    "rate": 0.3,
+    "amount": 0.0,
     "target": "Cutoff"
    },
    "arp": {
@@ -21363,155 +20083,79 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.37,
-    "delay": 0.44,
-    "chorus": 0.03,
-    "distortion": 0.01,
-    "mix": 0.57,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.396,
+    "delay": 0.292,
+    "chorus": 0.202,
+    "distortion": 0.0,
+    "mix": 0.47,
+    "reverbSize": 0.724,
+    "lowCut": 200
    },
-   "master": 0.474,
+   "master": 0.776,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.043,
+    "width": 0.654
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 272,
-   "name": "PL Woody Glass",
+   "id": 255,
+   "name": "PL Harbour Deep Pluck",
    "category": "Pluck",
    "oscillators": [
     {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.03,
-     "shape": 0.88,
-     "level": 0.63
-    },
-    {
      "wave": "Triangle",
      "pitch": 0,
-     "fine": -0.12,
-     "shape": 0.84,
-     "level": 0.64
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.75
     },
     {
-     "wave": "Saw",
-     "pitch": 12,
-     "fine": 0.06,
-     "shape": 0.21,
-     "level": 0.0
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.14,
-     "shape": 0.04,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.44,
-    "resonance": 0.2,
-    "drive": 0.1,
-    "envAmount": 0.52,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.27,
-    "sustain": 0.06,
-    "release": 0.32
-   },
-   "lfo": {
-    "rate": 0.35,
-    "amount": 0.23,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.27,
-    "delay": 0.39,
-    "chorus": 0.18,
-    "distortion": 0.02,
-    "mix": 0.4,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.625,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 273,
-   "name": "PL Woody Bubble",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.14,
-     "shape": 0.18,
-     "level": 0.81
-    },
-    {
-     "wave": "Saw",
+     "wave": "Sine",
      "pitch": -12,
-     "fine": -0.11,
-     "shape": 0.46,
-     "level": 0.51
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.12
     },
     {
      "wave": "Sine",
      "pitch": 0,
-     "fine": 0.03,
-     "shape": 0.23,
-     "level": 0.59
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.05,
-     "shape": 0.07,
-     "level": 0.61
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.63,
-    "resonance": 0.18,
-    "drive": 0.25,
-    "envAmount": 0.21,
-    "keytrack": 0.5
+    "cutoff": 0.29,
+    "resonance": 0.132,
+    "drive": 0.045,
+    "envAmount": 0.527,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.16,
-    "sustain": 0.11,
-    "release": 0.31
+    "attack": 0.012,
+    "decay": 0.379,
+    "sustain": 0.092,
+    "release": 0.435
    },
    "lfo": {
-    "rate": 0.6,
-    "amount": 0.15,
-    "target": "Volume"
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
    },
    "arp": {
     "enabled": false,
@@ -21519,467 +20163,239 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.58,
-    "delay": 0.44,
-    "chorus": 0.09,
-    "distortion": 0.12,
-    "mix": 0.35,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.371,
+    "delay": 0.319,
+    "chorus": 0.27,
+    "distortion": 0.0,
+    "mix": 0.495,
+    "reverbSize": 0.701,
+    "lowCut": 200
    },
-   "master": 0.757,
+   "master": 0.611,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.064,
+    "width": 0.555
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 274,
-   "name": "PL Bright Pluck",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": -12,
-     "fine": -0.03,
-     "shape": 0.02,
-     "level": 0.59
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.07,
-     "shape": 0.75,
-     "level": 0.69
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": -0.04,
-     "shape": 0.95,
-     "level": 0.62
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 12,
-     "fine": -0.08,
-     "shape": 0.77,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.74,
-    "resonance": 0.35,
-    "drive": 0.25,
-    "envAmount": 0.26,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.22,
-    "sustain": 0.05,
-    "release": 0.35
-   },
-   "lfo": {
-    "rate": 0.19,
-    "amount": 0.19,
-    "target": "Volume"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.59,
-    "delay": 0.2,
-    "chorus": 0.13,
-    "distortion": 0.02,
-    "mix": 0.7,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.524,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 275,
-   "name": "PL Short Glass",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.06,
-     "shape": 0.54,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.13,
-     "shape": 0.9,
-     "level": 0.63
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.07,
-     "shape": 0.13,
-     "level": 0.0
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 12,
-     "fine": 0.07,
-     "shape": 0.49,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.42,
-    "resonance": 0.22,
-    "drive": 0.26,
-    "envAmount": 0.55,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.28,
-    "sustain": 0.05,
-    "release": 0.3
-   },
-   "lfo": {
-    "rate": 0.21,
-    "amount": 0.12,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.41,
-    "delay": 0.39,
-    "chorus": 0.12,
-    "distortion": 0.02,
-    "mix": 0.53,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.49,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 276,
-   "name": "PL Soft Pop",
+   "id": 256,
+   "name": "PL Wooden Nylon Pluck",
    "category": "Pluck",
    "oscillators": [
     {
      "wave": "Saw",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.43,
-     "level": 0.85
+     "shape": 0.05,
+     "level": 0.55
     },
     {
-     "wave": "Saw",
+     "wave": "Triangle",
      "pitch": 0,
-     "fine": -0.07,
-     "shape": 0.55,
-     "level": 0.81
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.14,
-     "shape": 0.66,
-     "level": 0.82
-    },
-    {
-     "wave": "Square",
-     "pitch": 12,
-     "fine": 0.03,
-     "shape": 0.79,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.49,
-    "resonance": 0.32,
-    "drive": 0.12,
-    "envAmount": 0.68,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.18,
-    "sustain": 0.15,
-    "release": 0.3
-   },
-   "lfo": {
-    "rate": 0.28,
-    "amount": 0.06,
-    "target": "Pitch"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.55,
-    "delay": 0.36,
-    "chorus": 0.19,
-    "distortion": 0.13,
-    "mix": 0.53,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.543,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 277,
-   "name": "PL Woody Kalimba",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.12,
-     "shape": 0.12,
-     "level": 0.7
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
     },
     {
      "wave": "Sine",
      "pitch": -12,
-     "fine": -0.1,
-     "shape": 0.49,
-     "level": 0.85
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.09,
-     "shape": 0.52,
-     "level": 0.82
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": -0.02,
-     "shape": 0.99,
-     "level": 0.73
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.59,
-    "resonance": 0.2,
-    "drive": 0.27,
-    "envAmount": 0.54,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.2,
-    "sustain": 0.07,
-    "release": 0.39
-   },
-   "lfo": {
-    "rate": 0.15,
-    "amount": 0.19,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.49,
-    "delay": 0.4,
-    "chorus": 0.1,
-    "distortion": 0.08,
-    "mix": 0.62,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.659,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 278,
-   "name": "PL Soft Drops",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": -0.14,
-     "shape": 0.52,
-     "level": 0.5
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.14,
-     "shape": 0.19,
-     "level": 0.65
-    },
-    {
-     "wave": "Triangle",
-     "pitch": -12,
-     "fine": -0.02,
-     "shape": 0.42,
-     "level": 0.73
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 12,
-     "fine": -0.09,
-     "shape": 0.03,
-     "level": 0.85
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.48,
-    "resonance": 0.35,
-    "drive": 0.28,
-    "envAmount": 0.49,
-    "keytrack": 0.5
-   },
-   "ampEnvelope": {
-    "attack": 0.01,
-    "decay": 0.29,
-    "sustain": 0.06,
-    "release": 0.25
-   },
-   "lfo": {
-    "rate": 0.23,
-    "amount": 0.2,
-    "target": "Shape"
-   },
-   "arp": {
-    "enabled": false,
-    "rate": null,
-    "octaves": null
-   },
-   "fx": {
-    "reverb": 0.28,
-    "delay": 0.38,
-    "chorus": 0.09,
-    "distortion": 0.01,
-    "mix": 0.45,
-    "reverbSize": 0.5,
-    "lowCut": 120
-   },
-   "master": 0.647,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
-  },
-  {
-   "id": 279,
-   "name": "PL Tropical Bubble",
-   "category": "Pluck",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.04,
-     "shape": 0.49,
-     "level": 0.52
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
     },
     {
      "wave": "Sine",
      "pitch": 0,
-     "fine": -0.01,
+     "fine": 0.0,
      "shape": 0.3,
-     "level": 0.54
-    },
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": -0.03,
-     "shape": 0.48,
-     "level": 0.0
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.06,
-     "shape": 0.91,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.65,
-    "resonance": 0.2,
-    "drive": 0.13,
-    "envAmount": 0.51,
-    "keytrack": 0.5
+    "cutoff": 0.305,
+    "resonance": 0.085,
+    "drive": 0.038,
+    "envAmount": 0.572,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.21,
-    "sustain": 0.05,
-    "release": 0.15
+    "attack": 0.01,
+    "decay": 0.366,
+    "sustain": 0.068,
+    "release": 0.44
    },
    "lfo": {
-    "rate": 0.27,
-    "amount": 0.12,
-    "target": "Volume"
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.313,
+    "delay": 0.318,
+    "chorus": 0.212,
+    "distortion": 0.0,
+    "mix": 0.491,
+    "reverbSize": 0.694,
+    "lowCut": 200
+   },
+   "master": 0.7,
+   "unison": {
+    "voices": 3,
+    "detune": 0.048,
+    "width": 0.609
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 257,
+   "name": "PL Harbour Marimba Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.411,
+     "level": 0.8
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.18
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.417,
+    "resonance": 0.122,
+    "drive": 0.049,
+    "envAmount": 0.359,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.012,
+    "decay": 0.314,
+    "sustain": 0.083,
+    "release": 0.468
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.343,
+    "delay": 0.278,
+    "chorus": 0.24,
+    "distortion": 0.0,
+    "mix": 0.452,
+    "reverbSize": 0.701,
+    "lowCut": 200
+   },
+   "master": 0.712,
+   "unison": {
+    "voices": 3,
+    "detune": 0.056,
+    "width": 0.666
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 258,
+   "name": "PL Harbour Kalimba Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.511,
+     "level": 0.6
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.453,
+    "resonance": 0.108,
+    "drive": 0.03,
+    "envAmount": 0.342,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.015,
+    "decay": 0.329,
+    "sustain": 0.071,
+    "release": 0.498
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
    },
    "arp": {
     "enabled": false,
@@ -21988,76 +20404,78 @@
    },
    "fx": {
     "reverb": 0.37,
-    "delay": 0.39,
-    "chorus": 0.11,
-    "distortion": 0.02,
-    "mix": 0.53,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "delay": 0.33,
+    "chorus": 0.253,
+    "distortion": 0.0,
+    "mix": 0.455,
+    "reverbSize": 0.722,
+    "lowCut": 200
    },
-   "master": 0.606,
+   "master": 0.732,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.045,
+    "width": 0.595
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
-   "id": 280,
-   "name": "PL Short Bell",
+   "id": 259,
+   "name": "PL Warm Light Glass Pluck",
    "category": "Pluck",
    "oscillators": [
     {
-     "wave": "Saw",
-     "pitch": 12,
-     "fine": -0.04,
-     "shape": 0.88,
-     "level": 0.85
+     "wave": "Wavetable",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.339,
+     "level": 0.65
+    },
+    {
+     "wave": "Sine",
+     "pitch": 24,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.08
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
     },
     {
      "wave": "Sine",
      "pitch": 0,
-     "fine": 0.13,
-     "shape": 0.8,
-     "level": 0.85
-    },
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.07,
-     "shape": 0.16,
-     "level": 0.64
-    },
-    {
-     "wave": "Triangle",
-     "pitch": -12,
-     "fine": -0.13,
-     "shape": 0.85,
+     "fine": 0.0,
+     "shape": 0.3,
      "level": 0.0
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.67,
-    "resonance": 0.35,
-    "drive": 0.27,
-    "envAmount": 0.56,
-    "keytrack": 0.5
+    "cutoff": 0.349,
+    "resonance": 0.061,
+    "drive": 0.051,
+    "envAmount": 0.517,
+    "keytrack": 0.65
    },
    "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.13,
-    "sustain": 0.14,
-    "release": 0.23
+    "attack": 0.011,
+    "decay": 0.364,
+    "sustain": 0.064,
+    "release": 0.44
    },
    "lfo": {
-    "rate": 0.19,
-    "amount": 0.05,
-    "target": "Volume"
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
    },
    "arp": {
     "enabled": false,
@@ -22065,24 +20483,1706 @@
     "octaves": null
    },
    "fx": {
-    "reverb": 0.49,
-    "delay": 0.32,
-    "chorus": 0.17,
-    "distortion": 0.11,
-    "mix": 0.43,
-    "reverbSize": 0.5,
-    "lowCut": 120
+    "reverb": 0.304,
+    "delay": 0.323,
+    "chorus": 0.223,
+    "distortion": 0.0,
+    "mix": 0.454,
+    "reverbSize": 0.742,
+    "lowCut": 200
    },
-   "master": 0.777,
+   "master": 0.689,
    "unison": {
     "voices": 3,
-    "detune": 0.12,
-    "width": 0.4
+    "detune": 0.066,
+    "width": 0.682
    },
    "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.4
-   }
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 260,
+   "name": "PL Paper Tropical Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.549,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.353,
+    "resonance": 0.094,
+    "drive": 0.004,
+    "envAmount": 0.506,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.01,
+    "decay": 0.301,
+    "sustain": 0.042,
+    "release": 0.454
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.303,
+    "delay": 0.309,
+    "chorus": 0.228,
+    "distortion": 0.0,
+    "mix": 0.456,
+    "reverbSize": 0.7,
+    "lowCut": 200
+   },
+   "master": 0.554,
+   "unison": {
+    "voices": 3,
+    "detune": 0.066,
+    "width": 0.594
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 261,
+   "name": "PL Sunday Pop Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.7
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.055,
+     "shape": 0.05,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.329,
+    "resonance": 0.122,
+    "drive": 0.04,
+    "envAmount": 0.561,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.011,
+    "decay": 0.347,
+    "sustain": 0.093,
+    "release": 0.466
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.324,
+    "delay": 0.304,
+    "chorus": 0.256,
+    "distortion": 0.0,
+    "mix": 0.461,
+    "reverbSize": 0.702,
+    "lowCut": 200
+   },
+   "master": 0.687,
+   "unison": {
+    "voices": 3,
+    "detune": 0.065,
+    "width": 0.675
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 262,
+   "name": "PL Golden Wide Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Supersaw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.238,
+     "level": 0.55
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.3
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.299,
+    "resonance": 0.09,
+    "drive": 0.046,
+    "envAmount": 0.606,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.015,
+    "decay": 0.346,
+    "sustain": 0.045,
+    "release": 0.5
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.338,
+    "delay": 0.326,
+    "chorus": 0.291,
+    "distortion": 0.0,
+    "mix": 0.467,
+    "reverbSize": 0.717,
+    "lowCut": 200
+   },
+   "master": 0.73,
+   "unison": {
+    "voices": 3,
+    "detune": 0.056,
+    "width": 0.681
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 263,
+   "name": "PL Silver Deep Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.75
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.319,
+    "resonance": 0.062,
+    "drive": 0.055,
+    "envAmount": 0.532,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.012,
+    "decay": 0.391,
+    "sustain": 0.081,
+    "release": 0.466
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.387,
+    "delay": 0.245,
+    "chorus": 0.211,
+    "distortion": 0.0,
+    "mix": 0.504,
+    "reverbSize": 0.709,
+    "lowCut": 200
+   },
+   "master": 0.686,
+   "unison": {
+    "voices": 3,
+    "detune": 0.053,
+    "width": 0.551
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 264,
+   "name": "PL Silver Nylon Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.05,
+     "level": 0.55
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.314,
+    "resonance": 0.138,
+    "drive": 0.047,
+    "envAmount": 0.565,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.009,
+    "decay": 0.393,
+    "sustain": 0.062,
+    "release": 0.468
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.313,
+    "delay": 0.278,
+    "chorus": 0.24,
+    "distortion": 0.0,
+    "mix": 0.453,
+    "reverbSize": 0.738,
+    "lowCut": 200
+   },
+   "master": 0.645,
+   "unison": {
+    "voices": 3,
+    "detune": 0.067,
+    "width": 0.574
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 265,
+   "name": "PL Paper Marimba Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.483,
+     "level": 0.8
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.18
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.448,
+    "resonance": 0.12,
+    "drive": 0.013,
+    "envAmount": 0.385,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.009,
+    "decay": 0.316,
+    "sustain": 0.074,
+    "release": 0.433
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.366,
+    "delay": 0.291,
+    "chorus": 0.269,
+    "distortion": 0.0,
+    "mix": 0.464,
+    "reverbSize": 0.757,
+    "lowCut": 200
+   },
+   "master": 0.677,
+   "unison": {
+    "voices": 3,
+    "detune": 0.068,
+    "width": 0.61
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 266,
+   "name": "PL Sunday Kalimba Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.564,
+     "level": 0.6
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.476,
+    "resonance": 0.098,
+    "drive": 0.055,
+    "envAmount": 0.353,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.011,
+    "decay": 0.338,
+    "sustain": 0.068,
+    "release": 0.423
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.302,
+    "delay": 0.25,
+    "chorus": 0.257,
+    "distortion": 0.0,
+    "mix": 0.462,
+    "reverbSize": 0.774,
+    "lowCut": 200
+   },
+   "master": 0.71,
+   "unison": {
+    "voices": 3,
+    "detune": 0.049,
+    "width": 0.621
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 267,
+   "name": "PL Easy Glass Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Wavetable",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.331,
+     "level": 0.65
+    },
+    {
+     "wave": "Sine",
+     "pitch": 24,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.08
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.346,
+    "resonance": 0.071,
+    "drive": 0.007,
+    "envAmount": 0.507,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.012,
+    "decay": 0.321,
+    "sustain": 0.061,
+    "release": 0.429
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.332,
+    "delay": 0.31,
+    "chorus": 0.266,
+    "distortion": 0.0,
+    "mix": 0.497,
+    "reverbSize": 0.725,
+    "lowCut": 200
+   },
+   "master": 0.712,
+   "unison": {
+    "voices": 3,
+    "detune": 0.048,
+    "width": 0.691
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 268,
+   "name": "PL Wooden Tropical Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.534,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.332,
+    "resonance": 0.103,
+    "drive": 0.014,
+    "envAmount": 0.5,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.011,
+    "decay": 0.283,
+    "sustain": 0.099,
+    "release": 0.444
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.311,
+    "delay": 0.331,
+    "chorus": 0.275,
+    "distortion": 0.0,
+    "mix": 0.461,
+    "reverbSize": 0.698,
+    "lowCut": 200
+   },
+   "master": 0.535,
+   "unison": {
+    "voices": 3,
+    "detune": 0.053,
+    "width": 0.615
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 269,
+   "name": "PL Honey Pop Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.7
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.057,
+     "shape": 0.05,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.348,
+    "resonance": 0.108,
+    "drive": 0.003,
+    "envAmount": 0.572,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.01,
+    "decay": 0.34,
+    "sustain": 0.042,
+    "release": 0.449
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.393,
+    "delay": 0.299,
+    "chorus": 0.256,
+    "distortion": 0.0,
+    "mix": 0.504,
+    "reverbSize": 0.743,
+    "lowCut": 200
+   },
+   "master": 0.613,
+   "unison": {
+    "voices": 3,
+    "detune": 0.069,
+    "width": 0.565
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 270,
+   "name": "PL Easy Wide Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Supersaw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.194,
+     "level": 0.55
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.3
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.288,
+    "resonance": 0.113,
+    "drive": 0.003,
+    "envAmount": 0.639,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.01,
+    "decay": 0.323,
+    "sustain": 0.086,
+    "release": 0.42
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.304,
+    "delay": 0.327,
+    "chorus": 0.216,
+    "distortion": 0.0,
+    "mix": 0.477,
+    "reverbSize": 0.71,
+    "lowCut": 200
+   },
+   "master": 0.801,
+   "unison": {
+    "voices": 3,
+    "detune": 0.045,
+    "width": 0.681
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 271,
+   "name": "PL Evening Deep Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.75
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.284,
+    "resonance": 0.139,
+    "drive": 0.034,
+    "envAmount": 0.558,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.01,
+    "decay": 0.344,
+    "sustain": 0.049,
+    "release": 0.423
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.366,
+    "delay": 0.331,
+    "chorus": 0.248,
+    "distortion": 0.0,
+    "mix": 0.514,
+    "reverbSize": 0.726,
+    "lowCut": 200
+   },
+   "master": 0.616,
+   "unison": {
+    "voices": 3,
+    "detune": 0.054,
+    "width": 0.627
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 272,
+   "name": "PL Cedar Nylon Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.05,
+     "level": 0.55
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.337,
+    "resonance": 0.092,
+    "drive": 0.059,
+    "envAmount": 0.588,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.012,
+    "decay": 0.382,
+    "sustain": 0.066,
+    "release": 0.474
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.39,
+    "delay": 0.284,
+    "chorus": 0.261,
+    "distortion": 0.0,
+    "mix": 0.513,
+    "reverbSize": 0.745,
+    "lowCut": 200
+   },
+   "master": 0.62,
+   "unison": {
+    "voices": 3,
+    "detune": 0.067,
+    "width": 0.629
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 273,
+   "name": "PL Cedar Marimba Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.432,
+     "level": 0.8
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.18
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.417,
+    "resonance": 0.134,
+    "drive": 0.044,
+    "envAmount": 0.382,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.012,
+    "decay": 0.304,
+    "sustain": 0.046,
+    "release": 0.47
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.325,
+    "delay": 0.283,
+    "chorus": 0.264,
+    "distortion": 0.0,
+    "mix": 0.493,
+    "reverbSize": 0.728,
+    "lowCut": 200
+   },
+   "master": 0.693,
+   "unison": {
+    "voices": 3,
+    "detune": 0.056,
+    "width": 0.585
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 274,
+   "name": "PL Evening Kalimba Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.572,
+     "level": 0.6
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.428,
+    "resonance": 0.129,
+    "drive": 0.056,
+    "envAmount": 0.365,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.01,
+    "decay": 0.347,
+    "sustain": 0.065,
+    "release": 0.446
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.379,
+    "delay": 0.285,
+    "chorus": 0.245,
+    "distortion": 0.0,
+    "mix": 0.478,
+    "reverbSize": 0.745,
+    "lowCut": 200
+   },
+   "master": 0.673,
+   "unison": {
+    "voices": 3,
+    "detune": 0.059,
+    "width": 0.685
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 275,
+   "name": "PL Silver Glass Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Wavetable",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.301,
+     "level": 0.65
+    },
+    {
+     "wave": "Sine",
+     "pitch": 24,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.08
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.378,
+    "resonance": 0.131,
+    "drive": 0.018,
+    "envAmount": 0.536,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.012,
+    "decay": 0.349,
+    "sustain": 0.055,
+    "release": 0.449
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.307,
+    "delay": 0.26,
+    "chorus": 0.296,
+    "distortion": 0.0,
+    "mix": 0.506,
+    "reverbSize": 0.749,
+    "lowCut": 200
+   },
+   "master": 0.756,
+   "unison": {
+    "voices": 3,
+    "detune": 0.055,
+    "width": 0.614
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 276,
+   "name": "PL Harbour Tropical Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.536,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.356,
+    "resonance": 0.066,
+    "drive": 0.033,
+    "envAmount": 0.509,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.011,
+    "decay": 0.31,
+    "sustain": 0.065,
+    "release": 0.435
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.335,
+    "delay": 0.273,
+    "chorus": 0.235,
+    "distortion": 0.0,
+    "mix": 0.511,
+    "reverbSize": 0.769,
+    "lowCut": 200
+   },
+   "master": 0.543,
+   "unison": {
+    "voices": 3,
+    "detune": 0.058,
+    "width": 0.591
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 277,
+   "name": "PL Silver Pop Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.7
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.068,
+     "shape": 0.05,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.323,
+    "resonance": 0.066,
+    "drive": 0.053,
+    "envAmount": 0.521,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.013,
+    "decay": 0.36,
+    "sustain": 0.045,
+    "release": 0.475
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.328,
+    "delay": 0.29,
+    "chorus": 0.211,
+    "distortion": 0.0,
+    "mix": 0.499,
+    "reverbSize": 0.776,
+    "lowCut": 200
+   },
+   "master": 0.654,
+   "unison": {
+    "voices": 3,
+    "detune": 0.064,
+    "width": 0.696
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 278,
+   "name": "PL Cotton Wide Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Supersaw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.151,
+     "level": 0.55
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.3
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.285,
+    "resonance": 0.121,
+    "drive": 0.026,
+    "envAmount": 0.64,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.013,
+    "decay": 0.357,
+    "sustain": 0.078,
+    "release": 0.492
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.328,
+    "delay": 0.285,
+    "chorus": 0.259,
+    "distortion": 0.0,
+    "mix": 0.466,
+    "reverbSize": 0.694,
+    "lowCut": 200
+   },
+   "master": 0.809,
+   "unison": {
+    "voices": 3,
+    "detune": 0.053,
+    "width": 0.608
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 279,
+   "name": "PL Cotton Deep Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.75
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.306,
+    "resonance": 0.088,
+    "drive": 0.059,
+    "envAmount": 0.511,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.009,
+    "decay": 0.377,
+    "sustain": 0.098,
+    "release": 0.438
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.354,
+    "delay": 0.323,
+    "chorus": 0.26,
+    "distortion": 0.0,
+    "mix": 0.456,
+    "reverbSize": 0.713,
+    "lowCut": 200
+   },
+   "master": 0.655,
+   "unison": {
+    "voices": 3,
+    "detune": 0.052,
+    "width": 0.656
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
+  },
+  {
+   "id": 280,
+   "name": "PL Sunday Nylon Pluck",
+   "category": "Pluck",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.05,
+     "level": 0.55
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.326,
+    "resonance": 0.076,
+    "drive": 0.043,
+    "envAmount": 0.554,
+    "keytrack": 0.65
+   },
+   "ampEnvelope": {
+    "attack": 0.012,
+    "decay": 0.363,
+    "sustain": 0.045,
+    "release": 0.433
+   },
+   "lfo": {
+    "rate": 0.3,
+    "amount": 0.0,
+    "target": "Cutoff"
+   },
+   "arp": {
+    "enabled": false,
+    "rate": null,
+    "octaves": null
+   },
+   "fx": {
+    "reverb": 0.365,
+    "delay": 0.272,
+    "chorus": 0.243,
+    "distortion": 0.0,
+    "mix": 0.468,
+    "reverbSize": 0.768,
+    "lowCut": 200
+   },
+   "master": 0.752,
+   "unison": {
+    "voices": 3,
+    "detune": 0.043,
+    "width": 0.55
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.45
+   },
+   "mono": false,
+   "glide": 0.0
   },
   {
    "id": 281,
