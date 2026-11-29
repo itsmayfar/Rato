@@ -5,8 +5,12 @@
 
 namespace rato
 {
-// Factory presets live in the embedded presets.json; user presets are XML files
-// saved in ~/Music/RATO Presets.
+// Preset library:
+//   System Presets  - the factory bank embedded in the plugin (presets.json)
+//   Expansions      - preset packs, one folder per pack, category sub-folders inside:
+//                       ~/Music/RATO/Expansions/<Pack>/<Category>/<Name>.ratopreset
+//                       /Library/Application Support/MAYFAR/RATO/Expansions/... (installed by pack installers)
+//   User Presets    - presets the user saves: ~/Music/RATO/User Presets[/<Folder>]/<Name>.ratopreset
 class PresetManager
 {
 public:
@@ -37,13 +41,22 @@ public:
     void next();
     void previous();
 
-    static juce::File getUserPresetFolder();
-    juce::Array<juce::File> getUserPresets() const;
-    bool saveUserPreset (const juce::File& file);
-    bool loadUserPreset (const juce::File& file);
+    enum class Source { System, User, Expansion };
+    Source getCurrentSource() const noexcept              { return source; }
+    juce::String getCurrentPack() const                   { return filePack; }
+    juce::File getCurrentFile() const                     { return currentFile; }
 
-    void setCurrentIndexSilently (int index)              { currentIndex = index; userPresetName.clear(); }
-    juce::String getUserPresetName() const                { return userPresetName; }
+    static juce::File getLibraryFolder();                 // ~/Music/RATO
+    static juce::File getUserPresetFolder();              // ~/Music/RATO/User Presets
+    static juce::Array<juce::File> getExpansionRoots();   // folders that hold expansion packs
+    static juce::File getLegacyUserFolder();              // ~/Music/RATO Presets (version 1.1)
+    static void createLibraryFolders();
+
+    bool saveUserPreset (const juce::File& file);
+    bool loadUserPreset (const juce::File& file);         // any .ratopreset: user or expansion
+
+    void setCurrentIndexSilently (int index)              { currentIndex = index; source = Source::System; userPresetName.clear(); }
+    juce::String getUserPresetName() const                { return userPresetName; }  // non-empty for file presets
 
     std::function<void()> onPresetChanged;
 
@@ -56,6 +69,11 @@ private:
     juce::Array<int> demoPresets;
     bool demoMode = true;
     int currentIndex = 0;
-    juce::String userPresetName;
+    juce::String userPresetName, fileCategory, filePack;
+    juce::File currentFile;
+    Source source = Source::System;
+
+    void describeFile (const juce::File& file);
+    void stepFile (int delta);
 };
 } // namespace rato

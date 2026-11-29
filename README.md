@@ -12,7 +12,7 @@ Formats: **VST3**, **Audio Unit (AU)** and **Standalone** for macOS 11+ (Apple S
 - Amp envelope, LFO (cutoff, pitch, shape, volume), arpeggiator synced to the host tempo
 - Mono mode with glide, sustain pedal, pitch bend, mod wheel
 - FX: distortion, chorus, ping-pong delay (tempo-synced), reverb with low cut
-- 16-voice polyphony, loudness-matched presets, user presets in `~/Music/RATO Presets`
+- 16-voice polyphony, loudness-matched presets, preset library: System Presets, Expansions (`~/Music/RATO/Expansions`), User Presets (`~/Music/RATO/User Presets`)
 
 ## Presets
 Emotional House 60 · Deep House 60 · Bass 60 · EDM 50 · Pluck 50 · Arp 50 · Pad 40 · Lead 40 · FX 40 · Brass 30 · Keys 20 · Piano 15

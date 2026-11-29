@@ -12,4 +12,5 @@ RATO by MAYFAR - installation (macOS 11 or newer, Apple Silicon and Intel)
    then tick the star next to RATO so it shows up in the Plugin database.
    Add it to a channel like any other instrument: Channel rack > + > RATO.
 
-User presets you save are stored in ~/Music/RATO Presets.
+User presets you save are stored in ~/Music/RATO/User Presets.
+Expansion packs go into ~/Music/RATO/Expansions (one folder per pack).

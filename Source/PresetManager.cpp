@@ -45,7 +45,7 @@ juce::String PresetManager::getCurrentName() const
 
 juce::String PresetManager::getCurrentCategory() const
 {
-    if (userPresetName.isNotEmpty()) return "User";
+    if (source != Source::System) return fileCategory;
     return juce::isPositiveAndBelow (currentIndex, presets.size()) ? presets[currentIndex].category : juce::String();
 }
 
@@ -62,6 +62,8 @@ void PresetManager::loadPreset (int index)
 
     currentIndex = index;
     userPresetName.clear();
+    source = Source::System;
+    currentFile = juce::File();
     const auto& d = presets.getReference (index).data;
 
     if (auto* oscs = d["oscillators"].getArray())
@@ -130,6 +132,7 @@ void PresetManager::loadPreset (int index)
 
 void PresetManager::next()
 {
+    if (source != Source::System) { stepFile (1); return; }
     if (! demoMode) { loadPreset ((currentIndex + 1) % presets.size()); return; }
     const int pos = demoPresets.indexOf (currentIndex);
     loadPreset (demoPresets[(pos + 1) % demoPresets.size()]);
@@ -137,21 +140,67 @@ void PresetManager::next()
 
 void PresetManager::previous()
 {
+    if (source != Source::System) { stepFile (-1); return; }
     if (! demoMode) { loadPreset ((currentIndex + presets.size() - 1) % presets.size()); return; }
     const int pos = juce::jmax (0, demoPresets.indexOf (currentIndex));
     loadPreset (demoPresets[(pos + demoPresets.size() - 1) % demoPresets.size()]);
 }
 
-juce::File PresetManager::getUserPresetFolder()
+juce::File PresetManager::getLibraryFolder()
 {
-    return juce::File::getSpecialLocation (juce::File::userMusicDirectory).getChildFile ("RATO Presets");
+    return juce::File::getSpecialLocation (juce::File::userMusicDirectory).getChildFile ("RATO");
 }
 
-juce::Array<juce::File> PresetManager::getUserPresets() const
+juce::File PresetManager::getUserPresetFolder()   { return getLibraryFolder().getChildFile ("User Presets"); }
+juce::File PresetManager::getLegacyUserFolder()   { return juce::File::getSpecialLocation (juce::File::userMusicDirectory).getChildFile ("RATO Presets"); }
+
+juce::Array<juce::File> PresetManager::getExpansionRoots()
 {
-    auto files = getUserPresetFolder().findChildFiles (juce::File::findFiles, false, "*.ratopreset");
-    files.sort();
-    return files;
+    return { getLibraryFolder().getChildFile ("Expansions"),
+             juce::File ("/Library/Application Support/MAYFAR/RATO/Expansions") };
+}
+
+void PresetManager::createLibraryFolders()
+{
+    getUserPresetFolder().createDirectory();
+    getLibraryFolder().getChildFile ("Expansions").createDirectory();
+}
+
+// Works out where a preset file lives (user / which expansion pack / which category folder).
+void PresetManager::describeFile (const juce::File& file)
+{
+    currentFile = file;
+    userPresetName = file.getFileNameWithoutExtension();
+    fileCategory.clear();
+    filePack.clear();
+    source = Source::User;
+
+    const auto parent = file.getParentDirectory();
+    for (const auto& root : getExpansionRoots())
+    {
+        if (file.isAChildOf (root))
+        {
+            source = Source::Expansion;
+            auto packDir = parent;
+            while (packDir.getParentDirectory() != root && packDir.getParentDirectory() != packDir)
+                packDir = packDir.getParentDirectory();
+            filePack = packDir.getFileName();
+            if (parent != packDir) fileCategory = parent.getFileName();
+            return;
+        }
+    }
+    if (parent != getUserPresetFolder() && parent != getLegacyUserFolder())
+        fileCategory = parent.getFileName();
+}
+
+// Arrows step through the presets in the same folder as the current file preset.
+void PresetManager::stepFile (int delta)
+{
+    auto siblings = currentFile.getParentDirectory().findChildFiles (juce::File::findFiles, false, "*.ratopreset");
+    if (siblings.isEmpty()) return;
+    siblings.sort();
+    const int pos = juce::jmax (0, siblings.indexOf (currentFile));
+    loadUserPreset (siblings[(pos + delta + siblings.size()) % siblings.size()]);
 }
 
 bool PresetManager::saveUserPreset (const juce::File& file)
@@ -163,7 +212,7 @@ bool PresetManager::saveUserPreset (const juce::File& file)
         file.getParentDirectory().createDirectory();
         if (xml->writeTo (file))
         {
-            userPresetName = file.getFileNameWithoutExtension();
+            describeFile (file);
             if (onPresetChanged) onPresetChanged();
             return true;
         }
@@ -187,7 +236,7 @@ bool PresetManager::loadUserPreset (const juce::File& file)
             if (auto* param = apvts.getParameter (pid))
                 param->setValueNotifyingHost (param->convertTo0to1 ((float) child.getProperty ("value")));
         }
-        userPresetName = file.getFileNameWithoutExtension();
+        describeFile (file);
         if (onPresetChanged) onPresetChanged();
         return true;
     }

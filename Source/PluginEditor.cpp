@@ -850,14 +850,27 @@ void PresetBar::refresh()
 {
     auto& pm = proc.presets;
     const auto name = pm.getCurrentName();
-    juce::String info = pm.getCurrentCategory().toUpperCase();
-    if (pm.getUserPresetName().isEmpty())
+    const juce::String dot (juce::CharPointer_UTF8 ("  \xc2\xb7  "));
+    juce::String info;
+
+    switch (pm.getCurrentSource())
     {
-        if (pm.isDemoMode())
-            info << "  -  DEMO " << juce::String (pm.getDemoPresets().indexOf (pm.getCurrentIndex()) + 1).paddedLeft ('0', 2)
-                 << " / " << pm.getDemoPresets().size();
-        else
-            info << "  -  " << juce::String (pm.getCurrentIndex() + 1).paddedLeft ('0', 3) << " / " << pm.getNumPresets();
+        case PresetManager::Source::System:
+            info << "SYSTEM" << dot << pm.getCurrentCategory().toUpperCase() << "  -  ";
+            if (pm.isDemoMode())
+                info << "DEMO " << juce::String (pm.getDemoPresets().indexOf (pm.getCurrentIndex()) + 1).paddedLeft ('0', 2)
+                     << " / " << pm.getDemoPresets().size();
+            else
+                info << juce::String (pm.getCurrentIndex() + 1).paddedLeft ('0', 3) << " / " << pm.getNumPresets();
+            break;
+        case PresetManager::Source::Expansion:
+            info << pm.getCurrentPack().toUpperCase();
+            if (pm.getCurrentCategory().isNotEmpty()) info << dot << pm.getCurrentCategory().toUpperCase();
+            break;
+        case PresetManager::Source::User:
+            info << "USER";
+            if (pm.getCurrentCategory().isNotEmpty()) info << dot << pm.getCurrentCategory().toUpperCase();
+            break;
     }
 
     if (name != shownName || info != shownInfo)
@@ -904,9 +917,11 @@ void PresetBar::mouseUp (const juce::MouseEvent& e)
 void PresetBar::showMenu()
 {
     auto& pm = proc.presets;
+    const bool demo = pm.isDemoMode();
+    auto files = std::make_shared<juce::Array<juce::File>>();   // menu id 10000 + n -> preset file
     juce::PopupMenu menu;
 
-    if (pm.isDemoMode())
+    if (demo)
     {
         menu.addSectionHeader ("DEMO  -  " + juce::String (pm.getDemoPresets().size()) + " of "
                                + juce::String (pm.getNumPresets()) + " presets");
@@ -914,28 +929,75 @@ void PresetBar::showMenu()
         menu.addSeparator();
     }
 
+    // ---- System Presets > Category > Preset ----
+    juce::PopupMenu system;
     for (const auto& category : pm.getCategories())
     {
         juce::PopupMenu sub;
         for (int i = 0; i < pm.getNumPresets(); ++i)
             if (pm.getPreset (i).category == category)
                 sub.addItem (i + 1, pm.getPreset (i).name, pm.isAvailable (i),
-                             pm.getUserPresetName().isEmpty() && i == pm.getCurrentIndex());
-        menu.addSubMenu (category, sub);
+                             pm.getCurrentSource() == PresetManager::Source::System && i == pm.getCurrentIndex());
+        system.addSubMenu (category, sub);
     }
+    menu.addSubMenu ("System Presets", system);
 
-    const auto userFiles = pm.getUserPresets();
+    // folders become sub-menus, .ratopreset files become items
+    std::function<void (juce::PopupMenu&, const juce::File&, int)> addFolder;
+    addFolder = [&] (juce::PopupMenu& target, const juce::File& dir, int depth)
+    {
+        auto subDirs = dir.findChildFiles (juce::File::findDirectories, false);
+        subDirs.sort();
+        for (const auto& d : subDirs)
+        {
+            if (depth > 3) break;
+            juce::PopupMenu sub;
+            addFolder (sub, d, depth + 1);
+            if (sub.getNumItems() > 0)
+                target.addSubMenu (d.getFileName(), sub, ! demo);
+        }
+        auto presetFiles = dir.findChildFiles (juce::File::findFiles, false, "*.ratopreset");
+        presetFiles.sort();
+        for (const auto& f : presetFiles)
+        {
+            files->add (f);
+            target.addItem (10000 + files->size() - 1, f.getFileNameWithoutExtension(), ! demo, pm.getCurrentFile() == f);
+        }
+    };
+
+    // ---- Expansions > Pack > Category > Preset ----
+    juce::PopupMenu expansions;
+    for (const auto& root : PresetManager::getExpansionRoots())
+    {
+        auto packs = root.findChildFiles (juce::File::findDirectories, false);
+        packs.sort();
+        for (const auto& pack : packs)
+        {
+            juce::PopupMenu packMenu;
+            addFolder (packMenu, pack, 1);
+            if (packMenu.getNumItems() > 0)
+                expansions.addSubMenu (pack.getFileName(), packMenu, ! demo);
+        }
+    }
+    if (expansions.getNumItems() == 0)
+        expansions.addItem (20010, "No expansions installed yet", false);
+    menu.addSubMenu ("Expansions", expansions);
+
+    // ---- User Presets > [Folder] > Preset ----
     juce::PopupMenu user;
-    for (int i = 0; i < userFiles.size(); ++i)
-        user.addItem (10000 + i, userFiles[i].getFileNameWithoutExtension());
+    addFolder (user, PresetManager::getUserPresetFolder(), 1);
+    addFolder (user, PresetManager::getLegacyUserFolder(), 1);
+    if (user.getNumItems() == 0)
+        user.addItem (20011, demo ? "Saving presets is part of the full version" : "No user presets yet - use Save", false);
+    menu.addSubMenu ("User Presets", user);
+
     menu.addSeparator();
-    menu.addSubMenu ("User presets", user, ! userFiles.isEmpty() && ! pm.isDemoMode());
-    menu.addItem (20001, "Open presets folder");
+    menu.addItem (20001, "Open RATO presets folder");
 
     menu.setLookAndFeel (&getLookAndFeel());
     juce::Component::SafePointer<PresetBar> safe (this);
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (this).withMaximumNumColumns (2),
-                        [safe, userFiles] (int result)
+    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (this),
+                        [safe, files] (int result)
     {
         if (safe == nullptr || result == 0) return;
         auto& presets = safe->proc.presets;
@@ -945,15 +1007,14 @@ void PresetBar::showMenu()
             if (safe->onActivateRequested) safe->onActivateRequested();
             return;
         }
-        if (result >= 20001)
+        if (result == 20001)
         {
-            auto folder = presets.getUserPresetFolder();
-            folder.createDirectory();
-            folder.revealToUser();
+            PresetManager::createLibraryFolders();
+            PresetManager::getLibraryFolder().revealToUser();
         }
-        else if (result >= 10000)
-            presets.loadUserPreset (userFiles[result - 10000]);
-        else
+        else if (result >= 10000 && result - 10000 < files->size())
+            presets.loadUserPreset ((*files)[result - 10000]);
+        else if (result < 10000)
             presets.loadPreset (result - 1);
 
         safe->refresh();
@@ -1115,8 +1176,8 @@ void Content::savePreset()
         return;
     }
 
+    PresetManager::createLibraryFolders();
     auto folder = PresetManager::getUserPresetFolder();
-    folder.createDirectory();
     chooser = std::make_unique<juce::FileChooser> ("Save RATO preset",
                                                    folder.getChildFile (proc.presets.getCurrentName() + ".ratopreset"),
                                                    "*.ratopreset");
