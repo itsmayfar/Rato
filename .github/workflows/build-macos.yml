@@ -13,7 +13,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 60
     env:
-      VERSION: "1.4.1"
+      VERSION: "1.4.2"
     steps:
       - uses: actions/checkout@v4
 
@@ -69,7 +69,7 @@ jobs:
           S=$(find build -name RatoSnapshot -type f -perm -u+x | head -1)
           "$S" logs/ui-pluck.png 250
           "$S" logs/ui-emotional.png 0
-          "$S" --audio previews 230 234 238 240 242 244 246 249 535 536 541 544 547 550 554 560
+          "$S" --audio previews 230 234 238 240 242 244 245 246 249 535 536 541 544 547 550 554 560
           mkdir -p logs/previews
           for f in previews/*.wav; do afconvert -f m4af -d aac -b 192000 "$f" "logs/previews/$(basename "${f%.wav}").m4a"; done
           ls logs/previews

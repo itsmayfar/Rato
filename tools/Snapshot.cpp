@@ -18,7 +18,13 @@ static void renderPreview (RatoProcessor& proc, int index, const juce::File& dir
 
     // note events: { start seconds, length seconds, note }
     std::vector<std::tuple<double, double, int>> notes;
-    if (drum)
+    if (preset.name.contains ("808") || preset.name.contains ("Boom"))
+    {
+        // long, low notes (E1, D1, F#1, C1 with the octave-down oscillator)
+        const int line[] = { 40, 38, 42, 36 };
+        for (int i = 0; i < 4; ++i) notes.push_back ({ i * 1.5, 1.4, line[i] });
+    }
+    else if (drum)
     {
         // one hit every eighth note at C4 (the natural pitch), with a softer ghost hit in between
         for (int i = 0; i < 16; ++i) notes.push_back ({ i * 0.25, 0.2, 60 });
