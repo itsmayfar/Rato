@@ -573,7 +573,7 @@ Content::Content (RatoProcessor& p)
     keyboard.setColour (juce::MidiKeyboardComponent::upDownButtonArrowColourId, colour::red);
     keyboard.setWantsKeyboardFocus (false);
     keyboard.setLowestVisibleKey (36);
-    keyboard.setOctaveForMiddleC (4);
+    keyboard.setOctaveForMiddleC (5);   // same note names as FL Studio (middle C = C5)
 
     setSize (baseWidth, baseHeight);
     startTimerHz (30);
@@ -770,6 +770,7 @@ void Content::resized()
     const int whiteKeys = 36;
     keyboard.setKeyWidth ((float) keyboard.getWidth() / (float) whiteKeys);
     keyboard.setScrollButtonsVisible (false);
+    keyboard.setLowestVisibleKey (36);   // must follow setKeyWidth, otherwise the range resets to MIDI note 0
     footerBounds = { margin, kbY + 74 + 8, getWidth() - 2 * margin, getHeight() - (kbY + 74 + 8) - 6 };
 }
 } // namespace rato::ui
