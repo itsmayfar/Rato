@@ -7,7 +7,15 @@ namespace
 {
     const char* const salt = "RATO-by-MAYFAR-2026";
 
+    // Stable across plugin updates, macOS updates and renaming the computer.
     juce::String machineFingerprint()
+    {
+        return juce::SystemStats::getLogonName() + "|" + juce::SystemStats::getFullUserName();
+    }
+
+    // Fingerprint used by RATO 1.2 - 1.5.1 (it included the macOS version, so a macOS
+    // update would have dropped the activation). Still accepted, then upgraded on load.
+    juce::String legacyFingerprint()
     {
         return juce::SystemStats::getComputerName() + "|" + juce::SystemStats::getLogonName()
              + "|" + juce::SystemStats::getOperatingSystemName();
@@ -36,12 +44,15 @@ void LicenseManager::load()
     {
         const auto key  = xml->getStringAttribute ("key");
         const auto mail = xml->getStringAttribute ("email");
-        if (key.isNotEmpty() && xml->getStringAttribute ("check") == checksum (key, mail))
+        const auto check = xml->getStringAttribute ("check");
+        const auto legacy = juce::SHA256 ((key + "|" + mail + "|" + legacyFingerprint() + "|" + salt).toUTF8()).toHexString();
+        if (key.isNotEmpty() && (check == checksum (key, mail) || check == legacy))
         {
             licenseKey = key;
             email = mail;
             lastCheckMs = xml->getStringAttribute ("lastCheck").getLargeIntValue();
             activated = true;
+            if (check == legacy) save();   // upgrade to the stable fingerprint
         }
     }
 }
