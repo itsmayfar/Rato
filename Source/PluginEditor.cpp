@@ -46,9 +46,20 @@ juce::Path wordmarkPath (const juce::Font& font, float tracking)
         return p;
     };
 
-    const auto ref = glyphPath ("I").getBounds();
-    const float stem = juce::jmax (1.0f, ref.getWidth());
+    // Stem weight = width of the vertical stroke of "I" measured at half height
+    // (bounding-box width would include any serifs on the I).
+    const auto iPath = glyphPath ("I");
+    const auto ref = iPath.getBounds();
     const float top = ref.getY(), base = ref.getBottom();
+    float stem = 0.0f;
+    {
+        const float y = ref.getCentreY();
+        const float step = juce::jmax (0.01f, ref.getWidth() / 400.0f);
+        int inside = 0;
+        for (float x = ref.getX(); x <= ref.getRight(); x += step)
+            if (iPath.contains (x, y)) ++inside;
+        stem = juce::jlimit (0.5f, ref.getWidth(), (float) inside * step);
+    }
 
     juce::Path out;
     float x = 0.0f;
@@ -737,7 +748,7 @@ Content::Content (RatoProcessor& p)
     keyboard.setColour (juce::MidiKeyboardComponent::upDownButtonBackgroundColourId, colour::panel);
     keyboard.setColour (juce::MidiKeyboardComponent::upDownButtonArrowColourId, colour::red);
     keyboard.setWantsKeyboardFocus (false);
-    keyboard.setLowestVisibleKey (36);
+    keyboard.setAvailableRange (36, 96);   // 5 octaves, the useful playing range
     keyboard.setOctaveForMiddleC (5);   // same note names as FL Studio (middle C = C5)
 
     setSize (baseWidth, baseHeight);
@@ -942,7 +953,6 @@ void Content::resized()
     const int whiteKeys = 36;
     keyboard.setKeyWidth ((float) keyboard.getWidth() / (float) whiteKeys);
     keyboard.setScrollButtonsVisible (false);
-    keyboard.setLowestVisibleKey (36);   // must follow setKeyWidth, otherwise the range resets to MIDI note 0
     footerBounds = { margin, kbY + 74 + 8, getWidth() - 2 * margin, getHeight() - (kbY + 74 + 8) - 6 };
 }
 } // namespace rato::ui
