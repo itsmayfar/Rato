@@ -4874,7 +4874,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.982,
+   "master": 0.825,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -4979,7 +4979,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.727,
+   "master": 0.611,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -5084,7 +5084,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.981,
+   "master": 0.824,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -5189,7 +5189,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.86,
+   "master": 0.722,
    "unison": {
     "voices": 5,
     "detune": 0.1,
@@ -5305,7 +5305,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.652,
+   "master": 0.548,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -5421,7 +5421,7 @@
     "reverbSize": 0.8,
     "lowCut": 220
    },
-   "master": 0.748,
+   "master": 0.628,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -5532,7 +5532,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.898,
+   "master": 0.754,
    "unison": {
     "voices": 3,
     "detune": 0.08,
@@ -5643,7 +5643,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.834,
+   "master": 0.701,
    "unison": {
     "voices": 5,
     "detune": 0.06,
@@ -5754,7 +5754,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.775,
+   "master": 0.651,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -5859,7 +5859,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.696,
+   "master": 0.585,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -5964,7 +5964,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.938,
+   "master": 0.788,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -6069,7 +6069,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.921,
+   "master": 0.774,
    "unison": {
     "voices": 5,
     "detune": 0.1,
@@ -6185,7 +6185,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.616,
+   "master": 0.517,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -6301,7 +6301,7 @@
     "reverbSize": 0.8,
     "lowCut": 220
    },
-   "master": 0.724,
+   "master": 0.608,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -6412,7 +6412,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.91,
+   "master": 0.764,
    "unison": {
     "voices": 3,
     "detune": 0.08,
@@ -6523,7 +6523,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.872,
+   "master": 0.732,
    "unison": {
     "voices": 5,
     "detune": 0.06,
@@ -6634,7 +6634,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.831,
+   "master": 0.698,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -6739,7 +6739,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.749,
+   "master": 0.629,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -6844,7 +6844,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.955,
+   "master": 0.802,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -6949,7 +6949,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.821,
+   "master": 0.69,
    "unison": {
     "voices": 5,
     "detune": 0.1,
@@ -7065,7 +7065,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.656,
+   "master": 0.551,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -7181,7 +7181,7 @@
     "reverbSize": 0.8,
     "lowCut": 220
    },
-   "master": 0.807,
+   "master": 0.678,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -7292,7 +7292,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.814,
+   "master": 0.684,
    "unison": {
     "voices": 3,
     "detune": 0.08,
@@ -7403,7 +7403,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.805,
+   "master": 0.676,
    "unison": {
     "voices": 5,
     "detune": 0.06,
@@ -7514,7 +7514,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.8,
+   "master": 0.672,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -7619,7 +7619,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.729,
+   "master": 0.612,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -7724,7 +7724,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.899,
+   "master": 0.755,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -7829,7 +7829,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.748,
+   "master": 0.628,
    "unison": {
     "voices": 5,
     "detune": 0.1,
@@ -7945,7 +7945,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.68,
+   "master": 0.571,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -8061,7 +8061,7 @@
     "reverbSize": 0.8,
     "lowCut": 220
    },
-   "master": 0.735,
+   "master": 0.617,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -8172,7 +8172,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.846,
+   "master": 0.711,
    "unison": {
     "voices": 3,
     "detune": 0.08,
@@ -8283,7 +8283,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.811,
+   "master": 0.681,
    "unison": {
     "voices": 5,
     "detune": 0.06,
@@ -8394,7 +8394,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.874,
+   "master": 0.734,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -8499,7 +8499,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.71,
+   "master": 0.596,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -8604,7 +8604,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.952,
+   "master": 0.8,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -8709,7 +8709,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.784,
+   "master": 0.659,
    "unison": {
     "voices": 5,
     "detune": 0.1,
@@ -8825,7 +8825,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.652,
+   "master": 0.548,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -8941,7 +8941,7 @@
     "reverbSize": 0.8,
     "lowCut": 220
    },
-   "master": 0.713,
+   "master": 0.599,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -9052,7 +9052,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.876,
+   "master": 0.736,
    "unison": {
     "voices": 3,
     "detune": 0.08,
@@ -9163,7 +9163,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.769,
+   "master": 0.646,
    "unison": {
     "voices": 5,
     "detune": 0.06,
@@ -9274,7 +9274,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.8,
+   "master": 0.672,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -9379,7 +9379,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.817,
+   "master": 0.686,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -9484,7 +9484,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.983,
+   "master": 0.826,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -9589,7 +9589,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.808,
+   "master": 0.679,
    "unison": {
     "voices": 5,
     "detune": 0.1,
@@ -9705,7 +9705,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.63,
+   "master": 0.529,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -9821,7 +9821,7 @@
     "reverbSize": 0.8,
     "lowCut": 220
    },
-   "master": 0.69,
+   "master": 0.58,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -9932,7 +9932,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.881,
+   "master": 0.74,
    "unison": {
     "voices": 3,
     "detune": 0.08,
@@ -10043,7 +10043,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.859,
+   "master": 0.722,
    "unison": {
     "voices": 5,
     "detune": 0.06,
@@ -10154,7 +10154,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.76,
+   "master": 0.638,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -10259,7 +10259,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.764,
+   "master": 0.642,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -10364,7 +10364,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.933,
+   "master": 0.784,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -10469,7 +10469,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.858,
+   "master": 0.721,
    "unison": {
     "voices": 5,
     "detune": 0.1,
@@ -10585,7 +10585,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.646,
+   "master": 0.543,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -10701,7 +10701,7 @@
     "reverbSize": 0.8,
     "lowCut": 220
    },
-   "master": 0.715,
+   "master": 0.601,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -10812,7 +10812,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.861,
+   "master": 0.723,
    "unison": {
     "voices": 3,
     "detune": 0.08,
@@ -10923,7 +10923,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.794,
+   "master": 0.667,
    "unison": {
     "voices": 5,
     "detune": 0.06,
@@ -11034,7 +11034,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.849,
+   "master": 0.713,
    "unison": {
     "voices": 3,
     "detune": 0.06,
@@ -11139,7 +11139,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.781,
+   "master": 0.656,
    "unison": {
     "voices": 1,
     "detune": 0,
@@ -11244,7 +11244,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.931,
+   "master": 0.782,
    "unison": {
     "voices": 5,
     "detune": 0.12,
@@ -11349,7 +11349,7 @@
     "reverbSize": 0.72,
     "lowCut": 180
    },
-   "master": 0.792,
+   "master": 0.665,
    "unison": {
     "voices": 5,
     "detune": 0.1,
