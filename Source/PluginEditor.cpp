@@ -432,9 +432,29 @@ ActivationPanel::ActivationPanel (LicenseManager& lm) : license (lm)
 
 ActivationPanel::~ActivationPanel() { license.removeChangeListener (this); }
 
+namespace
+{
+    // Gumroad keys look like XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX
+    bool looksLikeLicenseKey (const juce::String& text)
+    {
+        const auto parts = juce::StringArray::fromTokens (text.trim(), "-", {});
+        if (parts.size() != 4) return false;
+        for (const auto& p : parts)
+            if (p.length() != 8 || ! p.containsOnly ("0123456789ABCDEFabcdef")) return false;
+        return true;
+    }
+}
+
 void ActivationPanel::show (const juce::String& reasonText)
 {
     reason = reasonText;
+    // Copied the key from the purchase email? Fill it in automatically.
+    if (! license.isActivated() && keyEditor.isEmpty())
+    {
+        const auto clip = juce::SystemClipboard::getTextFromClipboard().trim();
+        if (looksLikeLicenseKey (clip))
+            keyEditor.setText (clip.toUpperCase(), false);
+    }
     update();
     setVisible (true);
     toFront (false);
