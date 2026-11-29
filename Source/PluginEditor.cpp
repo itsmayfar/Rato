@@ -535,6 +535,117 @@ void ActivationPanel::paint (juce::Graphics& g)
     }
 }
 
+// ============================================================== spectrum
+
+Spectrum::Spectrum (RatoProcessor& p) : proc (p)
+{
+    setInterceptsMouseClicks (false, false);
+    startTimerHz (60);
+}
+
+void Spectrum::timerCallback()
+{
+    // append new output samples to the analysis history
+    for (;;)
+    {
+        const int n = proc.pullScopeSamples (incoming.data(), (int) incoming.size());
+        if (n <= 0) break;
+        if (n >= fftSize)
+            std::copy (incoming.begin() + (n - fftSize), incoming.begin() + n, history.begin());
+        else
+        {
+            std::move (history.begin() + n, history.end(), history.begin());
+            std::copy (incoming.begin(), incoming.begin() + n, history.end() - n);
+        }
+    }
+
+    std::fill (fftData.begin(), fftData.end(), 0.0f);
+    std::copy (history.begin(), history.end(), fftData.begin());
+    window.multiplyWithWindowingTable (fftData.data(), (size_t) fftSize);
+    fft.performFrequencyOnlyForwardTransform (fftData.data());
+
+    const float sr = (float) juce::jmax (8000.0, proc.getScopeSampleRate());
+    const float binHz = sr / (float) fftSize;
+    const float norm = 4.0f / (float) fftSize;        // full-scale sine -> about 0 dB with a Hann window
+    bool changed = false;
+
+    for (int b = 0; b < numBars; ++b)
+    {
+        const float f0 = 30.0f * std::pow (18000.0f / 30.0f, (float) b / (float) numBars);
+        const float f1 = 30.0f * std::pow (18000.0f / 30.0f, (float) (b + 1) / (float) numBars);
+        const int lo = juce::jlimit (1, fftSize / 2 - 1, (int) (f0 / binHz));
+        const int hi = juce::jlimit (lo, fftSize / 2 - 1, (int) (f1 / binHz));
+        float mag = 0.0f;
+        for (int k = lo; k <= hi; ++k)
+            mag = juce::jmax (mag, fftData[(size_t) k]);
+
+        // gentle tilt so highs read like a mixing analyser (+3 dB per octave)
+        const float tilt = 3.0f * std::log2 (juce::jmax (30.0f, 0.5f * (f0 + f1)) / 1000.0f);
+        const float db = juce::Decibels::gainToDecibels (mag * norm, -100.0f) + tilt;
+        const float target = juce::jlimit (0.0f, 1.0f, (db + 66.0f) / 66.0f);
+
+        auto& level = levels[(size_t) b];
+        const float next = target > level ? level + (target - level) * 0.6f : juce::jmax (target, level - 0.025f);
+        if (std::abs (next - level) > 0.0005f) changed = true;
+        level = next;
+
+        auto& peak = peaks[(size_t) b];
+        if (level >= peak) { peak = level; peakHold[(size_t) b] = 30; }
+        else if (peakHold[(size_t) b] > 0) --peakHold[(size_t) b];
+        else peak = juce::jmax (level, peak - 0.012f);
+        if (peak > 0.001f) changed = true;
+    }
+
+    if (changed) repaint();
+}
+
+void Spectrum::paint (juce::Graphics& g)
+{
+    const auto r = getLocalBounds().toFloat();
+    g.setColour (colour::panel);
+    g.fillRoundedRectangle (r, 8.0f);
+    g.setColour (colour::border);
+    g.drawRoundedRectangle (r.reduced (0.5f), 8.0f, 1.0f);
+
+    auto area = r.reduced (14.0f, 10.0f);
+    area.removeFromBottom (12.0f);
+
+    // frequency grid
+    const float logSpan = std::log (18000.0f / 30.0f);
+    auto xFor = [&] (float hz) { return area.getX() + area.getWidth() * std::log (hz / 30.0f) / logSpan; };
+    g.setFont (uiFont (9.0f));
+    for (auto [hz, label] : { std::pair<float, const char*> { 100.0f, "100" }, { 1000.0f, "1k" }, { 10000.0f, "10k" } })
+    {
+        const float x = xFor (hz);
+        g.setColour (colour::border);
+        g.drawVerticalLine ((int) x, area.getY(), area.getBottom());
+        g.setColour (colour::dim);
+        g.drawText (label, juce::Rectangle<float> (x - 20.0f, area.getBottom() + 1.0f, 40.0f, 11.0f), juce::Justification::centred);
+    }
+
+    const float slot = area.getWidth() / (float) numBars;
+    const float barW = juce::jmax (1.0f, slot - 2.0f);
+    const juce::ColourGradient grad (colour::red.brighter (0.15f), area.getX(), area.getY(),
+                                     colour::red.darker (0.9f), area.getX(), area.getBottom(), false);
+
+    for (int b = 0; b < numBars; ++b)
+    {
+        const float x = area.getX() + (float) b * slot + 1.0f;
+        const float h = levels[(size_t) b] * area.getHeight();
+        if (h > 0.5f)
+        {
+            g.setGradientFill (grad);
+            g.fillRoundedRectangle (x, area.getBottom() - h, barW, h, 1.5f);
+        }
+        const float p = peaks[(size_t) b];
+        if (p > 0.01f)
+        {
+            g.setColour (colour::white.withAlpha (0.85f));
+            g.fillRect (x, area.getBottom() - p * area.getHeight() - 2.0f, barW, 1.5f);
+        }
+    }
+}
+
 // ============================================================== preset bar
 
 PresetBar::PresetBar (RatoProcessor& p) : proc (p)
@@ -662,6 +773,7 @@ void PresetBar::showMenu()
 Content::Content (RatoProcessor& p)
     : proc (p), apvts (p.apvts), presetBar (p),
       master (apvts, id::master, "Master"),
+      spectrum (p),
       filterDisplay (apvts, Display::Kind::Filter),
       envDisplay (apvts, Display::Kind::Envelope),
       lfoDisplay (apvts, Display::Kind::Lfo),
@@ -683,6 +795,7 @@ Content::Content (RatoProcessor& p)
       activation (*p.license)
 {
     addAndMakeVisible (presetBar);
+    addAndMakeVisible (spectrum);
     addAndMakeVisible (activateButton);
     activateButton.onClick = [this] { activation.show(); };
     presetBar.onActivateRequested = [this] { activation.show(); };
@@ -873,6 +986,7 @@ void Content::resized()
 
     // header
     activation.setBounds (getLocalBounds());
+    spectrum.setBounds (margin, 90, getWidth() - 2 * margin, 66);
     activateButton.setBounds (176, 26, 118, 26);
     presetBar.setBounds ((getWidth() - 360) / 2, 14, 360, 50);
     browseButton.setBounds (presetBar.getRight() + 16, 26, 68, 26);
@@ -883,7 +997,7 @@ void Content::resized()
     const int oscW = (getWidth() - 2 * margin - 3 * gap) / 4;
     for (int i = 0; i < numOscillators; ++i)
     {
-        auto r = juce::Rectangle<int> (margin + i * (oscW + gap), 90, oscW, 156);
+        auto r = juce::Rectangle<int> (margin + i * (oscW + gap), 168, oscW, 156);
         oscBounds[(size_t) i] = r;
         auto& o = oscs[(size_t) i];
         auto inner = r.reduced (12, 8);
@@ -895,7 +1009,7 @@ void Content::resized()
 
     // second row
     int x = margin;
-    const int rowY = 258, rowH = 156;
+    const int rowY = 336, rowH = 156;
     filterBounds = { x, rowY, 330, rowH };  x += 330 + gap;
     envBounds    = { x, rowY, 300, rowH };  x += 300 + gap;
     lfoBounds    = { x, rowY, 206, rowH };  x += 206 + gap;

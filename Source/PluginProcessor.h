@@ -42,6 +42,10 @@ public:
     rato::PresetManager presets;
     juce::MidiKeyboardState keyboardState;
 
+    // Output samples for the spectrum display (audio thread writes, GUI thread reads)
+    int pullScopeSamples (float* dest, int maxSamples);
+    double getScopeSampleRate() const noexcept { return currentSampleRate; }
+
 private:
     void changeListenerCallback (juce::ChangeBroadcaster*) override;
     int programToPreset (int program) const;
@@ -70,6 +74,9 @@ private:
     int arpIndex = 0, arpPlayingNote = -1;
     double arpNextStep = 0.0, arpNoteOffAt = 0.0;
     bool arpWasOn = false;
+
+    juce::AbstractFifo scopeFifo { 16384 };
+    std::vector<float> scopeData = std::vector<float> (16384, 0.0f);
 
     // ---- effects ----
     juce::dsp::Chorus<float> chorus;

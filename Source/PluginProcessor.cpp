@@ -465,6 +465,28 @@ void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBu
         if (right != nullptr) { left[i] = l; right[i] = r; }
         else                  { left[i] = 0.5f * (l + r); }
     }
+
+    // ---- feed the spectrum display (drops samples if the GUI is not reading) ----
+    {
+        const auto scope = scopeFifo.write (juce::jmin (numSamples, scopeFifo.getFreeSpace()));
+        int src = 0;
+        auto copyMono = [&] (int start, int size)
+        {
+            for (int i = 0; i < size; ++i, ++src)
+                scopeData[(size_t) (start + i)] = right != nullptr ? 0.5f * (left[src] + right[src]) : left[src];
+        };
+        copyMono (scope.startIndex1, scope.blockSize1);
+        copyMono (scope.startIndex2, scope.blockSize2);
+    }
+}
+
+int RatoProcessor::pullScopeSamples (float* dest, int maxSamples)
+{
+    const auto scope = scopeFifo.read (juce::jmin (maxSamples, scopeFifo.getNumReady()));
+    int n = 0;
+    for (int i = 0; i < scope.blockSize1; ++i) dest[n++] = scopeData[(size_t) (scope.startIndex1 + i)];
+    for (int i = 0; i < scope.blockSize2; ++i) dest[n++] = scopeData[(size_t) (scope.startIndex2 + i)];
+    return n;
 }
 
 // ------------------------------------------------------------------ programs & state

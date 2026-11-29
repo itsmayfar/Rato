@@ -94,6 +94,27 @@ private:
     juce::Rectangle<int> card;
 };
 
+// Real-time spectrum of RATO's output, drawn as a full-width bar analyser.
+class Spectrum : public juce::Component, private juce::Timer
+{
+public:
+    explicit Spectrum (RatoProcessor&);
+    void paint (juce::Graphics&) override;
+
+private:
+    void timerCallback() override;
+
+    static constexpr int fftOrder = 11, fftSize = 1 << fftOrder, numBars = 96;
+    RatoProcessor& proc;
+    juce::dsp::FFT fft { fftOrder };
+    juce::dsp::WindowingFunction<float> window { (size_t) fftSize, juce::dsp::WindowingFunction<float>::hann };
+    std::array<float, fftSize> history {};
+    std::array<float, fftSize * 2> fftData {};
+    std::array<float, 4096> incoming {};
+    std::array<float, numBars> levels {}, peaks {};
+    std::array<int, numBars> peakHold {};
+};
+
 class PresetBar : public juce::Component
 {
 public:
@@ -115,7 +136,7 @@ public:
     explicit Content (RatoProcessor&);
     void paint (juce::Graphics&) override;
     void resized() override;
-    static constexpr int baseWidth = 1100, baseHeight = 720;
+    static constexpr int baseWidth = 1100, baseHeight = 800;
 
 private:
     void timerCallback() override;
@@ -138,6 +159,7 @@ private:
     };
     std::array<OscSection, numOscillators> oscs;
 
+    Spectrum spectrum;
     Display filterDisplay, envDisplay, lfoDisplay;
     std::array<juce::TextButton, 3> filterButtons;
     Knob cutoff, reso, drive, fenv, attack, decay, sustain, release, lfoRate, lfoAmount;
