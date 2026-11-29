@@ -28,6 +28,18 @@ struct VoiceParams
     float pitchEnvSemis = 0.0f, pitchEnvSeconds = 0.05f;   // pitch drop on each note (kicks, 808s, toms)
     float velAmp = 0.4f, velCutoff = 0.2f;
     float pitchBendSemis = 0.0f;
+
+    // modulation
+    float env2[4] { 0.01f, 0.3f, 0.0f, 0.3f };   // seconds / level
+    float env3[4] { 0.001f, 0.3f, 0.0f, 0.3f };
+    int   lfo1Shape = 0, lfo2Shape = 0;
+    double lfo1Beats = 0.0, lfo2Beats = 0.0;      // > 0: tempo-synced cycle length in beats
+    float lfo2Hz = 1.0f;
+    double bpm = 120.0, ppq = 0.0;
+    bool  hostPlaying = false;
+    float modWheel = 0.0f;
+    struct Slot { int src = 0, dst = 0; float amount = 0.0f; };
+    std::array<Slot, numModSlots> mod {};
 };
 
 // ADSR envelope. Release always starts from the current level (so a note released during
@@ -126,7 +138,9 @@ private:
     float lfoPhase = 0.0f;
     float pitchEnvTime = 0.0f;
 
-    Envelope ampEnv, filterEnv;
+    Envelope ampEnv, filterEnv, modEnv;
+    float lfo2Phase = 0.0f, lfo1Hold = 0.0f, lfo2Hold = 0.0f, lastEnv2 = 0.0f, lastEnv3 = 0.0f;
+    float advanceLfo (float& lfoPh, float& hold, int shape, double beats, float hz, float seconds, const VoiceParams& p);
     Svf svf[2][2]; // [channel][stage]
     juce::Random random;
 };

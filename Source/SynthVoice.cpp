@@ -39,6 +39,7 @@ void Voice::prepare (double sampleRate)
 {
     sr = sampleRate;
     ampEnv.setSampleRate (sampleRate);
+    modEnv.setSampleRate (sampleRate);
     filterEnv.setSampleRate (sampleRate);
     random.setSeedRandomly();
     for (auto& o : phase)
@@ -63,11 +64,12 @@ void Voice::noteOn (int midiNote, float vel, bool legato, juce::uint64 newOrder)
         for (auto& s : svf) for (auto& st : s) st.reset();
         noiseState.fill (0.0f);
     }
-    lfoPhase = 0.0f;
+    lfoPhase = lfo2Phase = 0.0f;
     pitchEnvTime = 0.0f;
     active = gate = true;
     ampEnv.noteOn();
     filterEnv.noteOn();
+    modEnv.noteOn();
 }
 
 void Voice::noteOff()
@@ -75,6 +77,7 @@ void Voice::noteOff()
     gate = false;
     ampEnv.noteOff();
     filterEnv.noteOff();
+    modEnv.noteOff();
 }
 
 void Voice::kill()
@@ -82,7 +85,33 @@ void Voice::kill()
     gate = active = false;
     ampEnv.reset();
     filterEnv.reset();
+    modEnv.reset();
+    lastEnv2 = lastEnv3 = 0.0f;
     for (auto& s : svf) for (auto& st : s) st.reset();
+}
+
+// One LFO step per render block. Tempo-synced LFOs follow the host's beat position while
+// it plays (so a 1/4 pump always lands on the beat); otherwise they run from the note start.
+float Voice::advanceLfo (float& lfoPh, float& hold, int shape, double beats, float hz, float seconds, const VoiceParams& p)
+{
+    const float previous = lfoPh;
+    if (beats > 0.0 && p.hostPlaying)
+        lfoPh = (float) std::fmod (p.ppq / beats, 1.0);
+    else
+    {
+        const float rate = beats > 0.0 ? (float) (p.bpm / 60.0 / beats) : hz;
+        lfoPh = wrap01 (lfoPh + rate * seconds);
+    }
+    const bool wrapped = lfoPh < previous;
+
+    switch (shape)
+    {
+        case 1:  return 1.0f - 4.0f * std::abs (lfoPh - 0.5f);                 // triangle
+        case 2:  return 1.0f - 2.0f * lfoPh;                                    // falling saw (pump shape)
+        case 3:  return lfoPh < 0.5f ? 1.0f : -1.0f;                            // square
+        case 4:  if (wrapped || hold == 0.0f) hold = random.nextFloat() * 2.0f - 1.0f; return hold;   // random step
+        default: return std::sin (twoPi * lfoPh);
+    }
 }
 
 void Voice::render (float* left, float* right, int numSamples, const VoiceParams& p)
@@ -91,7 +120,8 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
         return;
 
     ampEnv.setParameters (p.attack, p.decay, p.sustain, p.release);
-    filterEnv.setParameters (p.attack, juce::jmax (0.02f, p.decay), 0.0f, p.release);
+    filterEnv.setParameters (p.env2[0], juce::jmax (0.005f, p.env2[1]), p.env2[2], p.env2[3]);
+    modEnv.setParameters (p.env3[0], juce::jmax (0.005f, p.env3[1]), p.env3[2], p.env3[3]);
 
     const float fs = (float) sr;
     const float blockSeconds = (float) numSamples / fs;
@@ -102,14 +132,25 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
     else
         currentNote = targetNote;
 
-    // ---- LFO (evaluated once per block, it is slow) ----
-    lfoPhase = wrap01 (lfoPhase + p.lfoHz * blockSeconds);
-    const float lfo = std::sin (twoPi * lfoPhase) * p.lfoAmount;
+    // ---- LFOs (evaluated once per block, they are slow) ----
+    const float lfo1Raw = advanceLfo (lfoPhase, lfo1Hold, p.lfo1Shape, p.lfo1Beats, p.lfoHz, blockSeconds, p);
+    const float lfo2Raw = advanceLfo (lfo2Phase, lfo2Hold, p.lfo2Shape, p.lfo2Beats, p.lfo2Hz, blockSeconds, p);
+    const float lfo = lfo1Raw * p.lfoAmount;
 
     const float lfoPitch  = p.lfoTarget == ToPitch  ? lfo * 2.0f : 0.0f;
     const float lfoCut    = p.lfoTarget == ToCutoff ? lfo * 3.0f : 0.0f;
     const float lfoShape  = p.lfoTarget == ToShape  ? lfo * 0.5f : 0.0f;
-    const float lfoVolume = p.lfoTarget == ToVolume ? 1.0f - 0.5f * p.lfoAmount * (1.0f + std::sin (twoPi * lfoPhase)) : 1.0f;
+    const float lfoVolume = p.lfoTarget == ToVolume ? 1.0f - 0.5f * p.lfoAmount * (1.0f + lfo1Raw) : 1.0f;
+
+    // ---- modulation matrix: sum every slot into its target ----
+    float m[NumTargets] {};
+    {
+        const float src[NumSources] = { 0.0f, lastEnv2, lastEnv3, lfo1Raw, lfo2Raw, velocity, p.modWheel,
+                                        juce::jlimit (-1.0f, 1.0f, ((float) note - 60.0f) / 48.0f) };
+        for (const auto& slot : p.mod)
+            if (slot.src > 0 && slot.dst > 0 && slot.src < NumSources && slot.dst < NumTargets)
+                m[slot.dst] += src[slot.src] * slot.amount;
+    }
 
     // pitch envelope: starts at +amount semitones and falls back to the played note
     const float pitchEnv = std::abs (p.pitchEnvSemis) > 0.01f
@@ -117,7 +158,7 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
                          : 0.0f;
     pitchEnvTime += blockSeconds;
 
-    const float baseNote = currentNote + p.pitchBendSemis + lfoPitch + pitchEnv;
+    const float baseNote = currentNote + p.pitchBendSemis + lfoPitch + pitchEnv + m[DstPitch] * 12.0f;
 
     // ---- prepare oscillator stacks ----
     struct StackInfo { int count = 0; float inc[maxUnison]; float gainL[maxUnison]; float gainR[maxUnison]; float shape = 0; float level = 0; int wave = 0; };
@@ -127,14 +168,14 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
     {
         auto& s = stacks[o];
         const auto& op = p.osc[(size_t) o];
-        s.level = op.level;
-        if (op.level <= 0.0001f) { s.count = 0; continue; }
+        s.level = op.level <= 0.0001f ? 0.0f : op.level * juce::jlimit (0.0f, 2.0f, 1.0f + m[DstLevel1 + o]);
+        if (s.level <= 0.0001f) { s.count = 0; continue; }
 
         s.wave = op.wave;
-        s.shape = juce::jlimit (0.0f, 1.0f, op.shape + lfoShape);
+        s.shape = juce::jlimit (0.0f, 1.0f, op.shape + lfoShape + m[DstShape1 + o]);
 
         int count = p.uniVoices;
-        float detuneCents = p.uniDetune * 60.0f;
+        float detuneCents = juce::jlimit (0.0f, 1.0f, p.uniDetune + m[DstDetune]) * 60.0f;
         float width = p.uniWidth;
 
         if (op.wave == Supersaw)
@@ -165,14 +206,17 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
     const float velScale = 1.0f - p.velCutoff * (1.0f - velocity);
     const float baseOct = std::log2 (cutoffHz (p.cutoff))
                         + p.keytrack * ((float) note - 60.0f) / 12.0f
-                        + lfoCut
+                        + lfoCut + m[DstCutoff] * 6.0f
                         + p.velCutoff * (velocity - 1.0f) * 2.0f;
-    const float k1 = 2.0f - 1.94f * p.reso;
+    const float k1 = 2.0f - 1.94f * juce::jlimit (0.0f, 1.0f, p.reso + m[DstReso]);
     const float k2 = 1.4142f;
-    const float driveGain = 1.0f + 5.0f * p.drive;
-    const float driveComp = 1.0f / (1.0f + 1.5f * p.drive);
+    const float drive = juce::jlimit (0.0f, 1.0f, p.drive + m[DstDrive]);
+    const float driveGain = 1.0f + 5.0f * drive;
+    const float driveComp = 1.0f / (1.0f + 1.5f * drive);
     const float ampVel = 1.0f - p.velAmp * (1.0f - velocity);
-    const float voiceGain = 0.35f * ampVel * lfoVolume;
+    const float voiceGain = 0.35f * ampVel * lfoVolume * juce::jlimit (0.0f, 2.0f, 1.0f + m[DstVolume]);
+    const float pan = juce::jlimit (-1.0f, 1.0f, m[DstPan]);
+    const float panL = juce::jmin (1.0f, 1.0f - pan), panR = juce::jmin (1.0f, 1.0f + pan);
     const float maxFc = 0.45f * fs;
 
     float g = 0.0f;
@@ -215,9 +259,9 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
                         case Triangle: v = triWave (t); break;
                         case Wavetable:
                         {
-                            const float m = s.shape * 3.0f;
-                            const int seg = juce::jmin (2, (int) m);
-                            const float x = m - (float) seg;
+                            const float morph = s.shape * 3.0f;
+                            const int seg = juce::jmin (2, (int) morph);
+                            const float x = morph - (float) seg;
                             float a, b;
                             if (seg == 0)      { a = std::sin (twoPi * t); b = triWave (t); }
                             else if (seg == 1) { a = triWave (t);          b = sawWave (t, dt); }
@@ -246,6 +290,8 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
 
         // ---- filter (coefficients refreshed every 8 samples) ----
         const float fenv = filterEnv.getNextSample();
+        lastEnv2 = fenv;
+        lastEnv3 = modEnv.getNextSample();
         if ((i & 7) == 0)
         {
             const float oct = baseOct + p.envAmount * 7.0f * fenv * velScale;
@@ -280,8 +326,8 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
         }
 
         const float amp = ampEnv.getNextSample() * voiceGain;
-        left[i]  += out[0] * amp;
-        right[i] += out[1] * amp;
+        left[i]  += out[0] * amp * panL;
+        right[i] += out[1] * amp * panR;
     }
 
     if (! ampEnv.isActive())

@@ -129,6 +129,35 @@ void PresetManager::loadPreset (int index)
 
     setParam (id::master, num (d["master"], 0.7f));
 
+    // Env 2 drives the filter. Presets made before it existed used the amp times with zero sustain.
+    const auto e2 = d["env2"];
+    const bool hasEnv2 = e2.isObject();
+    setParam (id::env2Attack,  hasEnv2 ? num (e2["attack"], 0.02f)  : num (e["attack"], 0.05f));
+    setParam (id::env2Decay,   hasEnv2 ? num (e2["decay"], 0.35f)   : num (e["decay"], 0.4f));
+    setParam (id::env2Sustain, hasEnv2 ? num (e2["sustain"], 0.0f)  : 0.0f);
+    setParam (id::env2Release, hasEnv2 ? num (e2["release"], 0.3f)  : num (e["release"], 0.4f));
+    const auto e3 = d["env3"];
+    setParam (id::env3Attack,  num (e3["attack"], 0.0f));
+    setParam (id::env3Decay,   num (e3["decay"], 0.4f));
+    setParam (id::env3Sustain, num (e3["sustain"], 0.0f));
+    setParam (id::env3Release, num (e3["release"], 0.3f));
+
+    setParam (id::lfoShape, (float) juce::jmax (0, lfoShapes.indexOf (l["shape"].toString())));
+    setParam (id::lfoSync,  (float) juce::jmax (0, lfoSyncs.indexOf (l["sync"].toString())));
+    const auto l2 = d["lfo2"];
+    setParam (id::lfo2Rate,  num (l2["rate"], 0.4f));
+    setParam (id::lfo2Shape, (float) juce::jmax (0, lfoShapes.indexOf (l2["shape"].toString())));
+    setParam (id::lfo2Sync,  (float) juce::jmax (0, lfoSyncs.indexOf (l2["sync"].toString())));
+
+    const auto* slots = d["mod"].getArray();
+    for (int i = 0; i < numModSlots; ++i)
+    {
+        const auto slot = (slots != nullptr && i < slots->size()) ? slots->getReference (i) : juce::var();
+        setParam (id::modSrc (i), (float) juce::jmax (0, modSources.indexOf (slot["src"].toString())));
+        setParam (id::modDst (i), (float) juce::jmax (0, modTargets.indexOf (slot["dst"].toString())));
+        setParam (id::modAmt (i), num (slot["amount"], 0.0f));
+    }
+
     if (onPresetChanged) onPresetChanged();
 }
 

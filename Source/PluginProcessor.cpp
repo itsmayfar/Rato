@@ -115,6 +115,23 @@ VoiceParams RatoProcessor::snapshotParams()
     vp.glideSeconds = p (id::mono)->load() > 0.5f ? glideSeconds (p (id::glide)->load()) : 0.0f;
     vp.pitchEnvSemis = p (id::pitchEnvAmt)->load();
     vp.pitchEnvSeconds = pitchEnvSeconds (p (id::pitchEnvDecay)->load());
+
+    vp.env2[0] = envTimeSeconds (p (id::env2Attack)->load());
+    vp.env2[1] = envTimeSeconds (p (id::env2Decay)->load());
+    vp.env2[2] = p (id::env2Sustain)->load();
+    vp.env2[3] = envTimeSeconds (p (id::env2Release)->load());
+    vp.env3[0] = envTimeSeconds (p (id::env3Attack)->load());
+    vp.env3[1] = envTimeSeconds (p (id::env3Decay)->load());
+    vp.env3[2] = p (id::env3Sustain)->load();
+    vp.env3[3] = envTimeSeconds (p (id::env3Release)->load());
+    vp.lfo1Shape = (int) p (id::lfoShape)->load();
+    vp.lfo1Beats = syncBeats ((int) p (id::lfoSync)->load());
+    vp.lfo2Shape = (int) p (id::lfo2Shape)->load();
+    vp.lfo2Beats = syncBeats ((int) p (id::lfo2Sync)->load());
+    vp.lfo2Hz = lfoHz (p (id::lfo2Rate)->load());
+    vp.modWheel = modWheel;
+    for (int i = 0; i < numModSlots; ++i)
+        vp.mod[(size_t) i] = { (int) p (id::modSrc (i))->load(), (int) p (id::modDst (i))->load(), p (id::modAmt (i))->load() };
     vp.velAmp    = p (id::velAmp)->load();
     vp.velCutoff = p (id::velCutoff)->load();
     vp.pitchBendSemis = pitchBendSemis;
@@ -225,14 +242,17 @@ void RatoProcessor::handleMidi (const juce::MidiMessage& m)
     }
 }
 
-void RatoProcessor::renderVoices (float* left, float* right, int numSamples)
+void RatoProcessor::renderVoices (float* left, float* right, int numSamples, int blockOffset)
 {
     int pos = 0;
     while (pos < numSamples)
     {
         const int n = juce::jmin (32, numSamples - pos);
         cutoffSmoothed.skip (n);
-        const auto vp = snapshotParams();
+        auto vp = snapshotParams();
+        vp.bpm = blockBpm;
+        vp.hostPlaying = hostPlaying;
+        vp.ppq = blockPpq + (double) (blockOffset + pos + n / 2) / currentSampleRate * blockBpm / 60.0;
         for (auto& v : voices)
             v.render (left + pos, right + pos, n, vp);
         pos += n;
@@ -336,10 +356,19 @@ void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBu
     keyboardState.processNextMidiBuffer (midi, 0, numSamples, true);
 
     double bpm = 120.0;
+    hostPlaying = false;
     if (auto* ph = getPlayHead())
         if (auto pos = ph->getPosition())
+        {
             if (auto b = pos->getBpm())
                 bpm = juce::jlimit (30.0, 300.0, *b);
+            if (auto q = pos->getPpqPosition())
+            {
+                blockPpq = *q;
+                hostPlaying = pos->getIsPlaying();
+            }
+        }
+    blockBpm = bpm;
 
     // switching between mono and poly mid-note would leave hanging voices
     const bool mono = p (id::mono)->load() > 0.5f;
@@ -370,11 +399,11 @@ void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBu
     for (const auto meta : midi)
     {
         const int evPos = juce::jlimit (0, numSamples, meta.samplePosition);
-        if (evPos > pos) { renderVoices (wl + pos, wr + pos, evPos - pos); pos = evPos; }
+        if (evPos > pos) { renderVoices (wl + pos, wr + pos, evPos - pos, pos); pos = evPos; }
         handleMidi (meta.getMessage());
     }
     if (pos < numSamples)
-        renderVoices (wl + pos, wr + pos, numSamples - pos);
+        renderVoices (wl + pos, wr + pos, numSamples - pos, pos);
 
     // ---- distortion ----
     const float dist = p (id::fxDist)->load();

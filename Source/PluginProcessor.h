@@ -54,7 +54,9 @@ private:
     void handleMidi (const juce::MidiMessage& m);
     void startNote (int note, float velocity);
     void stopNote (int note);
-    void renderVoices (float* left, float* right, int numSamples);
+    void renderVoices (float* left, float* right, int numSamples, int blockOffset);
+    double blockBpm = 120.0, blockPpq = 0.0;
+    bool hostPlaying = false;
     rato::VoiceParams snapshotParams();
 
     std::array<rato::Voice, rato::maxVoices> voices;

@@ -106,6 +106,13 @@ int main (int argc, char** argv)
     }
     juce::MessageManager::getInstance()->runDispatchLoopUntil (100);
 
+    if (argc > 3 && juce::String (argv[3]) == "--mod")
+        if (auto* rato = dynamic_cast<RatoEditor*> (editor.get()))
+        {
+            rato->showModPage();
+            juce::MessageManager::getInstance()->runDispatchLoopUntil (100);
+        }
+
     const auto image = editor->createComponentSnapshot (editor->getLocalBounds(), true, 2.0f);
     juce::File out = juce::File::getCurrentWorkingDirectory().getChildFile (argc > 1 ? argv[1] : "rato.png");
     out.deleteFile();

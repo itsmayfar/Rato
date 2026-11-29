@@ -91,6 +91,30 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
                                                        AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int) { return v < 1.0f ? String ("Off") : String (roundToInt (v)) + " Hz"; })));
     unit (id::master, "Master", 0.7f);
 
+    // ---- modulation ----
+    unit (id::env2Attack,  "Env 2 Attack",  0.02f, seconds);
+    unit (id::env2Decay,   "Env 2 Decay",   0.35f, seconds);
+    unit (id::env2Sustain, "Env 2 Sustain", 0.0f);
+    unit (id::env2Release, "Env 2 Release", 0.3f, seconds);
+    unit (id::env3Attack,  "Env 3 Attack",  0.0f, seconds);
+    unit (id::env3Decay,   "Env 3 Decay",   0.4f, seconds);
+    unit (id::env3Sustain, "Env 3 Sustain", 0.0f);
+    unit (id::env3Release, "Env 3 Release", 0.3f, seconds);
+    layout.add (std::make_unique<AudioParameterChoice> (ParameterID { id::lfoShape, version }, "LFO Shape", lfoShapes, 0));
+    layout.add (std::make_unique<AudioParameterChoice> (ParameterID { id::lfoSync, version }, "LFO Sync", lfoSyncs, 0));
+    unit (id::lfo2Rate, "LFO 2 Rate", 0.4f, lfoFmt);
+    layout.add (std::make_unique<AudioParameterChoice> (ParameterID { id::lfo2Shape, version }, "LFO 2 Shape", lfoShapes, 0));
+    layout.add (std::make_unique<AudioParameterChoice> (ParameterID { id::lfo2Sync, version }, "LFO 2 Sync", lfoSyncs, 0));
+    for (int i = 0; i < numModSlots; ++i)
+    {
+        const auto n = "Mod " + String (i + 1) + " ";
+        layout.add (std::make_unique<AudioParameterChoice> (ParameterID { id::modSrc (i), version }, n + "Source", modSources, 0));
+        layout.add (std::make_unique<AudioParameterChoice> (ParameterID { id::modDst (i), version }, n + "Target", modTargets, 0));
+        layout.add (std::make_unique<AudioParameterFloat> (ParameterID { id::modAmt (i), version }, n + "Amount",
+                                                           NormalisableRange<float> (-1.0f, 1.0f), 0.0f,
+                                                           AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int) { return String (roundToInt (v * 100.0f)) + "%"; })));
+    }
+
     return layout;
 }
 } // namespace rato

@@ -13,6 +13,20 @@ inline const juce::StringArray waveNames { "Saw", "Square", "Sine", "Triangle", 
 inline const juce::StringArray filterModes { "LP24", "HP", "BP" };
 inline const juce::StringArray lfoTargets { "Cutoff", "Pitch", "Shape", "Volume" };
 inline const juce::StringArray arpRates { "1/8", "1/16", "1/16T" };
+inline const juce::StringArray lfoShapes { "Sine", "Triangle", "Saw", "Square", "Random" };
+inline const juce::StringArray lfoSyncs { "Free", "1/1", "1/2", "1/4", "1/8", "1/16", "1/4.", "1/8.", "1/8T", "1/16T" };
+inline const juce::StringArray modSources { "None", "Env 2", "Env 3", "LFO 1", "LFO 2", "Velocity", "Mod Wheel", "Note" };
+inline const juce::StringArray modTargets { "None", "Cutoff", "Resonance", "Pitch", "Osc 1 Shape", "Osc 2 Shape", "Osc 3 Shape", "Osc 4 Shape",
+                                            "Osc 1 Level", "Osc 2 Level", "Osc 3 Level", "Osc 4 Level", "Detune", "Volume", "Pan", "Drive" };
+static constexpr int numModSlots = 8;
+enum ModSource { SrcNone = 0, SrcEnv2, SrcEnv3, SrcLfo1, SrcLfo2, SrcVelocity, SrcModWheel, SrcNote, NumSources };
+enum ModTarget { DstNone = 0, DstCutoff, DstReso, DstPitch, DstShape1, DstShape2, DstShape3, DstShape4,
+                 DstLevel1, DstLevel2, DstLevel3, DstLevel4, DstDetune, DstVolume, DstPan, DstDrive, NumTargets };
+inline double syncBeats (int index)   // length of one LFO cycle in beats (0 = free running)
+{
+    static const double beats[] = { 0.0, 4.0, 2.0, 1.0, 0.5, 0.25, 1.5, 0.75, 1.0 / 3.0, 1.0 / 6.0 };
+    return beats[juce::jlimit (0, 9, index)];
+}
 
 enum Wave { Saw = 0, Square, Sine, Triangle, Supersaw, Noise, Wavetable };
 enum FilterMode { LP24 = 0, HP, BP };
@@ -56,6 +70,23 @@ namespace id
     inline const juce::String fxMix       = "fx_mix";
     inline const juce::String fxLowCut    = "fx_lowcut";
     inline const juce::String master      = "master";
+
+    inline const juce::String env2Attack  = "env2_attack";
+    inline const juce::String env2Decay   = "env2_decay";
+    inline const juce::String env2Sustain = "env2_sustain";
+    inline const juce::String env2Release = "env2_release";
+    inline const juce::String env3Attack  = "env3_attack";
+    inline const juce::String env3Decay   = "env3_decay";
+    inline const juce::String env3Sustain = "env3_sustain";
+    inline const juce::String env3Release = "env3_release";
+    inline const juce::String lfoShape    = "lfo_shape";
+    inline const juce::String lfoSync     = "lfo_sync";
+    inline const juce::String lfo2Rate    = "lfo2_rate";
+    inline const juce::String lfo2Shape   = "lfo2_shape";
+    inline const juce::String lfo2Sync    = "lfo2_sync";
+    inline juce::String modSrc (int i) { return "mod" + juce::String (i + 1) + "_src"; }
+    inline juce::String modDst (int i) { return "mod" + juce::String (i + 1) + "_dst"; }
+    inline juce::String modAmt (int i) { return "mod" + juce::String (i + 1) + "_amt"; }
 }
 
 // ---- value mappings shared by the engine and the GUI ----

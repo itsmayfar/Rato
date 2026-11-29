@@ -363,9 +363,12 @@ void Display::paint (juce::Graphics& g)
     }
     else if (kind == Kind::Envelope)
     {
-        stroke = colour::white;
-        const float a = envTimeSeconds (value (id::attack)), d = envTimeSeconds (value (id::decay));
-        const float s = value (id::sustain), rel = envTimeSeconds (value (id::release));
+        stroke = oscIndex >= 2 ? colour::red : colour::white;
+        const juce::String* ids[4] = { &id::attack, &id::decay, &id::sustain, &id::release };
+        if (oscIndex == 2) { ids[0] = &id::env2Attack; ids[1] = &id::env2Decay; ids[2] = &id::env2Sustain; ids[3] = &id::env2Release; }
+        if (oscIndex == 3) { ids[0] = &id::env3Attack; ids[1] = &id::env3Decay; ids[2] = &id::env3Sustain; ids[3] = &id::env3Release; }
+        const float a = envTimeSeconds (value (*ids[0])), d = envTimeSeconds (value (*ids[1]));
+        const float s = value (*ids[2]), rel = envTimeSeconds (value (*ids[3]));
         const float hold = 0.25f * (a + d + rel) + 0.05f;
         const float total = a + d + hold + rel;
         auto px = [&] (float tSec) { return area.getX() + tSec / total * area.getWidth(); };
@@ -377,13 +380,31 @@ void Display::paint (juce::Graphics& g)
     }
     else // LFO
     {
-        const float amount = juce::jmax (0.12f, value (id::lfoAmount));
-        const float cycles = 1.0f + value (id::lfoRate) * 5.0f;
+        const bool second = oscIndex == 2;
+        if (second) stroke = colour::white;
+        const float amount = second ? 0.9f : juce::jmax (0.12f, value (id::lfoAmount));
+        const int shape = (int) value (second ? id::lfo2Shape : id::lfoShape);
+        const int sync = (int) value (second ? id::lfo2Sync : id::lfoSync);
+        const float cycles = sync > 0 ? (float) juce::jlimit (1.0, 8.0, 4.0 / syncBeats (sync))
+                                      : 1.0f + value (second ? id::lfo2Rate : id::lfoRate) * 5.0f;
+        juce::Random rnd (3);
+        float hold = 0.0f;
+        int lastCycle = -1;
         for (int i = 0; i <= points; ++i)
         {
             const float x = (float) i / (float) points;
+            const float ph = std::fmod (cycles * x, 1.0f);
+            float v;
+            switch (shape)
+            {
+                case 1:  v = 1.0f - 4.0f * std::abs (ph - 0.5f); break;
+                case 2:  v = 1.0f - 2.0f * ph; break;
+                case 3:  v = ph < 0.5f ? 1.0f : -1.0f; break;
+                case 4:  if ((int) (cycles * x) != lastCycle) { lastCycle = (int) (cycles * x); hold = rnd.nextFloat() * 2.0f - 1.0f; } v = hold; break;
+                default: v = std::sin (juce::MathConstants<float>::twoPi * ph); break;
+            }
             const auto px = area.getX() + x * area.getWidth();
-            const auto py = toY (amount * 0.9f * std::sin (juce::MathConstants<float>::twoPi * cycles * x));
+            const auto py = toY (amount * 0.9f * v);
             if (i == 0) path.startNewSubPath (px, py); else path.lineTo (px, py);
         }
     }
@@ -1046,6 +1067,14 @@ Content::Content (RatoProcessor& p)
       delay (apvts, id::fxDelay, "Delay"), chorusKnob (apvts, id::fxChorus, "Chorus", true),
       dist (apvts, id::fxDist, "Distort"), lowCut (apvts, id::fxLowCut, "Low Cut", true),
       mix (apvts, id::fxMix, "Mix"),
+      env2Display (apvts, Display::Kind::Envelope, 2), env3Display (apvts, Display::Kind::Envelope, 3),
+      lfo1ModDisplay (apvts, Display::Kind::Lfo, 1), lfo2Display (apvts, Display::Kind::Lfo, 2),
+      env2A (apvts, id::env2Attack, "Attack"), env2D (apvts, id::env2Decay, "Decay"),
+      env2S (apvts, id::env2Sustain, "Sustain"), env2R (apvts, id::env2Release, "Release"),
+      env3A (apvts, id::env3Attack, "Attack", true), env3D (apvts, id::env3Decay, "Decay", true),
+      env3S (apvts, id::env3Sustain, "Sustain", true), env3R (apvts, id::env3Release, "Release", true),
+      lfo1RateM (apvts, id::lfoRate, "Rate"), lfo1AmountM (apvts, id::lfoAmount, "Amount", true),
+      lfo2RateK (apvts, id::lfo2Rate, "Rate", true),
       keyboard (p.keyboardState, juce::MidiKeyboardComponent::horizontalKeyboard),
       activation (*p.license)
 {
@@ -1135,6 +1164,53 @@ Content::Content (RatoProcessor& p)
     keyboard.setOctaveForMiddleC (5);   // same note names as FL Studio (middle C = C5)
 
     setSize (baseWidth, baseHeight);
+    // ---------------- MOD page ----------------
+    auto combo = [this] (juce::ComboBox& box, const juce::StringArray& items, const juce::String& pid)
+    {
+        box.addItemList (items, 1);
+        comboAttachments.push_back (std::make_unique<ComboAttachment> (apvts, pid, box));
+    };
+    combo (lfo1Shape, lfoShapes, id::lfoShape);
+    combo (lfo1Sync, lfoSyncs, id::lfoSync);
+    combo (lfo1TargetM, lfoTargets, id::lfoTarget);
+    combo (lfo2Shape, lfoShapes, id::lfo2Shape);
+    combo (lfo2Sync, lfoSyncs, id::lfo2Sync);
+
+    for (int i = 0; i < numModSlots; ++i)
+    {
+        auto& slot = modSlots[(size_t) i];
+        slot.source.addItemList (modSources, 1);
+        slot.target.addItemList (modTargets, 1);
+        slot.sourceAttachment = std::make_unique<ComboAttachment> (apvts, id::modSrc (i), slot.source);
+        slot.targetAttachment = std::make_unique<ComboAttachment> (apvts, id::modDst (i), slot.target);
+        slot.amount.setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
+        slot.amount.setTextBoxStyle (juce::Slider::NoTextBox, false, 0, 0);
+        slot.amount.getProperties().set ("bipolar", true);
+        slot.amount.setDoubleClickReturnValue (true, 0.0);
+        slot.amount.setPopupDisplayEnabled (true, true, this, 800);
+        slot.amountAttachment = std::make_unique<SliderAttachment> (apvts, id::modAmt (i), slot.amount);
+        modPageComponents.insert (modPageComponents.end(), { &slot.source, &slot.target, &slot.amount });
+    }
+    modPageComponents.insert (modPageComponents.end(), {
+        &env2Display, &env3Display, &lfo1ModDisplay, &lfo2Display, &env2A, &env2D, &env2S, &env2R,
+        &env3A, &env3D, &env3S, &env3R, &lfo1RateM, &lfo1AmountM, &lfo2RateK,
+        &lfo1Shape, &lfo1Sync, &lfo1TargetM, &lfo2Shape, &lfo2Sync });
+    for (auto* c : modPageComponents) addChildComponent (c);
+
+    synthPage = { &filterDisplay, &envDisplay, &lfoDisplay, &filterButtons[0], &filterButtons[1], &filterButtons[2],
+                  &cutoff, &reso, &drive, &fenv, &keytrack, &attack, &decay, &sustain, &release, &lfoRate, &lfoAmount,
+                  &lfoTarget, &uniVoices, &uniDetune, &uniWidth, &monoButton, &arpButton, &arpRate, &glide, &arpOctaves,
+                  &pitchEnvAmt, &pitchEnvDecay, &velAmp, &velCutoff, &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix };
+
+    for (auto* tab : { &synthTab, &modTab })
+    {
+        tab->setClickingTogglesState (false);
+        addAndMakeVisible (tab);
+    }
+    synthTab.onClick = [this] { setPage (false); };
+    modTab.onClick = [this] { setPage (true); };
+    setPage (false);
+
     addChildComponent (activation);
     proc.license->recheckIfDue();
     startTimerHz (30);
@@ -1167,6 +1243,16 @@ void Content::timerCallback()
     filterDisplay.repaint();
     envDisplay.repaint();
     lfoDisplay.repaint();
+}
+
+void Content::setPage (bool showModPage)
+{
+    modPage = showModPage;
+    for (auto* c : synthPage) c->setVisible (! modPage);
+    for (auto* c : modPageComponents) c->setVisible (modPage);
+    synthTab.setToggleState (! modPage, juce::dontSendNotification);
+    modTab.setToggleState (modPage, juce::dontSendNotification);
+    repaint();
 }
 
 void Content::savePreset()
@@ -1233,12 +1319,35 @@ void Content::paint (juce::Graphics& g)
 
     for (int i = 0; i < numOscillators; ++i)
         panel (g, oscBounds[(size_t) i], "OSC " + juce::String (i + 1));
-    panel (g, filterBounds, "FILTER");
-    panel (g, envBounds, "AMP ENVELOPE");
-    panel (g, lfoBounds, "LFO");
-    panel (g, uniBounds, "UNISON");
-    panel (g, voiceBounds, "VOICE  /  ARP");
-    panel (g, fxBounds, "FX");
+    if (! modPage)
+    {
+        panel (g, filterBounds, "FILTER");
+        panel (g, envBounds, "AMP ENVELOPE");
+        panel (g, lfoBounds, "LFO");
+        panel (g, uniBounds, "UNISON");
+        panel (g, voiceBounds, "VOICE  /  ARP");
+        panel (g, fxBounds, "FX");
+    }
+    else
+    {
+        panel (g, env2Bounds, "ENV 2  -  FILTER");
+        panel (g, env3Bounds, "ENV 3  -  MOD");
+        panel (g, lfo1Bounds, "LFO 1");
+        panel (g, lfo2Bounds, "LFO 2");
+        panel (g, matrixBounds, "MOD MATRIX");
+        g.setFont (uiFont (10.0f));
+        for (int i = 0; i < numModSlots; ++i)
+        {
+            const auto b = modSlots[(size_t) i].source.getBounds();
+            g.setColour (colour::dim);
+            g.drawText (juce::String (i + 1), b.getX() - 18, b.getY(), 14, b.getHeight(), juce::Justification::centredRight);
+            g.setColour (colour::red);
+            g.drawText (">", modSlots[(size_t) i].target.getX() - 12, b.getY(), 10, b.getHeight(), juce::Justification::centred);
+        }
+        g.setColour (colour::dim);
+        g.drawText ("use in the matrix", lfo2Bounds.getX() + 14, lfo2Bounds.getBottom() - 70, lfo2Bounds.getWidth() - 100, 50,
+                    juce::Justification::centredLeft);
+    }
 
     // footer: "MADE BY" above the MAYFAR wordmark, both centred on the window
     const auto f = footerBounds.toFloat();
@@ -1287,6 +1396,8 @@ void Content::resized()
     presetBar.setBounds ((getWidth() - 360) / 2, 14, 360, 50);
     browseButton.setBounds (presetBar.getRight() + 16, 26, 68, 26);
     saveButton.setBounds (browseButton.getRight() + 8, 26, 58, 26);
+    synthTab.setBounds (saveButton.getRight() + 16, 26, 56, 26);
+    modTab.setBounds (synthTab.getRight() + 6, 26, 48, 26);
     master.setBounds (getWidth() - margin - 70, 6, 62, 66);
 
     // oscillator row
@@ -1355,6 +1466,57 @@ void Content::resized()
         auto inner = fxBounds.reduced (12, 8);
         inner.removeFromTop (22);
         knobRow (inner, { &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix });
+    }
+
+    // ---------------- MOD page layout (same area as rows 2 and 3) ----------------
+    {
+        int mx = margin;
+        env2Bounds = { mx, rowY, 300, rowH }; mx += 300 + gap;
+        env3Bounds = { mx, rowY, 300, rowH }; mx += 300 + gap;
+        lfo1Bounds = { mx, rowY, 216, rowH }; mx += 216 + gap;
+        lfo2Bounds = { mx, rowY, getWidth() - margin - mx, rowH };
+        matrixBounds = { margin, row3Y, getWidth() - 2 * margin, row3H };
+
+        auto envPanel = [&] (juce::Rectangle<int> b, Display& d, std::initializer_list<juce::Component*> knobs)
+        {
+            auto inner = b.reduced (12, 8);
+            inner.removeFromTop (20);
+            d.setBounds (inner.removeFromTop (38).withTrimmedTop (4));
+            knobRow (inner.withTrimmedTop (8), knobs);
+        };
+        envPanel (env2Bounds, env2Display, { &env2A, &env2D, &env2S, &env2R });
+        envPanel (env3Bounds, env3Display, { &env3A, &env3D, &env3S, &env3R });
+
+        auto lfoPanel = [&] (juce::Rectangle<int> b, Display& d, juce::ComboBox& shape, juce::ComboBox& sync)
+        {
+            auto inner = b.reduced (12, 8);
+            auto top = inner.removeFromTop (20);
+            sync.setBounds (top.removeFromRight (62));
+            top.removeFromRight (6);
+            shape.setBounds (top.removeFromRight (72));
+            d.setBounds (inner.removeFromTop (38).withTrimmedTop (4));
+            return inner.withTrimmedTop (8);
+        };
+        auto l1 = lfoPanel (lfo1Bounds, lfo1ModDisplay, lfo1Shape, lfo1Sync);
+        lfo1TargetM.setBounds (l1.removeFromLeft (76).withSizeKeepingCentre (76, 22));
+        knobRow (l1, { &lfo1RateM, &lfo1AmountM });
+        auto l2 = lfoPanel (lfo2Bounds, lfo2Display, lfo2Shape, lfo2Sync);
+        lfo2RateK.setBounds (l2.removeFromRight (62));
+
+        auto inner = matrixBounds.reduced (12, 8);
+        inner.removeFromTop (22);
+        const int colW = inner.getWidth() / 4, rowHgt = inner.getHeight() / 2;
+        for (int i = 0; i < numModSlots; ++i)
+        {
+            auto cell = juce::Rectangle<int> (inner.getX() + (i % 4) * colW, inner.getY() + (i / 4) * rowHgt, colW, rowHgt).reduced (4, 2);
+            cell.removeFromLeft (18);
+            auto& slot = modSlots[(size_t) i];
+            slot.amount.setBounds (cell.removeFromRight (34).withSizeKeepingCentre (34, 34));
+            const int comboW = (cell.getWidth() - 18) / 2;
+            slot.source.setBounds (cell.removeFromLeft (comboW).withSizeKeepingCentre (comboW, 22));
+            cell.removeFromLeft (14);
+            slot.target.setBounds (cell.removeFromLeft (comboW).withSizeKeepingCentre (comboW, 22));
+        }
     }
 
     // keyboard + footer

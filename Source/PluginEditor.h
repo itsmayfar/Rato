@@ -164,6 +164,7 @@ public:
     explicit Content (RatoProcessor&);
     void paint (juce::Graphics&) override;
     void resized() override;
+    void setPage (bool showModPage);
     static constexpr int baseWidth = 1100, baseHeight = 826;
 
 private:
@@ -205,6 +206,26 @@ private:
     Knob glide, arpOctaves, velAmp, velCutoff, keytrack, pitchEnvAmt, pitchEnvDecay;
     Knob reverb, size, delay, chorusKnob, dist, lowCut, mix;
 
+    // ---- MOD page ----
+    using ComboAttachment = juce::AudioProcessorValueTreeState::ComboBoxAttachment;
+    using SliderAttachment = juce::AudioProcessorValueTreeState::SliderAttachment;
+    juce::TextButton synthTab { "SYNTH" }, modTab { "MOD" };
+    bool modPage = false;
+    Display env2Display, env3Display, lfo1ModDisplay, lfo2Display;
+    Knob env2A, env2D, env2S, env2R, env3A, env3D, env3S, env3R, lfo1RateM, lfo1AmountM, lfo2RateK;
+    juce::ComboBox lfo1Shape, lfo1Sync, lfo1TargetM, lfo2Shape, lfo2Sync;
+    std::vector<std::unique_ptr<ComboAttachment>> comboAttachments;
+    struct ModSlot
+    {
+        juce::ComboBox source, target;
+        juce::Slider amount;
+        std::unique_ptr<ComboAttachment> sourceAttachment, targetAttachment;
+        std::unique_ptr<SliderAttachment> amountAttachment;
+    };
+    std::array<ModSlot, numModSlots> modSlots;
+    std::vector<juce::Component*> synthPage, modPageComponents;
+    juce::Rectangle<int> env2Bounds, env3Bounds, lfo1Bounds, lfo2Bounds, matrixBounds;
+
     juce::MidiKeyboardComponent keyboard;
     std::unique_ptr<juce::FileChooser> chooser;
     ActivationPanel activation;   // last, so it sits on top of everything
@@ -222,6 +243,7 @@ public:
     ~RatoEditor() override;
     void resized() override;
     void paint (juce::Graphics& g) override { g.fillAll (rato::ui::colour::bg); }
+    void showModPage() { content.setPage (true); }
 
 private:
     rato::ui::LookAndFeel lnf;
