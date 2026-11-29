@@ -90,8 +90,8 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
     if (! active)
         return;
 
-    ampEnv.setParameters ({ p.attack, p.decay, p.sustain, p.release });
-    filterEnv.setParameters ({ p.attack, juce::jmax (0.02f, p.decay), 0.0f, p.release });
+    ampEnv.setParameters (p.attack, p.decay, p.sustain, p.release);
+    filterEnv.setParameters (p.attack, juce::jmax (0.02f, p.decay), 0.0f, p.release);
 
     const float fs = (float) sr;
     const float blockSeconds = (float) numSamples / fs;

@@ -30,6 +30,52 @@ struct VoiceParams
     float pitchBendSemis = 0.0f;
 };
 
+// ADSR envelope. Release always starts from the current level (so a note released during
+// its decay fades out smoothly even when sustain is 0), and parameters can be changed on
+// every block without disturbing a note that is already releasing.
+class Envelope
+{
+public:
+    void setSampleRate (double newRate) noexcept { sr = (float) newRate; }
+    void setParameters (float attackS, float decayS, float sustainLevel, float releaseS) noexcept
+    {
+        if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+        {
+            a = attackS; d = decayS; s = sustainLevel; r = releaseS;
+            attackStep = 1.0f / juce::jmax (1.0f, a * sr);
+            decayCoef = coefFor (d);
+            releaseCoef = coefFor (r);
+        }
+    }
+    void noteOn() noexcept  { state = Attack; }
+    void noteOff() noexcept { if (state != Idle) state = Release; }
+    void reset() noexcept   { state = Idle; value = 0.0f; }
+    bool isActive() const noexcept { return state != Idle; }
+
+    float getNextSample() noexcept
+    {
+        switch (state)
+        {
+            case Attack:  value += attackStep; if (value >= 1.0f) { value = 1.0f; state = Decay; } break;
+            case Decay:   value = s + (value - s) * decayCoef;
+                          if (value - s < 1.0e-4f) { value = s; state = s > 1.0e-4f ? Sustain : Idle; } break;
+            case Sustain: value = s; break;
+            case Release: value *= releaseCoef; if (value < 1.0e-4f) reset(); break;
+            case Idle:    default: break;
+        }
+        return value;
+    }
+
+private:
+    // exponential segment that is ~98% complete after `seconds`
+    float coefFor (float seconds) const noexcept { return std::exp (-4.0f / juce::jmax (1.0f, seconds * sr)); }
+
+    enum State { Idle, Attack, Decay, Sustain, Release } state = Idle;
+    float sr = 44100.0f, value = 0.0f;
+    float a = -1.0f, d = -1.0f, s = -1.0f, r = -1.0f;
+    float attackStep = 1.0f, decayCoef = 0.0f, releaseCoef = 0.0f;
+};
+
 class Voice
 {
 public:
@@ -80,7 +126,7 @@ private:
     float lfoPhase = 0.0f;
     float pitchEnvTime = 0.0f;
 
-    juce::ADSR ampEnv, filterEnv;
+    Envelope ampEnv, filterEnv;
     Svf svf[2][2]; // [channel][stage]
     juce::Random random;
 };
