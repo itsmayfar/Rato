@@ -1574,6 +1574,12 @@ void Content::paint (juce::Graphics& g)
                              .translated (cx, top + madeByH + gapH));
     g.setColour (juce::Colour (0xffe6e6e6));
     g.fillPath (word);
+
+   #ifdef JucePlugin_VersionString
+    g.setColour (colour::dim.withAlpha (0.7f));
+    g.setFont (uiFont (10.0f));
+    g.drawText ("v" JucePlugin_VersionString, footerBounds.withTrimmedLeft (4), juce::Justification::centredLeft);
+   #endif
 }
 
 void Content::resized()
