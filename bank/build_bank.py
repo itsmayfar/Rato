@@ -19,7 +19,7 @@ def preset(name, category, oscs, *, mode="LP24", cutoff=2000, reso=0.1, drive=0.
            uni=(1, 0.1, 0.5), mono=False, glide_s=0.0, pitch_env=(0.0, 0.05),
            vel=(0.4, 0.2), fx=dict(), gain_db=0.0):
     oscs = list(oscs) + [osc()] * (4 - len(oscs))
-    f = dict(reverb=0.0, reverbSize=0.5, delay=0.0, chorus=0.0, distortion=0.0, mix=0.5, lowCut=150)
+    f = dict(reverb=0.0, reverbSize=0.5, delay=0.0, chorus=0.0, distortion=0.0, mix=0.5, lowCut=150, monoBass=0)
     f.update(fx)
     l1 = dict(rate=1.0, amount=0.0, target="Cutoff", shape="Sine", sync="Free"); l1.update(lfo1)
     l2 = dict(rate=1.0, shape="Sine", sync="Free"); l2.update(lfo2)
@@ -184,6 +184,65 @@ def deep_house():
                filter_on=False, amp=(0.001, 0.5, 0.0, 0.35), menv=(0.0, 0.06, 0.0, 0.05),
                mods=[("Env 3", "Osc 1 Shape", 0.7), ("Env 3", "Osc 3 Level", 1.0), ("Velocity", "Osc 1 Shape", 0.25)],
                vel=(0.5, 0.0), fx=dict(reverb=0.3, reverbSize=0.5, delay=0.25, mix=0.5, lowCut=300), gain_db=-0.2),
+
+        # ================= batch 3: pumping, wide, high-quality basses (sub stays mono) =================
+        # Wide = unison saws/squares on top, a single clean sine sub, everything under 120 Hz summed to mono.
+        # 21. Rubber Pump, widened: the favourite, now with a stereo top
+        preset("DH Wide Rubber Pump Bass", C,
+               [osc("Square", 0, shape=0.35, level=0.5), osc("Sine", 0, level=0.7), osc("Saw", 12, 0.05, level=0.12)],
+               mode="Ladder", cutoff=420, reso=0.4, drive=0.35, envamt=0.4, amp=(0.001, 0.4, 0.75, 0.1),
+               fenv=(0.0, 0.2, 0.15, 0.1), lfo1=dict(sidechain, amount=0.45), uni=(4, 0.14, 0.95), mono=True, glide_s=0.02,
+               vel=(0.3, 0.25), fx=dict(distortion=0.12, chorus=0.12, monoBass=120), gain_db=5.0,
+               mods=[("Macro 1", "Cutoff", 0.45), ("Macro 2", "Resonance", 0.4)]),
+        # 22. Deep velvet bass: round sub + soft wide saw knock, pumping
+        preset("DH Velvet Pump Bass", C,
+               [osc("Sine", 0, level=0.75), osc("Saw", 0, 0.03, level=0.5), osc("Triangle", 12, level=0.1)],
+               mode="Ladder", cutoff=340, reso=0.3, drive=0.3, envamt=0.45, keytrack=0.6, amp=(0.001, 0.35, 0.65, 0.09),
+               fenv=(0.0, 0.17, 0.05, 0.1), lfo1=dict(sidechain, amount=0.5), uni=(5, 0.12, 1.0), mono=True, glide_s=0.03,
+               pitch_env=(2.0, 0.02), vel=(0.3, 0.3), fx=dict(distortion=0.14, monoBass=120), gain_db=4.0,
+               mods=[("Macro 1", "Cutoff", 0.45), ("Macro 2", "Drive", 0.6)]),
+        # 23. Wide pump reese: two detuned saw stacks, slow movement, pumping
+        preset("DH Wide Pump Reese", C,
+               [osc("Saw", 0, -0.1, level=0.4), osc("Saw", 0, 0.1, level=0.4), osc("Sine", 0, level=0.7)],
+               mode="Ladder", cutoff=560, reso=0.3, drive=0.4, envamt=0.2, amp=(0.002, 0.6, 0.85, 0.12), fenv=(0.0, 0.4, 0.3, 0.2),
+               lfo1=dict(sidechain, amount=0.5), lfo2=dict(rate=0.3, shape="Triangle"), mods=[("LFO 2", "Cutoff", 0.12), ("Macro 1", "Cutoff", 0.4)],
+               uni=(3, 0.16, 1.0), mono=True, glide_s=0.04, fx=dict(distortion=0.18, chorus=0.1, monoBass=120), gain_db=3.0),
+        # 24. Organ pump bass: M1-style organ, chorused wide, ducking with the kick
+        preset("DH Wide Organ Pump Bass", C,
+               [osc("Sine", 0, level=0.7), osc("Triangle", 12, level=0.4), osc("Triangle", 19, level=0.18), osc("Square", 12, shape=0.0, level=0.1)],
+               cutoff=1500, reso=0.08, envamt=0.25, amp=(0.001, 0.3, 0.45, 0.08), fenv=(0.0, 0.12, 0.0, 0.1),
+               lfo1=dict(sidechain, amount=0.45), uni=(3, 0.1, 0.9), mono=True, vel=(0.35, 0.2),
+               fx=dict(chorus=0.35, distortion=0.08, monoBass=130), gain_db=4.0, mods=[("Macro 1", "Cutoff", 0.4)]),
+
+        # ---- with vibration ----
+        # 25. Vibe bass: pumping, plus a 1/16 tremolo flutter on the top - the bass "vibrates" in the groove
+        preset("DH Vibe Pump Bass", C,
+               [osc("Sine", 0, level=0.75), osc("Square", 0, shape=0.3, level=0.4), osc("Saw", 12, 0.04, level=0.1)],
+               mode="Ladder", cutoff=400, reso=0.35, drive=0.35, envamt=0.35, amp=(0.001, 0.5, 0.8, 0.1), fenv=(0.0, 0.2, 0.2, 0.1),
+               lfo1=dict(sidechain, amount=0.45), lfo2=dict(rate=1.0, shape="Sine", sync="1/16"),
+               mods=[("LFO 2", "Osc 2 Level", 0.6), ("LFO 2", "Cutoff", 0.08), ("Macro 1", "Cutoff", 0.4)],
+               uni=(3, 0.12, 0.95), mono=True, glide_s=0.02, fx=dict(distortion=0.12, monoBass=120), gain_db=4.0),
+        # 26. Rumble bass: the filter shivers in 1/16 triplets - dark, wide, alive
+        preset("DH Rumble Wide Bass", C,
+               [osc("Saw", 0, -0.06, level=0.45), osc("Saw", 0, 0.06, level=0.35), osc("Sine", 0, level=0.75)],
+               mode="Ladder", cutoff=330, reso=0.42, drive=0.45, envamt=0.25, amp=(0.002, 0.6, 0.85, 0.12), fenv=(0.0, 0.3, 0.3, 0.15),
+               lfo1=dict(sidechain, amount=0.4), lfo2=dict(rate=1.0, shape="Triangle", sync="1/16T"),
+               mods=[("LFO 2", "Cutoff", 0.22), ("Macro 1", "Cutoff", 0.4)],
+               uni=(3, 0.14, 1.0), mono=True, glide_s=0.03, fx=dict(distortion=0.2, monoBass=120), gain_db=3.0),
+        # 27. Vibrato sub bass: long round sub with a slow vibrato that starts after the attack, wide top
+        preset("DH Vibrato Sub Bass", C,
+               [osc("Sine", 0, level=0.85), osc("Triangle", 12, level=0.18), osc("Saw", 12, 0.05, level=0.08)],
+               cutoff=800, reso=0.1, envamt=0.15, amp=(0.002, 0.8, 0.85, 0.15), fenv=(0.0, 0.3, 0.4, 0.2),
+               menv=(0.35, 0.5, 1.0, 0.2), lfo1=dict(sidechain, amount=0.4), lfo2=dict(rate=5.5, shape="Sine"),
+               mods=[("LFO 2", "Pitch", 0.012), ("Env 3", "Osc 2 Level", 0.5)],
+               uni=(3, 0.1, 0.9), mono=True, glide_s=0.05, fx=dict(distortion=0.1, monoBass=120), gain_db=3.0),
+        # 28. Shake bass: 1/8 triangle shakes volume and filter - bouncy vibration, very groovy
+        preset("DH Shake Groove Bass", C,
+               [osc("Square", 0, shape=0.25, level=0.45), osc("Sine", 0, level=0.75), osc("Saw", 0, 0.08, level=0.2)],
+               mode="Ladder", cutoff=380, reso=0.35, drive=0.3, envamt=0.3, amp=(0.001, 0.5, 0.8, 0.1), fenv=(0.0, 0.2, 0.2, 0.1),
+               lfo1=dict(sidechain, amount=0.45), lfo2=dict(rate=1.0, shape="Triangle", sync="1/8"),
+               mods=[("LFO 2", "Cutoff", 0.15), ("LFO 2", "Volume", 0.12), ("Macro 1", "Cutoff", 0.4)],
+               uni=(4, 0.12, 0.95), mono=True, glide_s=0.02, fx=dict(distortion=0.12, monoBass=120), gain_db=4.0),
     ]
 
 if __name__ == "__main__":

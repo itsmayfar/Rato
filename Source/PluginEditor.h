@@ -278,7 +278,7 @@ private:
     juce::ComboBox arpRate;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> arpRateAttachment;
     Knob glide, arpOctaves, velAmp, velCutoff, keytrack, pitchEnvAmt, pitchEnvDecay;
-    Knob reverb, size, delay, chorusKnob, dist, lowCut, mix;
+    Knob reverb, size, delay, chorusKnob, dist, lowCut, mix, monoBass;
 
     // ---- MOD page ----
     using ComboAttachment = juce::AudioProcessorValueTreeState::ComboBoxAttachment;

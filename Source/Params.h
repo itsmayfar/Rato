@@ -73,6 +73,7 @@ namespace id
     inline const juce::String fxMix       = "fx_mix";
     inline const juce::String fxLowCut    = "fx_lowcut";
     inline const juce::String master      = "master";
+    inline const juce::String monoBass    = "fx_monobass";   // Hz below which the output is mono (0 = off)
 
     inline const juce::String env2Attack  = "env2_attack";
     inline const juce::String env2Decay   = "env2_decay";

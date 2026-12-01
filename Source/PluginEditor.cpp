@@ -1115,7 +1115,7 @@ Content::Content (RatoProcessor& p)
       reverb (apvts, id::fxReverb, "Reverb"), size (apvts, id::fxSize, "Size", true),
       delay (apvts, id::fxDelay, "Delay"), chorusKnob (apvts, id::fxChorus, "Chorus", true),
       dist (apvts, id::fxDist, "Distort"), lowCut (apvts, id::fxLowCut, "Low Cut", true),
-      mix (apvts, id::fxMix, "Mix"),
+      mix (apvts, id::fxMix, "Mix"), monoBass (apvts, id::monoBass, "Mono Lo", true),
       env2Display (apvts, Display::Kind::Envelope, 2), env3Display (apvts, Display::Kind::Envelope, 3),
       lfo1ModDisplay (apvts, Display::Kind::Lfo, 1), lfo2Display (apvts, Display::Kind::Lfo, 2),
       env2A (apvts, id::env2Attack, "Attack"), env2D (apvts, id::env2Decay, "Decay"),
@@ -1238,7 +1238,7 @@ Content::Content (RatoProcessor& p)
              &filterDisplay, &envDisplay, &lfoDisplay, &cutoff, &reso, &drive, &fenv, &keytrack,
              &attack, &decay, &sustain, &release, &lfoRate, &lfoAmount, &lfoTarget,
              &uniVoices, &uniDetune, &uniWidth, &monoButton, &glide, &arpButton, &arpRate, &arpOctaves,
-             &velAmp, &velCutoff, &pitchEnvAmt, &pitchEnvDecay, &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix, &keyboard })
+             &velAmp, &velCutoff, &pitchEnvAmt, &pitchEnvDecay, &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix, &monoBass, &keyboard })
         addAndMakeVisible (c);
 
     keyboard.setColour (juce::MidiKeyboardComponent::whiteNoteColourId, colour::white);
@@ -1290,7 +1290,7 @@ Content::Content (RatoProcessor& p)
     synthPage = { &filterDisplay, &envDisplay, &lfoDisplay, &filterButtons[0], &filterButtons[1], &filterButtons[2], &filterButtons[3], &filterButtons[4],
                   &cutoff, &reso, &drive, &fenv, &keytrack, &attack, &decay, &sustain, &release, &lfoRate, &lfoAmount,
                   &lfoTarget, &uniVoices, &uniDetune, &uniWidth, &monoButton, &arpButton, &arpRate, &glide, &arpOctaves,
-                  &pitchEnvAmt, &pitchEnvDecay, &velAmp, &velCutoff, &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix };
+                  &pitchEnvAmt, &pitchEnvDecay, &velAmp, &velCutoff, &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix, &monoBass };
 
     for (auto* tab : { &synthTab, &modTab })
     {
@@ -1701,7 +1701,7 @@ void Content::resized()
     {
         auto inner = fxBounds.reduced (12, 8);
         inner.removeFromTop (22);
-        knobRow (inner, { &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix });
+        knobRow (inner, { &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix, &monoBass });
     }
 
     // ---------------- MOD page layout (same area as rows 2 and 3) ----------------

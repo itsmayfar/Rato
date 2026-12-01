@@ -360,6 +360,7 @@ void RatoProcessor::resetDsp()
     chorus.reset();
     delayBuffer.clear();
     delayWritePos = 0;
+    for (auto& st : monoBassState) st[0] = st[1] = 0.0f;
 }
 
 void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
@@ -497,6 +498,32 @@ void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBu
 
     work.addFrom (0, 0, sendBuffer, 0, 0, numSamples, fxMix);
     work.addFrom (1, 0, sendBuffer, 1, 0, numSamples, fxMix);
+
+    // ---- mono bass: everything below the crossover is summed to mono (wide sound, solid centred sub) ----
+    if (const float monoHz = p (id::monoBass)->load(); monoHz >= 1.0f)
+    {
+        const float g = std::tan (juce::MathConstants<float>::pi * juce::jmin (monoHz, 1000.0f) / (float) currentSampleRate);
+        const float k = 1.41421356f;   // Butterworth
+        const float a1 = 1.0f / (1.0f + g * (g + k)), a2 = g * a1, a3 = g * a2;
+        for (int i = 0; i < numSamples; ++i)
+        {
+            float low[2];
+            float* ch[2] = { wl, wr };
+            for (int c = 0; c < 2; ++c)
+            {
+                auto& st = monoBassState[c];
+                const float v3 = ch[c][i] - st[1];
+                const float v1 = a1 * st[0] + a2 * v3;
+                const float v2 = st[1] + a2 * st[0] + a3 * v3;
+                st[0] = 2.0f * v1 - st[0];
+                st[1] = 2.0f * v2 - st[1];
+                low[c] = v2;
+            }
+            const float monoLow = 0.5f * (low[0] + low[1]);
+            wl[i] += monoLow - low[0];
+            wr[i] += monoLow - low[1];
+        }
+    }
 
     // ---- master + safety clip ----
     masterSmoothed.setTargetValue (masterGain (p (id::master)->load()));

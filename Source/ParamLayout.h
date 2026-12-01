@@ -90,6 +90,9 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
                                                        NormalisableRange<float> (0.0f, 500.0f, 1.0f), 120.0f,
                                                        AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int) { return v < 1.0f ? String ("Off") : String (roundToInt (v)) + " Hz"; })));
     unit (id::master, "Master", 0.7f);
+    layout.add (std::make_unique<AudioParameterFloat> (ParameterID { id::monoBass, version }, "Mono Bass",
+                                                       NormalisableRange<float> (0.0f, 300.0f, 1.0f), 0.0f,
+                                                       AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int) { return v < 1.0f ? String ("Off") : String (roundToInt (v)) + " Hz"; })));
 
     // ---- modulation ----
     unit (id::env2Attack,  "Env 2 Attack",  0.02f, seconds);

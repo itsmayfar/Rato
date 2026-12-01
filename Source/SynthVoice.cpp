@@ -191,8 +191,8 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
             detuneCents = juce::jmax (detuneCents, 10.0f + 50.0f * s.shape);
             width = juce::jmax (width, 0.6f);
         }
-        if (op.wave == Noise)
-            count = 1;
+        if (op.wave == Noise || op.wave == Sine)
+            count = 1;   // sines (subs, FM tines) stay one clean centred voice even when unison is on
 
         s.count = count;
         const float freq = 440.0f * std::pow (2.0f, (baseNote + op.semis - 69.0f) / 12.0f);

@@ -104,7 +104,8 @@
     "chorus": 0.0,
     "distortion": 0.15,
     "mix": 0.5,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.687,
    "unison": {
@@ -220,7 +221,8 @@
     "chorus": 0.12,
     "distortion": 0.08,
     "mix": 0.5,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.7934,
    "unison": {
@@ -341,7 +343,8 @@
     "chorus": 0.0,
     "distortion": 0.12,
     "mix": 0.5,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.9705,
    "unison": {
@@ -462,7 +465,8 @@
     "chorus": 0.1,
     "distortion": 0.18,
     "mix": 0.5,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.595,
    "unison": {
@@ -588,7 +592,8 @@
     "chorus": 0.0,
     "distortion": 0.18,
     "mix": 0.5,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.8649,
    "unison": {
@@ -709,7 +714,8 @@
     "chorus": 0.25,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 250
+    "lowCut": 250,
+    "monoBass": 0
    },
    "master": 0.5781,
    "unison": {
@@ -830,7 +836,8 @@
     "chorus": 0.15,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 300
+    "lowCut": 300,
+    "monoBass": 0
    },
    "master": 0.5617,
    "unison": {
@@ -961,7 +968,8 @@
     "chorus": 0.1,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 250
+    "lowCut": 250,
+    "monoBass": 0
    },
    "master": 0.7934,
    "unison": {
@@ -1092,7 +1100,8 @@
     "chorus": 0.0,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 300
+    "lowCut": 300,
+    "monoBass": 0
    },
    "master": 0.7071,
    "unison": {
@@ -1208,7 +1217,8 @@
     "chorus": 0.15,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 250
+    "lowCut": 250,
+    "monoBass": 0
    },
    "master": 0.6302,
    "unison": {
@@ -1329,7 +1339,8 @@
     "chorus": 0.45,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 200
+    "lowCut": 200,
+    "monoBass": 0
    },
    "master": 0.5006,
    "unison": {
@@ -1450,7 +1461,8 @@
     "chorus": 0.0,
     "distortion": 0.15,
     "mix": 0.4,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.749,
    "unison": {
@@ -1571,7 +1583,8 @@
     "chorus": 0.0,
     "distortion": 0.1,
     "mix": 0.5,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.687,
    "unison": {
@@ -1687,7 +1700,8 @@
     "chorus": 0.0,
     "distortion": 0.12,
     "mix": 0.5,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.7071,
    "unison": {
@@ -1803,7 +1817,8 @@
     "chorus": 0.0,
     "distortion": 0.15,
     "mix": 0.5,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.6302,
    "unison": {
@@ -1913,7 +1928,8 @@
     "chorus": 0.05,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.9988,
    "unison": {
@@ -2034,7 +2050,8 @@
     "chorus": 0.0,
     "distortion": 0.35,
     "mix": 0.5,
-    "lowCut": 150
+    "lowCut": 150,
+    "monoBass": 0
    },
    "master": 0.6302,
    "unison": {
@@ -2155,7 +2172,8 @@
     "chorus": 0.0,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 250
+    "lowCut": 250,
+    "monoBass": 0
    },
    "master": 0.6302,
    "unison": {
@@ -2271,7 +2289,8 @@
     "chorus": 0.15,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 300
+    "lowCut": 300,
+    "monoBass": 0
    },
    "master": 0.7709,
    "unison": {
@@ -2397,7 +2416,8 @@
     "chorus": 0.0,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 300
+    "lowCut": 300,
+    "monoBass": 0
    },
    "master": 0.699,
    "unison": {
@@ -2411,6 +2431,987 @@
    },
    "mono": false,
    "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Wide Rubber Pump Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.35,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.7
+    },
+    {
+     "wave": "Saw",
+     "pitch": 12,
+     "fine": 0.05,
+     "shape": 0.0,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.4407,
+    "resonance": 0.4,
+    "drive": 0.35,
+    "envAmount": 0.4,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.75,
+    "release": 0.1936
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.256,
+    "sustain": 0.15,
+    "release": 0.1936
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.45,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.45
+    },
+    {
+     "src": "Macro 2",
+     "dst": "Resonance",
+     "amount": 0.4
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.12,
+    "distortion": 0.12,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.9429,
+   "unison": {
+    "voices": 4,
+    "detune": 0.14,
+    "width": 0.95
+   },
+   "velocity": {
+    "toAmp": 0.3,
+    "toCutoff": 0.25
+   },
+   "mono": true,
+   "glide": 0.2,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Velvet Pump Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.75
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.03,
+     "shape": 0.0,
+     "level": 0.5
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.1
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.4101,
+    "resonance": 0.3,
+    "drive": 0.3,
+    "envAmount": 0.45,
+    "keytrack": 0.6,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3205,
+    "sustain": 0.65,
+    "release": 0.1856
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.2398,
+    "sustain": 0.05,
+    "release": 0.1936
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.5,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.45
+    },
+    {
+     "src": "Macro 2",
+     "dst": "Drive",
+     "amount": 0.6
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.14,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.8902,
+   "unison": {
+    "voices": 5,
+    "detune": 0.12,
+    "width": 1.0
+   },
+   "velocity": {
+    "toAmp": 0.3,
+    "toCutoff": 0.3
+   },
+   "mono": true,
+   "glide": 0.2449,
+   "pitchEnv": {
+    "amount": 2.0,
+    "decay": 0.1342
+   }
+  },
+  {
+   "name": "DH Wide Pump Reese",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.1,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.1,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.7
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.4824,
+    "resonance": 0.3,
+    "drive": 0.4,
+    "envAmount": 0.2,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0308,
+    "decay": 0.3978,
+    "sustain": 0.85,
+    "release": 0.2084
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.3,
+    "release": 0.256
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.5,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.2991,
+    "shape": "Triangle",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Cutoff",
+     "amount": 0.12
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.4
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.1,
+    "distortion": 0.18,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.8404,
+   "unison": {
+    "voices": 3,
+    "detune": 0.16,
+    "width": 1.0
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": true,
+   "glide": 0.2828,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Wide Organ Pump Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.7
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 19,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.18
+    },
+    {
+     "wave": "Square",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.1
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.625,
+    "resonance": 0.08,
+    "drive": 0.0,
+    "envAmount": 0.25,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.45,
+    "release": 0.1769
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.2084,
+    "sustain": 0.0,
+    "release": 0.1936
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.45,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.4
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.35,
+    "distortion": 0.08,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 130
+   },
+   "master": 0.8902,
+   "unison": {
+    "voices": 3,
+    "detune": 0.1,
+    "width": 0.9
+   },
+   "velocity": {
+    "toAmp": 0.35,
+    "toCutoff": 0.2
+   },
+   "mono": true,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Vibe Pump Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.75
+    },
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.4
+    },
+    {
+     "wave": "Saw",
+     "pitch": 12,
+     "fine": 0.04,
+     "shape": 0.0,
+     "level": 0.1
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.4337,
+    "resonance": 0.35,
+    "drive": 0.35,
+    "envAmount": 0.35,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3698,
+    "sustain": 0.8,
+    "release": 0.1936
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.256,
+    "sustain": 0.2,
+    "release": 0.1936
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.45,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "1/16"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Osc 2 Level",
+     "amount": 0.6
+    },
+    {
+     "src": "LFO 2",
+     "dst": "Cutoff",
+     "amount": 0.08
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.4
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.12,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.8902,
+   "unison": {
+    "voices": 3,
+    "detune": 0.12,
+    "width": 0.95
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": true,
+   "glide": 0.2,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Rumble Wide Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.06,
+     "shape": 0.0,
+     "level": 0.45
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.06,
+     "shape": 0.0,
+     "level": 0.35
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.75
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.4058,
+    "resonance": 0.42,
+    "drive": 0.45,
+    "envAmount": 0.25,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0308,
+    "decay": 0.3978,
+    "sustain": 0.85,
+    "release": 0.2084
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.3,
+    "release": 0.228
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.4,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Triangle",
+    "sync": "1/16T"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Cutoff",
+     "amount": 0.22
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.4
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.2,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.8404,
+   "unison": {
+    "voices": 3,
+    "detune": 0.14,
+    "width": 1.0
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": true,
+   "glide": 0.2449,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Vibrato Sub Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.85
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.18
+    },
+    {
+     "wave": "Saw",
+     "pitch": 12,
+     "fine": 0.05,
+     "shape": 0.0,
+     "level": 0.08
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.534,
+    "resonance": 0.1,
+    "drive": 0.0,
+    "envAmount": 0.15,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0308,
+    "decay": 0.4464,
+    "sustain": 0.85,
+    "release": 0.228
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.4,
+    "release": 0.256
+   },
+   "env3": {
+    "attack": 0.3205,
+    "decay": 0.3698,
+    "sustain": 1.0,
+    "release": 0.256
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.4,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.7845,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Pitch",
+     "amount": 0.012
+    },
+    {
+     "src": "Env 3",
+     "dst": "Osc 2 Level",
+     "amount": 0.5
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.1,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.8404,
+   "unison": {
+    "voices": 3,
+    "detune": 0.1,
+    "width": 0.9
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": true,
+   "glide": 0.3162,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Shake Groove Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.25,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.75
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.08,
+     "shape": 0.0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.4263,
+    "resonance": 0.35,
+    "drive": 0.3,
+    "envAmount": 0.3,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3698,
+    "sustain": 0.8,
+    "release": 0.1936
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.256,
+    "sustain": 0.2,
+    "release": 0.1936
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.45,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Triangle",
+    "sync": "1/8"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Cutoff",
+     "amount": 0.15
+    },
+    {
+     "src": "LFO 2",
+     "dst": "Volume",
+     "amount": 0.12
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.4
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.12,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.8902,
+   "unison": {
+    "voices": 4,
+    "detune": 0.12,
+    "width": 0.95
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": true,
+   "glide": 0.2,
    "pitchEnv": {
     "amount": 0.0,
     "decay": 0.2191

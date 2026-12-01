@@ -187,6 +187,7 @@ void PresetManager::applyPresetData (const juce::var& d)
     setParam (id::fxDist,   num (fx["distortion"], 0.0f));
     setParam (id::fxMix,    num (fx["mix"], 0.5f));
     setParam (id::fxLowCut, num (fx["lowCut"], 120.0f));
+    setParam (id::monoBass, num (fx["monoBass"], 0.0f));
 
     setParam (id::master, num (d["master"], 0.7f));
 

@@ -64,6 +64,7 @@ private:
     // ---- voices ----
     void handleMidi (const juce::MidiMessage& m);
     void resetDsp();
+    float monoBassState[2][2] {};
     bool prepared = false;
     void startNote (int note, float velocity);
     void stopNote (int note);
