@@ -3426,21 +3426,21 @@
      "pitch": 0,
      "fine": 0.0,
      "shape": 0.2,
-     "level": 0.5
+     "level": 0.512
     },
     {
      "wave": "Sine",
      "pitch": 0,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.7
+     "level": 0.716
     },
     {
      "wave": "Saw",
      "pitch": 12,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.1
+     "level": 0.102
     },
     {
      "wave": "Sine",
@@ -3517,7 +3517,7 @@
     "lowCut": 150,
     "monoBass": 120
    },
-   "master": 0.8404,
+   "master": 0.9988,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -3634,7 +3634,7 @@
     "lowCut": 150,
     "monoBass": 120
    },
-   "master": 0.7934,
+   "master": 0.826,
    "unison": {
     "voices": 3,
     "detune": 0.12,
@@ -3745,7 +3745,7 @@
     "lowCut": 150,
     "monoBass": 120
    },
-   "master": 0.7934,
+   "master": 0.695,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -3862,7 +3862,7 @@
     "lowCut": 300,
     "monoBass": 110
    },
-   "master": 0.8404,
+   "master": 0.7194,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -3984,7 +3984,7 @@
     "lowCut": 150,
     "monoBass": 110
    },
-   "master": 0.7071,
+   "master": 0.695,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -4095,7 +4095,7 @@
     "lowCut": 150,
     "monoBass": 120
    },
-   "master": 0.8404,
+   "master": 0.9005,
    "unison": {
     "voices": 3,
     "detune": 0.1,
@@ -4206,7 +4206,7 @@
     "lowCut": 150,
     "monoBass": 0
    },
-   "master": 0.7071,
+   "master": 0.5395,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -4317,7 +4317,7 @@
     "lowCut": 200,
     "monoBass": 0
    },
-   "master": 0.749,
+   "master": 0.4188,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -4428,7 +4428,7 @@
     "lowCut": 200,
     "monoBass": 0
    },
-   "master": 0.6676,
+   "master": 0.4753,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -4550,7 +4550,7 @@
     "lowCut": 250,
     "monoBass": 0
    },
-   "master": 0.6676,
+   "master": 0.3214,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -4667,7 +4667,7 @@
     "lowCut": 300,
     "monoBass": 0
    },
-   "master": 0.6302,
+   "master": 0.7404,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -4784,7 +4784,7 @@
     "lowCut": 250,
     "monoBass": 0
    },
-   "master": 0.5006,
+   "master": 0.4836,
    "unison": {
     "voices": 3,
     "detune": 0.1,
@@ -4895,7 +4895,7 @@
     "lowCut": 200,
     "monoBass": 0
    },
-   "master": 0.5617,
+   "master": 0.5395,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -5006,7 +5006,7 @@
     "lowCut": 250,
     "monoBass": 0
    },
-   "master": 0.5617,
+   "master": 0.3754,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -5133,7 +5133,7 @@
     "lowCut": 250,
     "monoBass": 0
    },
-   "master": 0.7934,
+   "master": 0.7362,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -5159,14 +5159,14 @@
      "pitch": 0,
      "fine": 0.0,
      "shape": 0.6,
-     "level": 0.5
+     "level": 0.518
     },
     {
      "wave": "Sine",
      "pitch": 0,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.3
+     "level": 0.311
     },
     {
      "wave": "Sine",
@@ -5255,7 +5255,7 @@
     "lowCut": 250,
     "monoBass": 0
    },
-   "master": 0.7934,
+   "master": 0.9988,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -5387,7 +5387,7 @@
     "lowCut": 300,
     "monoBass": 0
    },
-   "master": 0.7071,
+   "master": 0.623,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -5514,7 +5514,7 @@
     "lowCut": 300,
     "monoBass": 0
    },
-   "master": 0.7071,
+   "master": 0.9874,
    "unison": {
     "voices": 2,
     "detune": 0.1,
@@ -5631,7 +5631,7 @@
     "lowCut": 250,
     "monoBass": 0
    },
-   "master": 0.6676,
+   "master": 0.6375,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -5753,7 +5753,7 @@
     "lowCut": 250,
     "monoBass": 0
    },
-   "master": 0.6302,
+   "master": 0.492,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -5864,7 +5864,7 @@
     "lowCut": 250,
     "monoBass": 0
    },
-   "master": 0.749,
+   "master": 0.7621,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -5981,7 +5981,7 @@
     "lowCut": 300,
     "monoBass": 0
    },
-   "master": 0.5617,
+   "master": 0.8026,
    "unison": {
     "voices": 4,
     "detune": 0.12,
@@ -6108,7 +6108,7 @@
     "lowCut": 200,
     "monoBass": 0
    },
-   "master": 0.595,
+   "master": 0.5585,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -6219,7 +6219,7 @@
     "lowCut": 200,
     "monoBass": 0
    },
-   "master": 0.595,
+   "master": 0.4592,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -6330,7 +6330,7 @@
     "lowCut": 200,
     "monoBass": 0
    },
-   "master": 0.5617,
+   "master": 0.4753,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -6452,7 +6452,7 @@
     "lowCut": 200,
     "monoBass": 0
    },
-   "master": 0.595,
+   "master": 0.5006,
    "unison": {
     "voices": 1,
     "detune": 0.1,

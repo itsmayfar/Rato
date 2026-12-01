@@ -171,7 +171,8 @@ static NoteList bankPhrase (const juce::String& name)
                                                              { 2.0, 0.22, 67 }, { 2.25, 0.22, 69 }, { 2.5, 0.45, 72 }, { 3.0, 0.45, 74 }, { 3.5, 0.4, 72 } };
             for (auto [t, len, n] : line) notes.push_back ({ o + t, len, n });
         }
-        else if (name.containsIgnoreCase ("Stab") || name.containsIgnoreCase ("Pluck") || name.containsIgnoreCase ("Organ"))
+        else if ((name.containsIgnoreCase ("Stab") || name.containsIgnoreCase ("Pluck") || name.containsIgnoreCase ("Organ"))
+                 && ! name.containsIgnoreCase ("Chords") && ! name.containsIgnoreCase ("Keys"))
         {
             for (int beat = 0; beat < 8; ++beat)   // off-beat stabs
                 for (int n : beat < 4 ? std::initializer_list<int> { 57, 60, 64, 67, 71 } : std::initializer_list<int> { 53, 57, 60, 64, 67 })
