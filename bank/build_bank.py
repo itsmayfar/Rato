@@ -142,7 +142,7 @@ def deep_house():
                [osc("Sine", 0, level=0.7), osc("Square", 12, shape=0.3, level=0.3), osc("Saw", 0, 0.03, level=0.25)],
                cutoff=650, reso=0.2, drive=0.25, envamt=0.35, amp=(0.001, 0.3, 0.5, 0.07), fenv=(0.0, 0.1, 0.0, 0.08),
                menv=(0.0, 0.08, 0.0, 0.05), mods=[("Env 3", "Osc 2 Level", 0.9), ("Macro 1", "Cutoff", 0.4)],
-               mono=True, vel=(0.3, 0.3), fx=dict(distortion=0.1), gain_db=1.0),
+               mono=True, vel=(0.3, 0.3), fx=dict(distortion=0.1), gain_db=-0.5),
         # 14. Analog round bass: one fat square + sub through a 4-pole, like a classic mono synth
         preset("DH Analog Round Bass", C,
                [osc("Square", 0, shape=0.15, level=0.55), osc("Sine", -12, level=0.25), osc("Sine", 0, level=0.4)],
@@ -154,12 +154,12 @@ def deep_house():
                [osc("Saw", 0, -0.05, level=0.5), osc("Saw", 0, 0.05, level=0.4), osc("Sine", 0, level=0.6)],
                mode="Ladder", cutoff=280, reso=0.35, drive=0.35, envamt=0.2, amp=(0.001, 0.5, 0.8, 0.1), fenv=(0.0, 0.2, 0.2, 0.1),
                lfo1=dict(rate=1.0, amount=0.35, target="Cutoff", shape="Triangle", sync="1/8"), mono=True,
-               vel=(0.3, 0.2), fx=dict(distortion=0.15), gain_db=0.0, mods=[("Macro 1", "Cutoff", 0.4)]),
+               vel=(0.3, 0.2), fx=dict(distortion=0.15), gain_db=-2.0, mods=[("Macro 1", "Cutoff", 0.4)]),
         # 16. Soft sub pluck: the "radio deep house" bass - short, warm, round, sits under vocals
         preset("DH Soft Sub Pluck Bass", C,
                [osc("Triangle", 0, level=0.6), osc("Sine", 0, level=0.6), osc("Sine", 12, level=0.12)],
                cutoff=900, reso=0.1, envamt=0.25, amp=(0.001, 0.26, 0.2, 0.08), fenv=(0.0, 0.1, 0.0, 0.08),
-               mono=True, vel=(0.35, 0.2), fx=dict(chorus=0.05), gain_db=1.0),
+               mono=True, vel=(0.35, 0.2), fx=dict(chorus=0.05), gain_db=6.0),
         # 17. Dirty garage bass: driven saw/square with a growl, still deep
         preset("DH Dirty Garage Bass", C,
                [osc("Saw", 0, level=0.5), osc("Square", 0, 0.1, shape=0.4, level=0.35), osc("Sine", 0, level=0.55)],
@@ -176,14 +176,14 @@ def deep_house():
         preset("DH Wide Saw Pluck", C,
                [osc("Supersaw", 0, shape=0.25, level=0.45), osc("Saw", -12, 0.04, level=0.25)],
                cutoff=800, reso=0.2, envamt=0.45, amp=(0.001, 0.3, 0.0, 0.3), fenv=(0.0, 0.18, 0.0, 0.2),
-               vel=(0.4, 0.35), fx=dict(reverb=0.3, reverbSize=0.6, delay=0.25, chorus=0.15, mix=0.5, lowCut=300), gain_db=-5.0,
+               vel=(0.4, 0.35), fx=dict(reverb=0.3, reverbSize=0.6, delay=0.25, chorus=0.15, mix=0.5, lowCut=300), gain_db=1.5,
                mods=[("Macro 1", "Cutoff", 0.5)]),
         # 20. Kalimba key pluck: bright FM tine, very musical for melodies
         preset("DH Kalimba Key Pluck", C,
                [osc("Sine", 0, shape=0.0, level=0.55), osc("Sine", 12, shape=0.3, level=0.2), osc("Noise", 0, shape=0.3, level=0.03)],
                filter_on=False, amp=(0.001, 0.5, 0.0, 0.35), menv=(0.0, 0.06, 0.0, 0.05),
                mods=[("Env 3", "Osc 1 Shape", 0.7), ("Env 3", "Osc 3 Level", 1.0), ("Velocity", "Osc 1 Shape", 0.25)],
-               vel=(0.5, 0.0), fx=dict(reverb=0.3, reverbSize=0.5, delay=0.25, mix=0.5, lowCut=300), gain_db=-3.0),
+               vel=(0.5, 0.0), fx=dict(reverb=0.3, reverbSize=0.5, delay=0.25, mix=0.5, lowCut=300), gain_db=-0.2),
     ]
 
 if __name__ == "__main__":
