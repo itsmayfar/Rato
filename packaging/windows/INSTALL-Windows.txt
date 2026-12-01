@@ -1,0 +1,14 @@
+RATO by MAYFAR - installation (Windows 10 or 11, 64-bit)
+
+1. Double-click "RATO-Setup.exe".
+   If Windows SmartScreen says "Windows protected your PC": click "More info", then "Run anyway".
+2. Follow the installer. It installs:
+     C:\Program Files\Common Files\VST3\RATO.vst3     (VST3 plugin)
+     C:\Program Files\MAYFAR\RATO\RATO.exe            (standalone, for quick testing)
+3. FL Studio: Options > Manage plugins > "Find installed plugins" (or "Find more plugins"),
+   then tick the star next to RATO so it shows up in the Plugin database.
+   Add it to a channel like any other instrument: Channel rack > + > RATO.
+4. Open RATO, click ACTIVATE and paste the license key from your purchase email.
+
+User presets you save are stored in C:\Users\<you>\Music\RATO\User Presets.
+Expansion packs go into C:\Users\<you>\Music\RATO\Expansions (one folder per pack).

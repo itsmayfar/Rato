@@ -1,4 +1,4 @@
-name: Build RATO for macOS
+name: Build RATO (macOS + Windows)
 
 on:
   push:
@@ -8,12 +8,16 @@ on:
 permissions:
   contents: write
 
+env:
+  VERSION: "1.6.0"
+
 jobs:
-  build:
+  macos:
     runs-on: macos-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     env:
-      VERSION: "1.5.1"
+      # Developer ID signing + notarisation run only when these secrets exist (see SIGNING.md)
+      HAS_APPLE_CERT: ${{ secrets.MACOS_CERT_P12 != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -32,11 +36,38 @@ jobs:
           set -o pipefail
           cmake --build build --config Release --parallel 4 --target RATO_VST3 RATO_AU RATO_Standalone -- -quiet 2>&1 | tee logs/build.log
 
-      - name: Sign (ad-hoc) and check architectures
+      - name: Import Developer ID certificates
+        if: env.HAS_APPLE_CERT == 'true'
+        env:
+          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          MACOS_INSTALLER_P12: ${{ secrets.MACOS_INSTALLER_P12 }}
+        run: |
+          KC=$RUNNER_TEMP/rato.keychain-db
+          security create-keychain -p ci "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p ci "$KC"
+          echo "$MACOS_CERT_P12" | base64 --decode > $RUNNER_TEMP/app.p12
+          security import $RUNNER_TEMP/app.p12 -P "$MACOS_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KC"
+          if [ -n "$MACOS_INSTALLER_P12" ]; then
+            echo "$MACOS_INSTALLER_P12" | base64 --decode > $RUNNER_TEMP/installer.p12
+            security import $RUNNER_TEMP/installer.p12 -P "$MACOS_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KC"
+          fi
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k ci "$KC" > /dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v | tee logs/identities.log
+
+      - name: Sign and check architectures
         run: |
           A=build/RATO_artefacts/Release
+          if [ "$HAS_APPLE_CERT" = "true" ]; then
+            ID=$(security find-identity -v -p codesigning | grep "Developer ID Application" | head -1 | awk '{print $2}')
+            SIGN=(--force --deep --options runtime --timestamp --sign "$ID")
+          else
+            SIGN=(--force --deep --sign -)
+          fi
           for b in "$A/VST3/RATO.vst3" "$A/AU/RATO.component" "$A/Standalone/RATO.app"; do
-            codesign --force --deep --sign - "$b"
+            codesign "${SIGN[@]}" "$b"
             codesign --verify --deep --strict "$b"
           done
           lipo -info "$A/VST3/RATO.vst3/Contents/MacOS/RATO" | tee logs/arch.log
@@ -69,11 +100,20 @@ jobs:
           S=$(find build -name RatoSnapshot -type f -perm -u+x | head -1)
           "$S" logs/ui-pluck.png 250
           "$S" logs/ui-emotional.png 0
-          "$S" logs/ui-mod.png 0 --mod
-          "$S" --audio previews 60 61 62 63 64 65 66 67 
-          mkdir -p logs/previews
-          for f in previews/*.wav; do afconvert -f m4af -d aac -b 192000 "$f" "logs/previews/$(basename "${f%.wav}").m4a"; done
-          ls logs/previews
+          "$S" logs/ui-mod.png 63 --mod
+          "$S" logs/ui-browser.png 61 --browser
+
+      - name: Render demo video
+        continue-on-error: true
+        run: |
+          S=$(find build -name RatoSnapshot -type f -perm -u+x | head -1)
+          "$S" --video video 0 60b 250 170 240 63m 420 523
+          ls video | wc -l
+          brew install ffmpeg > /dev/null 2>&1 || true
+          mkdir -p logs/video
+          ffmpeg -y -loglevel error -framerate 24 -i video/frame_%05d.jpg -i video/audio.wav \
+                 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -shortest logs/video/rato-demo-raw.mp4
+          ls -la logs/video
 
       - name: Build installer
         run: |
@@ -84,19 +124,119 @@ jobs:
           cp -R "$A/AU/RATO.component" "$R/Library/Audio/Plug-Ins/Components/"
           cp -R "$A/Standalone/RATO.app" "$R/Applications/"
           pkgbuild --root "$R" --identifier com.mayfar.rato --version "$VERSION" \
-                   --scripts packaging/scripts --install-location / RATO-Installer.pkg
-          mkdir -p "RATO-$VERSION-macOS"
+                   --scripts packaging/scripts --install-location / RATO-unsigned.pkg
+          if [ "$HAS_APPLE_CERT" = "true" ] && security find-identity -v | grep -q "Developer ID Installer"; then
+            IID=$(security find-identity -v | grep "Developer ID Installer" | head -1 | awk '{print $2}')
+            productsign --sign "$IID" --timestamp RATO-unsigned.pkg RATO-Installer.pkg
+          else
+            mv RATO-unsigned.pkg RATO-Installer.pkg
+          fi
+
+      - name: Notarise (Apple)
+        if: env.HAS_APPLE_CERT == 'true'
+        continue-on-error: true
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          set -o pipefail
+          xcrun notarytool submit RATO-Installer.pkg --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" \
+                --password "$APPLE_APP_PASSWORD" --wait 2>&1 | tee logs/notarize.log
+          xcrun stapler staple RATO-Installer.pkg 2>&1 | tee -a logs/notarize.log
+
+      - name: Package
+        run: |
+          A=build/RATO_artefacts/Release
+          mkdir -p "RATO-$VERSION-macOS" dist
           cp RATO-Installer.pkg packaging/INSTALL.txt "RATO-$VERSION-macOS/"
           ditto -c -k --keepParent "RATO-$VERSION-macOS" "dist/RATO-$VERSION-macOS-Installer.zip"
           mkdir -p plugins && cp -R "$A/VST3/RATO.vst3" "$A/AU/RATO.component" plugins/
           ditto -c -k --keepParent plugins "dist/RATO-$VERSION-macOS-Plugins-only.zip"
           ls -la dist | tee logs/dist.log
 
-      - name: Publish build to the "builds" branch
+      - name: Upload
         if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            logs
+            dist
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download fonts (SIL Open Font License)
         run: |
-          mkdir -p out && cp -R logs out/ && cp -R dist out/ 2>/dev/null || true
-          echo "${{ github.sha }} ${{ job.status }}" > out/STATUS.txt
+          curl -sSfL -o Resources/KaushanScript-Regular.ttf "https://github.com/google/fonts/raw/main/ofl/kaushanscript/KaushanScript-Regular.ttf"
+          curl -sSfL -o Resources/LexendExa.ttf "https://github.com/google/fonts/raw/main/ofl/lexendexa/LexendExa%5Bwght%5D.ttf"
+
+      - name: Configure (x64)
+        run: |
+          mkdir -p logs-windows
+          cmake -B build -G "Visual Studio 17 2022" -A x64 2>&1 | tee logs-windows/configure.log
+
+      - name: Build VST3 and Standalone
+        run: |
+          set -o pipefail
+          cmake --build build --config Release --parallel 4 --target RATO_VST3 RATO_Standalone -- /m /v:minimal 2>&1 | tee logs-windows/build.log
+
+      - name: Validate VST3 (pluginval, strictness 5)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          curl -sSfL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip
+          unzip -q pluginval.zip
+          ./pluginval.exe --strictness-level 5 --validate-in-process --timeout-ms 300000 \
+            --output-dir logs-windows build/RATO_artefacts/Release/VST3/RATO.vst3 2>&1 | tee logs-windows/pluginval.log
+
+      - name: Build installer (Inno Setup)
+        run: |
+          ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+          if [ ! -f "$ISCC" ]; then choco install innosetup -y --no-progress > /dev/null; fi
+          A=$(cygpath -w "$PWD/build/RATO_artefacts/Release")
+          "$ISCC" //Q "//DMyVersion=$VERSION" "//DArtefacts=$A" packaging/windows/RATO.iss 2>&1 | tee logs-windows/installer.log
+          mkdir -p "RATO-$VERSION-Windows" dist-windows
+          cp "dist/RATO-$VERSION-Windows-Setup.exe" "RATO-$VERSION-Windows/RATO-Setup.exe"
+          cp packaging/windows/INSTALL-Windows.txt "RATO-$VERSION-Windows/INSTALL.txt"
+          7z a -tzip "dist-windows/RATO-$VERSION-Windows-Installer.zip" "RATO-$VERSION-Windows" > /dev/null
+          mkdir -p plugins && cp -R build/RATO_artefacts/Release/VST3/RATO.vst3 plugins/
+          7z a -tzip "dist-windows/RATO-$VERSION-Windows-VST3-only.zip" plugins > /dev/null
+          ls -la dist-windows | tee logs-windows/dist.log
+
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            logs-windows
+            dist-windows
+
+  publish:
+    needs: [macos, windows]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Publish build to the "builds" branch
+        run: |
+          mkdir -p out/logs out/dist
+          cp -R art/macos/logs/. out/logs/ 2>/dev/null || true
+          cp -R art/macos/dist/. out/dist/ 2>/dev/null || true
+          mkdir -p out/logs/windows
+          cp -R art/windows/logs-windows/. out/logs/windows/ 2>/dev/null || true
+          cp -R art/windows/dist-windows/. out/dist/ 2>/dev/null || true
+          echo "${{ github.sha }} macos=${{ needs.macos.result }} windows=${{ needs.windows.result }}" > out/STATUS.txt
           cd out
           git init -q
           git checkout -q -b builds

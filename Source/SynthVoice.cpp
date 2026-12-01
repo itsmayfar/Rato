@@ -149,7 +149,8 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
     float m[NumTargets] {};
     {
         const float src[NumSources] = { 0.0f, lastEnv2, lastEnv3, lfo1Raw, lfo2Raw, velocity, p.modWheel,
-                                        juce::jlimit (-1.0f, 1.0f, ((float) note - 60.0f) / 48.0f) };
+                                        juce::jlimit (-1.0f, 1.0f, ((float) note - 60.0f) / 48.0f),
+                                        p.macro[0], p.macro[1], p.macro[2], p.macro[3] };
         for (const auto& slot : p.mod)
             if (slot.src > 0 && slot.dst > 0 && slot.src < NumSources && slot.dst < NumTargets)
                 m[slot.dst] += src[slot.src] * slot.amount;

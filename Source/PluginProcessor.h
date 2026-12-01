@@ -38,10 +38,16 @@ public:
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
 
+    juce::UndoManager undoManager;                 // must be created before apvts
     juce::AudioProcessorValueTreeState apvts;
     juce::SharedResourcePointer<rato::LicenseManager> license;
     rato::PresetManager presets;
     juce::MidiKeyboardState keyboardState;
+
+    // A/B compare: two complete sound settings to flip between
+    void selectAB (int slot);
+    int  getABSlot() const noexcept { return abSlot; }
+    void copyToOtherSlot();
 
     // Output samples for the spectrum display (audio thread writes, GUI thread reads)
     int pullScopeSamples (float* dest, int maxSamples);
@@ -50,6 +56,10 @@ public:
 private:
     void changeListenerCallback (juce::ChangeBroadcaster*) override;
     int programToPreset (int program) const;
+    juce::ValueTree captureSlot();
+    void applySlot (const juce::ValueTree&);
+    juce::ValueTree abSlots[2];
+    int abSlot = 0;
 
     // ---- voices ----
     void handleMidi (const juce::MidiMessage& m);

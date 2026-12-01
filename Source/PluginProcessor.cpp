@@ -15,7 +15,7 @@ namespace
 
 RatoProcessor::RatoProcessor()
     : AudioProcessor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      apvts (*this, nullptr, "RATO", createLayout()),
+      apvts (*this, &undoManager, "RATO", createLayout()),
       presets (apvts)
 {
     for (int i = 0; i < numOscillators; ++i)
@@ -130,6 +130,8 @@ VoiceParams RatoProcessor::snapshotParams()
     vp.lfo2Beats = syncBeats ((int) p (id::lfo2Sync)->load());
     vp.lfo2Hz = lfoHz (p (id::lfo2Rate)->load());
     vp.modWheel = modWheel;
+    for (int i = 0; i < numMacros; ++i)
+        vp.macro[i] = p (id::macro (i))->load();
     for (int i = 0; i < numModSlots; ++i)
         vp.mod[(size_t) i] = { (int) p (id::modSrc (i))->load(), (int) p (id::modDst (i))->load(), p (id::modAmt (i))->load() };
     vp.velAmp    = p (id::velAmp)->load();
@@ -538,6 +540,43 @@ const juce::String RatoProcessor::getProgramName (int program)
 {
     const int index = programToPreset (program);
     return juce::isPositiveAndBelow (index, presets.getNumPresets()) ? presets.getPreset (index).name : juce::String ("Init");
+}
+
+juce::ValueTree RatoProcessor::captureSlot()
+{
+    auto state = apvts.copyState();
+    state.setProperty ("presetIndex", presets.getCurrentIndex(), nullptr);
+    state.setProperty ("presetFile", presets.getCurrentSource() == PresetManager::Source::System
+                                         ? juce::String() : presets.getCurrentFile().getFullPathName(), nullptr);
+    return state;
+}
+
+void RatoProcessor::applySlot (const juce::ValueTree& slot)
+{
+    undoManager.beginNewTransaction();
+    for (int i = 0; i < slot.getNumChildren(); ++i)
+    {
+        const auto child = slot.getChild (i);
+        if (auto* param = apvts.getParameter (child.getProperty ("id").toString()))
+            param->setValueNotifyingHost (param->convertTo0to1 ((float) child.getProperty ("value")));
+    }
+    const auto file = slot.getProperty ("presetFile").toString();
+    presets.restoreLocation ((int) slot.getProperty ("presetIndex", 0), file.isNotEmpty() ? juce::File (file) : juce::File());
+}
+
+void RatoProcessor::selectAB (int slot)
+{
+    slot = juce::jlimit (0, 1, slot);
+    if (slot == abSlot) return;
+    abSlots[abSlot] = captureSlot();
+    if (abSlots[slot].isValid()) applySlot (abSlots[slot]);
+    else                         abSlots[slot] = abSlots[abSlot].createCopy();   // B starts as a copy of A
+    abSlot = slot;
+}
+
+void RatoProcessor::copyToOtherSlot()
+{
+    abSlots[1 - abSlot] = captureSlot();
 }
 
 void RatoProcessor::getStateInformation (juce::MemoryBlock& destData)

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(RATO VERSION 1.5.1 LANGUAGES C CXX)
+project(RATO VERSION 1.6.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -54,7 +54,8 @@ target_sources(RATO PRIVATE
     Source/PluginEditor.cpp
     Source/SynthVoice.cpp
     Source/PresetManager.cpp
-    Source/LicenseManager.cpp)
+    Source/LicenseManager.cpp
+    Source/PresetBrowser.cpp)
 
 target_include_directories(RATO PRIVATE Source)
 
@@ -85,10 +86,12 @@ if(RATO_BUILD_SNAPSHOT)
         Source/PluginEditor.cpp
         Source/SynthVoice.cpp
         Source/PresetManager.cpp
-        Source/LicenseManager.cpp)
+        Source/LicenseManager.cpp
+    Source/PresetBrowser.cpp)
     target_include_directories(RatoSnapshot PRIVATE Source)
     target_compile_definitions(RatoSnapshot PRIVATE
         JucePlugin_Name="RATO"
+        RATO_SNAPSHOT_TOOL=1
         JUCE_MODAL_LOOPS_PERMITTED=1
         JUCE_WEB_BROWSER=0
         JUCE_USE_CURL=0)

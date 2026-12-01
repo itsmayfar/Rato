@@ -35,6 +35,62 @@ PresetManager::PresetManager (juce::AudioProcessorValueTreeState& state) : apvts
         for (int i = 0; i < presets.size() && taken < count; ++i)
             if (presets.getReference (i).category == category) { demoPresets.add (i); ++taken; }
     }
+
+    favourites.addLines (favouritesFile().loadFileAsString());
+    favourites.removeEmptyStrings();
+}
+
+juce::File PresetManager::favouritesFile()   { return getLibraryFolder().getChildFile ("Favorites.txt"); }
+
+juce::String PresetManager::keyForSystem (int index) const
+{
+    if (! juce::isPositiveAndBelow (index, presets.size())) return {};
+    return "System/" + presets.getReference (index).category + "/" + presets.getReference (index).name;
+}
+
+juce::String PresetManager::getCurrentKey() const
+{
+    return source == Source::System ? keyForSystem (currentIndex) : keyForFile (currentFile);
+}
+
+void PresetManager::toggleFavourite (const juce::String& key)
+{
+    if (key.isEmpty()) return;
+    if (favourites.contains (key)) favourites.removeString (key);
+    else                           favourites.add (key);
+    getLibraryFolder().createDirectory();
+    favouritesFile().replaceWithText (favourites.joinIntoString ("\n"));
+}
+
+void PresetManager::restoreLocation (int index, const juce::File& file)
+{
+    if (file.existsAsFile()) describeFile (file);
+    else                     setCurrentIndexSilently (index);
+    if (onPresetChanged) onPresetChanged();
+}
+
+void PresetManager::loadRandom (bool anyCategory)
+{
+    if (source != Source::System)
+    {
+        auto siblings = currentFile.getParentDirectory().findChildFiles (juce::File::findFiles, false, "*.ratopreset");
+        siblings.removeFirstMatchingValue (currentFile);
+        if (! siblings.isEmpty())
+            loadUserPreset (siblings[random.nextInt (siblings.size())]);
+        return;
+    }
+    const auto category = getCurrentCategory();
+    juce::Array<int> pool;
+    for (int i = 0; i < presets.size(); ++i)
+        if (i != currentIndex && isAvailable (i) && (anyCategory || presets.getReference (i).category == category))
+            pool.add (i);
+    if (pool.isEmpty() && ! anyCategory)
+    {
+        loadRandom (true);
+        return;
+    }
+    if (! pool.isEmpty())
+        loadPreset (pool[random.nextInt (pool.size())]);
 }
 
 juce::String PresetManager::getCurrentName() const
@@ -149,6 +205,10 @@ void PresetManager::loadPreset (int index)
     setParam (id::lfo2Shape, (float) juce::jmax (0, lfoShapes.indexOf (l2["shape"].toString())));
     setParam (id::lfo2Sync,  (float) juce::jmax (0, lfoSyncs.indexOf (l2["sync"].toString())));
 
+    const auto* macros = d["macros"].getArray();
+    for (int i = 0; i < numMacros; ++i)
+        setParam (id::macro (i), (macros != nullptr && i < macros->size()) ? num (macros->getReference (i), 0.0f) : 0.0f);
+
     const auto* slots = d["mod"].getArray();
     for (int i = 0; i < numModSlots; ++i)
     {
@@ -187,8 +247,13 @@ juce::File PresetManager::getLegacyUserFolder()   { return juce::File::getSpecia
 
 juce::Array<juce::File> PresetManager::getExpansionRoots()
 {
-    return { getLibraryFolder().getChildFile ("Expansions"),
-             juce::File ("/Library/Application Support/MAYFAR/RATO/Expansions") };
+   #if JUCE_WINDOWS
+    const auto shared = juce::File::getSpecialLocation (juce::File::commonApplicationDataDirectory)   // C:\ProgramData
+                            .getChildFile ("MAYFAR").getChildFile ("RATO").getChildFile ("Expansions");
+   #else
+    const auto shared = juce::File ("/Library/Application Support/MAYFAR/RATO/Expansions");
+   #endif
+    return { getLibraryFolder().getChildFile ("Expansions"), shared };
 }
 
 void PresetManager::createLibraryFolders()

@@ -38,6 +38,7 @@ struct VoiceParams
     double bpm = 120.0, ppq = 0.0;
     bool  hostPlaying = false;
     float modWheel = 0.0f;
+    float macro[numMacros] {};
     struct Slot { int src = 0, dst = 0; float amount = 0.0f; };
     std::array<Slot, numModSlots> mod {};
 };

@@ -15,11 +15,14 @@ inline const juce::StringArray lfoTargets { "Cutoff", "Pitch", "Shape", "Volume"
 inline const juce::StringArray arpRates { "1/8", "1/16", "1/16T" };
 inline const juce::StringArray lfoShapes { "Sine", "Triangle", "Saw", "Square", "Random" };
 inline const juce::StringArray lfoSyncs { "Free", "1/1", "1/2", "1/4", "1/8", "1/16", "1/4.", "1/8.", "1/8T", "1/16T" };
-inline const juce::StringArray modSources { "None", "Env 2", "Env 3", "LFO 1", "LFO 2", "Velocity", "Mod Wheel", "Note" };
+inline const juce::StringArray modSources { "None", "Env 2", "Env 3", "LFO 1", "LFO 2", "Velocity", "Mod Wheel", "Note",
+                                            "Macro 1", "Macro 2", "Macro 3", "Macro 4" };
 inline const juce::StringArray modTargets { "None", "Cutoff", "Resonance", "Pitch", "Osc 1 Shape", "Osc 2 Shape", "Osc 3 Shape", "Osc 4 Shape",
                                             "Osc 1 Level", "Osc 2 Level", "Osc 3 Level", "Osc 4 Level", "Detune", "Volume", "Pan", "Drive" };
 static constexpr int numModSlots = 8;
-enum ModSource { SrcNone = 0, SrcEnv2, SrcEnv3, SrcLfo1, SrcLfo2, SrcVelocity, SrcModWheel, SrcNote, NumSources };
+enum ModSource { SrcNone = 0, SrcEnv2, SrcEnv3, SrcLfo1, SrcLfo2, SrcVelocity, SrcModWheel, SrcNote,
+                 SrcMacro1, SrcMacro2, SrcMacro3, SrcMacro4, NumSources };
+static constexpr int numMacros = 4;
 enum ModTarget { DstNone = 0, DstCutoff, DstReso, DstPitch, DstShape1, DstShape2, DstShape3, DstShape4,
                  DstLevel1, DstLevel2, DstLevel3, DstLevel4, DstDetune, DstVolume, DstPan, DstDrive, NumTargets };
 inline double syncBeats (int index)   // length of one LFO cycle in beats (0 = free running)
@@ -84,6 +87,7 @@ namespace id
     inline const juce::String lfo2Rate    = "lfo2_rate";
     inline const juce::String lfo2Shape   = "lfo2_shape";
     inline const juce::String lfo2Sync    = "lfo2_sync";
+    inline juce::String macro (int i)  { return "macro" + juce::String (i + 1); }
     inline juce::String modSrc (int i) { return "mod" + juce::String (i + 1) + "_src"; }
     inline juce::String modDst (int i) { return "mod" + juce::String (i + 1) + "_dst"; }
     inline juce::String modAmt (int i) { return "mod" + juce::String (i + 1) + "_amt"; }

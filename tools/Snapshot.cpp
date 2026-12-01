@@ -1,23 +1,19 @@
 // Renders the RATO editor to a PNG so the interface can be reviewed from CI.
-// Usage: RatoSnapshot <output.png> [presetIndex]
+// Usage: RatoSnapshot <output.png> [presetIndex] [--mod] [--browser]
+//        RatoSnapshot --video <outputDir> <presetIndex[m|b]>...  (JPEG frames + audio.wav for the demo video)
 //        RatoSnapshot --audio <outputDir> <presetIndex>...   (renders short WAV previews)
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 
-static void renderPreview (RatoProcessor& proc, int index, const juce::File& dir)
-{
-    constexpr double sr = 44100.0;
-    constexpr int block = 256;
-    proc.presets.loadPreset (index);
-    proc.prepareToPlay (sr, block);
+using NoteList = std::vector<std::tuple<double, double, int>>;   // { start seconds, length seconds, note }
 
-    const auto& preset = proc.presets.getPreset (index);
+// A musical phrase that suits the preset's category.
+static NoteList phraseFor (const rato::PresetManager::Preset& preset)
+{
     const bool bass = preset.category == "Bass" || preset.category == "Sub Bass";
     const bool drum = preset.category == "World";
     const bool pluck = preset.category == "Pluck" || preset.name.endsWith ("Pluck");
-
-    // note events: { start seconds, length seconds, note }
-    std::vector<std::tuple<double, double, int>> notes;
+    NoteList notes;
     if (preset.name.contains ("808") || preset.name.contains ("Boom"))
     {
         // long, low notes (E1, D1, F#1, C1 with the octave-down oscillator)
@@ -45,6 +41,35 @@ static void renderPreview (RatoProcessor& proc, int index, const juce::File& dir
         for (int n : { 57, 60, 64, 67, 71 }) notes.push_back ({ 0.0, 1.9, n });   // Am9
         for (int n : { 53, 57, 60, 64, 67 }) notes.push_back ({ 2.0, 1.9, n });   // Fmaj9
     }
+    return notes;
+}
+
+static void addMidi (juce::MidiBuffer& midi, const NoteList& notes, double sr, int pos, int n)
+{
+    for (auto [start, len, note] : notes)
+    {
+        const int on = (int) (start * sr) - pos, off = (int) ((start + len) * sr) - pos;
+        if (on >= 0 && on < n)  midi.addEvent (juce::MidiMessage::noteOn (1, note, 0.85f), on);
+        if (off >= 0 && off < n) midi.addEvent (juce::MidiMessage::noteOff (1, note), off);
+    }
+}
+
+static void writeWav (const juce::AudioBuffer<float>& audio, double sr, const juce::File& file)
+{
+    file.deleteFile();
+    juce::WavAudioFormat wav;
+    if (auto writer = std::unique_ptr<juce::AudioFormatWriter> (wav.createWriterFor (new juce::FileOutputStream (file), sr, 2, 24, {}, 0)))
+        writer->writeFromAudioSampleBuffer (audio, 0, audio.getNumSamples());
+}
+
+static void renderPreview (RatoProcessor& proc, int index, const juce::File& dir)
+{
+    constexpr double sr = 44100.0;
+    constexpr int block = 256;
+    proc.presets.loadPreset (index);
+    proc.prepareToPlay (sr, block);
+    const auto& preset = proc.presets.getPreset (index);
+    const auto notes = phraseFor (preset);
 
     const int total = (int) (sr * 6.0);
     juce::AudioBuffer<float> out (2, total), buffer (2, block);
@@ -53,22 +78,70 @@ static void renderPreview (RatoProcessor& proc, int index, const juce::File& dir
     {
         const int n = juce::jmin (block, total - pos);
         juce::MidiBuffer midi;
-        for (auto [start, len, note] : notes)
-        {
-            const int on = (int) (start * sr) - pos, off = (int) ((start + len) * sr) - pos;
-            if (on >= 0 && on < n)  midi.addEvent (juce::MidiMessage::noteOn (1, note, 0.85f), on);
-            if (off >= 0 && off < n) midi.addEvent (juce::MidiMessage::noteOff (1, note), off);
-        }
+        addMidi (midi, notes, sr, pos, n);
         buffer.setSize (2, n, false, false, true);
         proc.processBlock (buffer, midi);
         for (int c = 0; c < 2; ++c) out.copyFrom (c, pos, buffer, c, 0, n);
     }
 
-    auto file = dir.getChildFile (juce::String (index + 1).paddedLeft ('0', 3) + " " + preset.name + ".wav");
-    file.deleteFile();
-    juce::WavAudioFormat wav;
-    if (auto writer = std::unique_ptr<juce::AudioFormatWriter> (wav.createWriterFor (new juce::FileOutputStream (file), sr, 2, 24, {}, 0)))
-        writer->writeFromAudioSampleBuffer (out, 0, total);
+    writeWav (out, sr, dir.getChildFile (juce::String (index + 1).paddedLeft ('0', 3) + " " + preset.name + ".wav"));
+}
+
+// Demo video: every spec is a preset index with optional letters: m = MOD page, b = preset browser open.
+// Writes JPEG frames (frame_00000.jpg ...) and one continuous audio.wav into <dir>.
+static int renderVideo (const juce::File& dir, const juce::StringArray& specs, double secondsPerPreset, double fps, float scale)
+{
+    constexpr double sr = 48000.0;
+    const int samplesPerFrame = (int) std::round (sr / fps);
+    RatoProcessor proc;
+    proc.prepareToPlay (sr, samplesPerFrame);
+    std::unique_ptr<juce::AudioProcessorEditor> editor (proc.createEditor());
+    editor->setSize (rato::ui::Content::baseWidth, rato::ui::Content::baseHeight);
+    auto* rato = dynamic_cast<RatoEditor*> (editor.get());
+    dir.createDirectory();
+
+    const int framesPerPreset = (int) std::round (secondsPerPreset * fps);
+    juce::AudioBuffer<float> audio (2, framesPerPreset * samplesPerFrame * specs.size()), buffer (2, samplesPerFrame);
+    audio.clear();
+    juce::JPEGImageFormat jpeg;
+    jpeg.setQuality (0.92f);
+    int frame = 0;
+
+    for (const auto& spec : specs)
+    {
+        const int index = spec.getIntValue();
+        proc.presets.loadPreset (index);
+        juce::MidiBuffer allOff;
+        for (int ch = 1; ch <= 1; ++ch) allOff.addEvent (juce::MidiMessage::allNotesOff (ch), 0);
+        buffer.clear();
+        proc.processBlock (buffer, allOff);
+        if (rato != nullptr)
+        {
+            rato->showModPage (spec.containsChar ('m'));
+            rato->showBrowser (false);
+        }
+        const auto notes = phraseFor (proc.presets.getPreset (index));
+
+        for (int f = 0; f < framesPerPreset; ++f, ++frame)
+        {
+            if (rato != nullptr && spec.containsChar ('b'))
+                rato->showBrowser (f > (int) (0.8 * fps) && f < framesPerPreset - (int) (1.2 * fps));
+            juce::MidiBuffer midi;
+            addMidi (midi, notes, sr, f * samplesPerFrame, samplesPerFrame);
+            buffer.clear();
+            proc.processBlock (buffer, midi);
+            for (int c = 0; c < 2; ++c) audio.copyFrom (c, frame * samplesPerFrame, buffer, c, 0, samplesPerFrame);
+            juce::MessageManager::getInstance()->runDispatchLoopUntil (40);   // lets the analyser and keyboard repaint
+
+            const auto image = editor->createComponentSnapshot (editor->getLocalBounds(), true, scale);
+            juce::File out = dir.getChildFile ("frame_" + juce::String (frame).paddedLeft ('0', 5) + ".jpg");
+            out.deleteFile();
+            juce::FileOutputStream stream (out);
+            jpeg.writeImageToStream (image, stream);
+        }
+    }
+    writeWav (audio, sr, dir.getChildFile ("audio.wav"));
+    return 0;
 }
 
 int main (int argc, char** argv)
@@ -86,11 +159,21 @@ int main (int argc, char** argv)
         return 0;
     }
 
+    if (argc > 3 && juce::String (argv[1]) == "--video")
+    {
+        juce::StringArray specs;
+        for (int i = 3; i < argc; ++i) specs.add (argv[i]);
+        return renderVideo (juce::File::getCurrentWorkingDirectory().getChildFile (argv[2]), specs, 5.0, 24.0, 1.2f);
+    }
+
+    juce::StringArray flags;
+    for (int i = 3; i < argc; ++i) flags.add (argv[i]);
+
     RatoProcessor proc;
     proc.presets.loadPreset (argc > 2 ? juce::String (argv[2]).getIntValue() : 0);
 
     std::unique_ptr<juce::AudioProcessorEditor> editor (proc.createEditor());
-    editor->setSize (1100, 826);
+    editor->setSize (rato::ui::Content::baseWidth, rato::ui::Content::baseHeight);
 
     // play a chord for a moment so the spectrum display has something to show
     proc.prepareToPlay (48000.0, 512);
@@ -106,12 +189,12 @@ int main (int argc, char** argv)
     }
     juce::MessageManager::getInstance()->runDispatchLoopUntil (100);
 
-    if (argc > 3 && juce::String (argv[3]) == "--mod")
-        if (auto* rato = dynamic_cast<RatoEditor*> (editor.get()))
-        {
-            rato->showModPage();
-            juce::MessageManager::getInstance()->runDispatchLoopUntil (100);
-        }
+    if (auto* rato = dynamic_cast<RatoEditor*> (editor.get()))
+    {
+        if (flags.contains ("--mod"))     rato->showModPage();
+        if (flags.contains ("--browser")) rato->showBrowser();
+        juce::MessageManager::getInstance()->runDispatchLoopUntil (150);
+    }
 
     const auto image = editor->createComponentSnapshot (editor->getLocalBounds(), true, 2.0f);
     juce::File out = juce::File::getCurrentWorkingDirectory().getChildFile (argc > 1 ? argv[1] : "rato.png");

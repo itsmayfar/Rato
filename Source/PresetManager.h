@@ -40,6 +40,18 @@ public:
     void loadPreset (int index);
     void next();
     void previous();
+    void loadRandom (bool anyCategory);   // another preset from the same category (or from anywhere)
+
+    // Favourites, kept in ~/Music/RATO/Favorites.txt. Keys: "System/<Category>/<Name>" or a preset file path.
+    juce::String keyForSystem (int index) const;
+    static juce::String keyForFile (const juce::File& f)  { return f.getFullPathName(); }
+    juce::String getCurrentKey() const;
+    bool isFavourite (const juce::String& key) const      { return favourites.contains (key); }
+    void toggleFavourite (const juce::String& key);
+    const juce::StringArray& getFavourites() const noexcept { return favourites; }
+
+    // Puts the preset name/location back (used by A/B compare) without touching parameters.
+    void restoreLocation (int index, const juce::File& file);
 
     enum class Source { System, User, Expansion };
     Source getCurrentSource() const noexcept              { return source; }
@@ -67,6 +79,9 @@ private:
     juce::Array<Preset> presets;
     juce::StringArray categories;
     juce::Array<int> demoPresets;
+    juce::StringArray favourites;
+    juce::Random random;
+    static juce::File favouritesFile();
     bool demoMode = true;
     int currentIndex = 0;
     juce::String userPresetName, fileCategory, filePack;

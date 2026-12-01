@@ -143,6 +143,14 @@ private:
     std::array<int, numBars> peakHold {};
 };
 
+// Star that marks the current preset as a favourite.
+class StarButton : public juce::Button
+{
+public:
+    StarButton() : juce::Button ("Favourite") { setMouseCursor (juce::MouseCursor::PointingHandCursor); }
+    void paintButton (juce::Graphics&, bool over, bool down) override;
+};
+
 class PresetBar : public juce::Component
 {
 public:
@@ -151,11 +159,65 @@ public:
     void mouseUp (const juce::MouseEvent&) override;
     void showMenu();
     void refresh();
-    std::function<void()> onActivateRequested;
+    std::function<void()> onActivateRequested, onBrowseRequested;
 
 private:
     RatoProcessor& proc;
     juce::String shownName, shownInfo;
+};
+
+// Full preset browser: sections on the left, searchable list on the right, favourites.
+class PresetBrowser : public juce::Component, private juce::ListBoxModel, private juce::KeyListener
+{
+public:
+    explicit PresetBrowser (RatoProcessor&);
+    void show();
+    void paint (juce::Graphics&) override;
+    void resized() override;
+    bool keyPressed (const juce::KeyPress&) override;
+    bool keyPressed (const juce::KeyPress& k, juce::Component*) override { return keyPressed (k); }
+    std::function<void()> onPresetLoaded, onActivateRequested;
+
+private:
+    struct Entry
+    {
+        juce::String name, category, section, key;
+        int index = -1;          // system preset index, or -1 for a file
+        juce::File file;
+        bool available = true;
+    };
+    void scan();
+    void applyFilter();
+    void load (int row);
+
+    // the right-hand list
+    int getNumRows() override { return shown.size(); }
+    void paintListBoxItem (int row, juce::Graphics&, int w, int h, bool selected) override;
+    void listBoxItemClicked (int row, const juce::MouseEvent&) override;
+    void selectedRowsChanged (int row) override { if (! silentSelect) load (row); }
+    bool silentSelect = false;
+    void listBoxItemDoubleClicked (int row, const juce::MouseEvent&) override;
+    void returnKeyPressed (int row) override { load (row); setVisible (false); }
+
+    // the section list on the left
+    struct SectionModel : juce::ListBoxModel
+    {
+        PresetBrowser& owner;
+        explicit SectionModel (PresetBrowser& o) : owner (o) {}
+        int getNumRows() override { return owner.sections.size(); }
+        void paintListBoxItem (int row, juce::Graphics&, int w, int h, bool selected) override;
+        void selectedRowsChanged (int row) override;
+    } sectionModel { *this };
+
+    RatoProcessor& proc;
+    juce::Array<Entry> all;
+    juce::Array<int> shown;
+    juce::StringArray sections;   // "All", "Favourites", categories, "User", packs
+    juce::String section = "All";
+    juce::TextEditor search;
+    juce::ListBox sectionList, presetList;
+    juce::TextButton closeButton { "CLOSE" }, folderButton { "Open folder" };
+    juce::Rectangle<int> card;
 };
 
 class Content : public juce::Component, private juce::Timer
@@ -165,10 +227,12 @@ public:
     void paint (juce::Graphics&) override;
     void resized() override;
     void setPage (bool showModPage);
-    static constexpr int baseWidth = 1100, baseHeight = 826;
+    void showBrowser (bool shouldShow)  { if (shouldShow) browser.show(); else browser.setVisible (false); }
+    static constexpr int baseWidth = 1100, baseHeight = 900;
 
 private:
     void timerCallback() override;
+    void mouseDown (const juce::MouseEvent&) override;
     void savePreset();
     void panel (juce::Graphics&, juce::Rectangle<int>, const juce::String& title) const;
 
@@ -178,6 +242,16 @@ private:
     PresetBar presetBar;
     juce::TextButton activateButton, browseButton { "Browse" }, saveButton { "Save" };
     Knob master;
+
+    // ---- macros + toolbar (shown on both pages) ----
+    std::array<std::unique_ptr<Knob>, numMacros> macros;
+    juce::TextButton undoButton { "UNDO" }, redoButton { "REDO" }, aButton { "A" }, bButton { "B" },
+                     copyButton { "COPY" }, randomButton { "RANDOM" };
+    StarButton starButton;
+    juce::Rectangle<int> macroBounds, toolBounds;
+    void showMacroMenu (int macroIndex);
+    juce::String macroAssignments (int macroIndex) const;
+    juce::TooltipWindow tooltips { this, 700 };
 
     struct OscSection
     {
@@ -228,6 +302,7 @@ private:
 
     juce::MidiKeyboardComponent keyboard;
     std::unique_ptr<juce::FileChooser> chooser;
+    PresetBrowser browser;
     ActivationPanel activation;   // last, so it sits on top of everything
 
     // section bounds (computed in resized, used by paint)
@@ -243,7 +318,8 @@ public:
     ~RatoEditor() override;
     void resized() override;
     void paint (juce::Graphics& g) override { g.fillAll (rato::ui::colour::bg); }
-    void showModPage() { content.setPage (true); }
+    void showModPage (bool mod = true)  { content.setPage (mod); }
+    void showBrowser (bool show = true) { content.showBrowser (show); }
 
 private:
     rato::ui::LookAndFeel lnf;

@@ -105,6 +105,10 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
     unit (id::lfo2Rate, "LFO 2 Rate", 0.4f, lfoFmt);
     layout.add (std::make_unique<AudioParameterChoice> (ParameterID { id::lfo2Shape, version }, "LFO 2 Shape", lfoShapes, 0));
     layout.add (std::make_unique<AudioParameterChoice> (ParameterID { id::lfo2Sync, version }, "LFO 2 Sync", lfoSyncs, 0));
+    for (int i = 0; i < numMacros; ++i)
+        layout.add (std::make_unique<AudioParameterFloat> (ParameterID { id::macro (i), version }, "Macro " + String (i + 1),
+                                                           NormalisableRange<float> (0.0f, 1.0f), 0.0f,
+                                                           AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int) { return String (roundToInt (v * 100.0f)) + "%"; })));
     for (int i = 0; i < numModSlots; ++i)
     {
         const auto n = "Mod " + String (i + 1) + " ";

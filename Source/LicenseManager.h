@@ -13,7 +13,11 @@ class LicenseManager : public juce::ChangeBroadcaster
 public:
     LicenseManager();
 
+   #if RATO_SNAPSHOT_TOOL
+    bool isActivated() const noexcept      { return true; }   // screenshots and videos show the full version
+   #else
     bool isActivated() const noexcept      { return activated.load(); }
+   #endif
     bool isBusy() const noexcept           { return busy.load(); }
     juce::String getEmail() const          { return email; }
     juce::String getStatusMessage() const  { return statusMessage; }

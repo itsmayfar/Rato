@@ -582,7 +582,7 @@ void ActivationPanel::paint (juce::Graphics& g)
     if (on)
     {
         r.removeFromTop (14);
-        g.drawText ("All " + juce::String ("515") + " presets and preset saving are unlocked.", r.removeFromTop (20), juce::Justification::centred);
+        g.drawText ("All 565 presets and preset saving are unlocked.", r.removeFromTop (20), juce::Justification::centred);
         const auto mail = license.getEmail();
         if (mail.isNotEmpty())
         {
@@ -592,7 +592,7 @@ void ActivationPanel::paint (juce::Graphics& g)
     }
     else
     {
-        g.drawText (reason.isNotEmpty() ? reason : juce::String ("Enter the license key from your purchase email to unlock all 515 presets."),
+        g.drawText (reason.isNotEmpty() ? reason : juce::String ("Enter the license key from your purchase email to unlock all 565 presets."),
                     r.removeFromTop (22), juce::Justification::centred);
     }
 
@@ -887,6 +887,28 @@ void Spectrum::paint (juce::Graphics& g)
 
 // ============================================================== preset bar
 
+void StarButton::paintButton (juce::Graphics& g, bool over, bool)
+{
+    const auto r = getLocalBounds().toFloat().reduced (0.5f);
+    g.setColour (colour::bg);
+    g.fillRoundedRectangle (r, 5.0f);
+    g.setColour (over ? colour::dim : colour::ring);
+    g.drawRoundedRectangle (r, 5.0f, 1.0f);
+
+    juce::Path star;
+    star.addStar (r.getCentre(), 5, 3.4f, 8.0f, 0.0f);
+    if (getToggleState())
+    {
+        g.setColour (colour::red);
+        g.fillPath (star);
+    }
+    else
+    {
+        g.setColour (over ? colour::white : colour::dim);
+        g.strokePath (star, juce::PathStrokeType (1.2f, juce::PathStrokeType::curved));
+    }
+}
+
 PresetBar::PresetBar (RatoProcessor& p) : proc (p)
 {
     setMouseCursor (juce::MouseCursor::PointingHandCursor);
@@ -957,7 +979,8 @@ void PresetBar::mouseUp (const juce::MouseEvent& e)
 {
     if (e.x < 40)                       proc.presets.previous();
     else if (e.x > getWidth() - 40)     proc.presets.next();
-    else                                showMenu();
+    else if (e.mods.isPopupMenu() || onBrowseRequested == nullptr) showMenu();
+    else                                onBrowseRequested();
     refresh();
 }
 
@@ -1102,6 +1125,7 @@ Content::Content (RatoProcessor& p)
       lfo1RateM (apvts, id::lfoRate, "Rate"), lfo1AmountM (apvts, id::lfoAmount, "Amount", true),
       lfo2RateK (apvts, id::lfo2Rate, "Rate", true),
       keyboard (p.keyboardState, juce::MidiKeyboardComponent::horizontalKeyboard),
+      browser (p),
       activation (*p.license)
 {
     addAndMakeVisible (presetBar);
@@ -1127,8 +1151,46 @@ Content::Content (RatoProcessor& p)
     addAndMakeVisible (browseButton);
     addAndMakeVisible (saveButton);
     addAndMakeVisible (master);
-    browseButton.onClick = [this] { presetBar.showMenu(); };
+    browseButton.onClick = [this] { browser.show(); };
+    presetBar.onBrowseRequested = [this] { browser.show(); };
+    browser.onPresetLoaded = [this] { presetBar.refresh(); };
+    browser.onActivateRequested = [this] { activation.show ("Activate RATO to unlock every preset."); };
     saveButton.onClick = [this] { savePreset(); };
+
+    // ---- macros ----
+    for (int i = 0; i < numMacros; ++i)
+    {
+        macros[(size_t) i] = std::make_unique<Knob> (apvts, id::macro (i), "Macro " + juce::String (i + 1), (i % 2) == 1);
+        macros[(size_t) i]->slider.addMouseListener (this, false);
+        addAndMakeVisible (*macros[(size_t) i]);
+    }
+
+    // ---- toolbar ----
+    for (auto* b : { &undoButton, &redoButton, &aButton, &bButton, &copyButton, &randomButton })
+    {
+        b->setClickingTogglesState (false);
+        addAndMakeVisible (b);
+    }
+    addAndMakeVisible (starButton);
+    undoButton.setTooltip ("Undo the last change");
+    redoButton.setTooltip ("Redo");
+    aButton.setTooltip ("Compare: sound A");
+    bButton.setTooltip ("Compare: sound B (starts as a copy of A)");
+    copyButton.setTooltip ("Copy the sound you hear now into the other slot");
+    randomButton.setTooltip ("Random preset from the same category  (Shift-click: from any category)");
+    starButton.setTooltip ("Add this preset to your favourites");
+    undoButton.onClick = [this] { proc.undoManager.undo(); };
+    redoButton.onClick = [this] { proc.undoManager.redo(); };
+    aButton.onClick = [this] { proc.selectAB (0); presetBar.refresh(); };
+    bButton.onClick = [this] { proc.selectAB (1); presetBar.refresh(); };
+    copyButton.onClick = [this] { proc.copyToOtherSlot(); };
+    randomButton.onClick = [this]
+    {
+        proc.undoManager.beginNewTransaction();
+        proc.presets.loadRandom (juce::ModifierKeys::currentModifiers.isShiftDown());
+        presetBar.refresh();
+    };
+    starButton.onClick = [this] { proc.presets.toggleFavourite (proc.presets.getCurrentKey()); };
 
     for (int i = 0; i < numOscillators; ++i)
     {
@@ -1239,6 +1301,7 @@ Content::Content (RatoProcessor& p)
     modTab.onClick = [this] { setPage (true); };
     setPage (false);
 
+    addChildComponent (browser);
     addChildComponent (activation);
     proc.license->recheckIfDue();
     startTimerHz (30);
@@ -1258,6 +1321,23 @@ void Content::timerCallback()
     activateButton.setToggleState (! licensed, juce::dontSendNotification);   // red while in demo
 
     presetBar.refresh();
+
+    // a new undo step whenever no mouse button is held (a knob drag is one step, a preset change another)
+    if (! juce::ModifierKeys::currentModifiers.isAnyMouseButtonDown())
+        proc.undoManager.beginNewTransaction();
+    undoButton.setEnabled (proc.undoManager.canUndo());
+    redoButton.setEnabled (proc.undoManager.canRedo());
+    aButton.setToggleState (proc.getABSlot() == 0, juce::dontSendNotification);
+    bButton.setToggleState (proc.getABSlot() == 1, juce::dontSendNotification);
+    copyButton.setButtonText (proc.getABSlot() == 0 ? "A > B" : "B > A");
+    starButton.setToggleState (proc.presets.isFavourite (proc.presets.getCurrentKey()), juce::dontSendNotification);
+    for (int i = 0; i < numMacros; ++i)
+    {
+        const auto tip = macroAssignments (i);
+        macros[(size_t) i]->slider.setTooltip (tip.isEmpty() ? "Right-click to assign Macro " + juce::String (i + 1) + " to a parameter"
+                                                              : "Macro " + juce::String (i + 1) + "  >  " + tip + "   (right-click to change)");
+    }
+
     const int mode = (int) apvts.getRawParameterValue (id::fltMode)->load();
     for (int i = 0; i < (int) filterButtons.size(); ++i)
         filterButtons[(size_t) i].setToggleState (i == mode, juce::dontSendNotification);
@@ -1281,6 +1361,95 @@ void Content::setPage (bool showModPage)
     synthTab.setToggleState (! modPage, juce::dontSendNotification);
     modTab.setToggleState (modPage, juce::dontSendNotification);
     repaint();
+}
+
+juce::String Content::macroAssignments (int macroIndex) const
+{
+    juce::StringArray names;
+    for (int s = 0; s < numModSlots; ++s)
+        if ((int) apvts.getRawParameterValue (id::modSrc (s))->load() == SrcMacro1 + macroIndex)
+        {
+            const int dst = (int) apvts.getRawParameterValue (id::modDst (s))->load();
+            if (dst > 0) names.addIfNotAlreadyThere (modTargets[dst]);
+        }
+    return names.joinIntoString (", ");
+}
+
+void Content::mouseDown (const juce::MouseEvent& e)
+{
+    if (! e.mods.isPopupMenu()) return;
+    for (int i = 0; i < numMacros; ++i)
+        if (e.eventComponent == &macros[(size_t) i]->slider)
+            showMacroMenu (i);
+}
+
+// Right-click on a macro: route it to a target through a free mod matrix slot.
+void Content::showMacroMenu (int macroIndex)
+{
+    const int src = SrcMacro1 + macroIndex;
+    auto slotFor = [this, src] (int dst)
+    {
+        for (int s = 0; s < numModSlots; ++s)
+            if ((int) apvts.getRawParameterValue (id::modSrc (s))->load() == src
+                && (int) apvts.getRawParameterValue (id::modDst (s))->load() == dst)
+                return s;
+        return -1;
+    };
+    int freeSlots = 0;
+    for (int s = 0; s < numModSlots; ++s)
+        if ((int) apvts.getRawParameterValue (id::modSrc (s))->load() == SrcNone) ++freeSlots;
+
+    juce::PopupMenu menu;
+    menu.addSectionHeader ("MACRO " + juce::String (macroIndex + 1) + "  >  ASSIGN TO");
+    for (int dst = 1; dst < NumTargets; ++dst)
+    {
+        const bool assigned = slotFor (dst) >= 0;
+        menu.addItem (dst, modTargets[dst], assigned || freeSlots > 0, assigned);
+    }
+    menu.addSeparator();
+    menu.addItem (1000, "Clear Macro " + juce::String (macroIndex + 1) + " assignments", macroAssignments (macroIndex).isNotEmpty());
+    if (freeSlots == 0) menu.addItem (1001, "Mod matrix is full - free a slot on the MOD page", false);
+
+    auto setParam = [this] (const juce::String& pid, float value)
+    {
+        if (auto* param = apvts.getParameter (pid))
+            param->setValueNotifyingHost (param->convertTo0to1 (value));
+    };
+    menu.setLookAndFeel (&getLookAndFeel());
+    juce::Component::SafePointer<Content> safe (this);
+    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (macros[(size_t) macroIndex].get()),
+                        [safe, src, slotFor, setParam] (int result)
+    {
+        if (safe == nullptr || result == 0) return;
+        safe->proc.undoManager.beginNewTransaction();
+        if (result == 1000)
+        {
+            for (int s = 0; s < numModSlots; ++s)
+                if ((int) safe->apvts.getRawParameterValue (id::modSrc (s))->load() == src)
+                {
+                    setParam (id::modSrc (s), 0.0f);
+                    setParam (id::modDst (s), 0.0f);
+                    setParam (id::modAmt (s), 0.0f);
+                }
+            return;
+        }
+        if (const int existing = slotFor (result); existing >= 0)
+        {
+            // already assigned: selecting it again removes it
+            setParam (id::modSrc (existing), 0.0f);
+            setParam (id::modDst (existing), 0.0f);
+            setParam (id::modAmt (existing), 0.0f);
+            return;
+        }
+        for (int s = 0; s < numModSlots; ++s)
+            if ((int) safe->apvts.getRawParameterValue (id::modSrc (s))->load() == SrcNone)
+            {
+                setParam (id::modSrc (s), (float) src);
+                setParam (id::modDst (s), (float) result);
+                setParam (id::modAmt (s), 0.5f);
+                return;
+            }
+    });
 }
 
 void Content::savePreset()
@@ -1344,6 +1513,16 @@ void Content::paint (juce::Graphics& g)
     drawTrackedCentred (g, "FILTER", uiFont (9.0f).withExtraKerningFactor (0.25f),
                         juce::Rectangle<float> ((float) analyserControls.getX() + 8.0f, (float) analyserSwitch.getY(),
                                                 (float) (analyserSwitch.getX() - analyserControls.getX() - 12), (float) analyserSwitch.getHeight()));
+
+    // macros + toolbar
+    panel (g, macroBounds, {});
+    panel (g, toolBounds, {});
+    g.setColour (colour::red);
+    g.setFont (uiFont (13.0f, true).withExtraKerningFactor (0.08f));
+    g.drawText ("MACROS", macroBounds.getX() + 14, macroBounds.getY(), 80, macroBounds.getHeight(), juce::Justification::centredLeft);
+    g.setColour (colour::border);
+    for (auto* c : std::initializer_list<juce::Component*> { &undoButton, &aButton, &starButton })
+        g.drawVerticalLine (c->getX() - 11, (float) toolBounds.getY() + 16.0f, (float) toolBounds.getBottom() - 16.0f);
 
     for (int i = 0; i < numOscillators; ++i)
         panel (g, oscBounds[(size_t) i], "OSC " + juce::String (i + 1));
@@ -1409,6 +1588,7 @@ void Content::resized()
 
     // header
     activation.setBounds (getLocalBounds());
+    browser.setBounds (getLocalBounds().withTrimmedTop (82));
     spectrumBounds = { margin, 90, getWidth() - 2 * margin, 92 };
     {
         auto r = spectrumBounds;
@@ -1424,15 +1604,37 @@ void Content::resized()
     presetBar.setBounds ((getWidth() - 360) / 2, 14, 360, 50);
     browseButton.setBounds (presetBar.getRight() + 16, 26, 68, 26);
     saveButton.setBounds (browseButton.getRight() + 8, 26, 58, 26);
-    synthTab.setBounds (saveButton.getRight() + 16, 26, 56, 26);
-    modTab.setBounds (synthTab.getRight() + 6, 26, 48, 26);
     master.setBounds (getWidth() - margin - 70, 6, 62, 66);
+
+    // macros + toolbar strip
+    const int stripY = spectrumBounds.getBottom() + gap, stripH = 64;
+    macroBounds = { margin, stripY, 470, stripH };
+    toolBounds  = { margin + 470 + gap, stripY, getWidth() - 2 * margin - 470 - gap, stripH };
+    {
+        auto inner = macroBounds.reduced (10, 2);
+        inner.removeFromLeft (84);
+        knobRow (inner, { macros[0].get(), macros[1].get(), macros[2].get(), macros[3].get() });
+    }
+    {
+        auto row = toolBounds.reduced (16, 0).withSizeKeepingCentre (toolBounds.getWidth() - 32, 28);
+        auto place = [&row] (juce::Component& c, int w, int gapAfter) { c.setBounds (row.removeFromLeft (w)); row.removeFromLeft (gapAfter); };
+        place (synthTab, 62, 6);
+        place (modTab, 52, 22);
+        place (undoButton, 58, 6);
+        place (redoButton, 58, 22);
+        place (aButton, 30, 4);
+        place (bButton, 30, 6);
+        place (copyButton, 58, 22);
+        randomButton.setBounds (row.removeFromRight (86));
+        row.removeFromRight (6);
+        starButton.setBounds (row.removeFromRight (30));
+    }
 
     // oscillator row
     const int oscW = (getWidth() - 2 * margin - 3 * gap) / 4;
     for (int i = 0; i < numOscillators; ++i)
     {
-        auto r = juce::Rectangle<int> (margin + i * (oscW + gap), 194, oscW, 156);
+        auto r = juce::Rectangle<int> (margin + i * (oscW + gap), stripY + stripH + gap, oscW, 156);
         oscBounds[(size_t) i] = r;
         auto& o = oscs[(size_t) i];
         auto inner = r.reduced (12, 8);
@@ -1444,7 +1646,7 @@ void Content::resized()
 
     // second row
     int x = margin;
-    const int rowY = 362, rowH = 156;
+    const int rowY = oscBounds[0].getBottom() + gap, rowH = 156;
     filterBounds = { x, rowY, 330, rowH };  x += 330 + gap;
     envBounds    = { x, rowY, 300, rowH };  x += 300 + gap;
     lfoBounds    = { x, rowY, 206, rowH };  x += 206 + gap;
