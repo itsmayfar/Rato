@@ -62,6 +62,9 @@ void Voice::noteOn (int midiNote, float vel, bool legato, juce::uint64 newOrder)
     {
         currentNote = targetNote;
         for (auto& s : svf) for (auto& st : s) st.reset();
+        for (auto& s : formant) for (auto& st : s) st.reset();
+        for (auto& s : ladder) for (auto& st : s) st = 0.0f;
+        ladderOut[0] = ladderOut[1] = 0.0f;
         noiseState.fill (0.0f);
     }
     lfoPhase = lfo2Phase = 0.0f;
@@ -218,6 +221,10 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
     const float pan = juce::jlimit (-1.0f, 1.0f, m[DstPan]);
     const float panL = juce::jmin (1.0f, 1.0f - pan), panR = juce::jmin (1.0f, 1.0f + pan);
     const float maxFc = 0.45f * fs;
+    const float resoNow = juce::jlimit (0.0f, 1.0f, p.reso + m[DstReso]);
+    const float ladderFeedback = 4.1f * resoNow;          // ~4 = self-oscillation
+    const float formantK = 1.0f / (5.0f + 15.0f * resoNow);
+    float formantG[3] { 0.1f, 0.2f, 0.3f };
 
     float g = 0.0f;
     const float mixStep = 1.0f / (0.01f * fs);
@@ -297,6 +304,21 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
             const float oct = baseOct + p.envAmount * 7.0f * fenv * velScale;
             const float fc = juce::jlimit (20.0f, maxFc, std::exp2 (oct));
             g = std::tan (juce::MathConstants<float>::pi * fc / fs);
+
+            if (p.fltMode == Formant)
+            {
+                // the cutoff (and everything that moves it) sweeps through the vowels A - E - I - O - U
+                static const float vowels[5][3] = { { 730, 1090, 2440 }, { 530, 1840, 2480 }, { 270, 2290, 3010 },
+                                                    { 570, 840, 2410 }, { 300, 870, 2240 } };
+                const float pos = juce::jlimit (0.0f, 0.999f, (oct - 6.32f) / 6.64f) * 4.0f;   // 80 Hz .. 8 kHz
+                const int v0 = (int) pos;
+                const float t = pos - (float) v0;
+                for (int f = 0; f < 3; ++f)
+                {
+                    const float hz = vowels[v0][f] + t * (vowels[v0 + 1][f] - vowels[v0][f]);
+                    formantG[f] = std::tan (juce::MathConstants<float>::pi * juce::jmin (hz, maxFc) / fs);
+                }
+            }
         }
 
         float in[2] = { std::tanh (l * driveGain) * driveComp, std::tanh (r * driveGain) * driveComp };
@@ -312,6 +334,35 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
             {
                 float lp, bp, hp, o;
                 svf[c][0].process (in[c], g, k1, lp, bp, hp);
+                if (p.fltMode == Ladder)
+                {
+                    // 4-pole ladder: four one-pole stages, saturated feedback from the last one
+                    const float G = g / (1.0f + g);
+                    float u = std::tanh (in[c] - ladderFeedback * ladderOut[c]);
+                    for (int st = 0; st < 4; ++st)
+                    {
+                        const float v = (u - ladder[c][st]) * G;
+                        const float y = v + ladder[c][st];
+                        ladder[c][st] = y + v;
+                        u = y;
+                    }
+                    ladderOut[c] = u;
+                    out[c] = u * 1.3f * (1.0f + 0.3f * ladderFeedback) * filterMix;
+                    continue;
+                }
+                if (p.fltMode == Formant)
+                {
+                    static const float gains[3] = { 1.0f, 0.65f, 0.35f };
+                    float sum = 0.0f;
+                    for (int f = 0; f < 3; ++f)
+                    {
+                        float flp, fbp, fhp;
+                        formant[c][f].process (in[c], formantG[f], formantK, flp, fbp, fhp);
+                        sum += fbp * formantK * gains[f];
+                    }
+                    out[c] = sum * 2.1f * filterMix;
+                    continue;
+                }
                 if (p.fltMode == LP24)      { float lp2, bp2, hp2; svf[c][1].process (lp, g, k2, lp2, bp2, hp2); o = lp2; }
                 else if (p.fltMode == HP)   { float lp2, bp2, hp2; svf[c][1].process (hp, g, k2, lp2, bp2, hp2); o = hp2; }
                 else                        { o = bp * k1; }

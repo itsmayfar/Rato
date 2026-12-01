@@ -193,7 +193,7 @@ private:
     ToggleSwitch analyserSwitch;
     juce::Rectangle<int> spectrumBounds, analyserControls;
     Display filterDisplay, envDisplay, lfoDisplay;
-    std::array<juce::TextButton, 3> filterButtons;
+    std::array<juce::TextButton, 5> filterButtons;
     Knob cutoff, reso, drive, fenv, attack, decay, sustain, release, lfoRate, lfoAmount;
     juce::ComboBox lfoTarget;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> lfoTargetAttachment;

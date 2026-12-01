@@ -277,6 +277,45 @@ void Knob::paint (juce::Graphics& g)
     g.drawText (caption, getLocalBounds().removeFromBottom (16), juce::Justification::centred);
 }
 
+// Approximate magnitude response of each filter mode, used by the filter display and the analyser.
+float filterMagnitude (int mode, float f, float fc, float reso)
+{
+    const float q = 1.0f / juce::jmax (0.06f, 2.0f - 1.94f * reso);
+    const float w = f / fc;
+    const float den = std::sqrt ((1.0f - w * w) * (1.0f - w * w) + (w / q) * (w / q));
+    const float den2 = std::sqrt ((1.0f - w * w) * (1.0f - w * w) + 2.0f * w * w);
+    switch (mode)
+    {
+        case LP24: return (1.0f / den) * (1.0f / den2);
+        case HP:   return (w * w / den) * (w * w / den2);
+        case Ladder:
+        {
+            const float pole = 1.0f / std::pow (1.0f + w * w, 2.0f);
+            const float bump = 1.0f + 3.5f * reso * std::exp (-std::pow (std::log2 (juce::jmax (1.0e-3f, w)) * 2.5f, 2.0f));
+            return pole * bump;
+        }
+        case Formant:
+        {
+            static const float vowels[5][3] = { { 730, 1090, 2440 }, { 530, 1840, 2480 }, { 270, 2290, 3010 },
+                                                { 570, 840, 2410 }, { 300, 870, 2240 } };
+            static const float gains[3] = { 1.0f, 0.65f, 0.35f };
+            const float pos = juce::jlimit (0.0f, 0.999f, (std::log2 (fc) - 6.32f) / 6.64f) * 4.0f;
+            const int v0 = (int) pos;
+            const float t = pos - (float) v0;
+            const float fq = 5.0f + 15.0f * reso;
+            float mag = 0.0f;
+            for (int k = 0; k < 3; ++k)
+            {
+                const float fk = vowels[v0][k] + t * (vowels[v0 + 1][k] - vowels[v0][k]);
+                const float r = f / fk;
+                mag += gains[k] / std::sqrt (1.0f + fq * fq * (r - 1.0f / r) * (r - 1.0f / r));
+            }
+            return mag;
+        }
+        default:   return (w / q) / den * (2.0f - 1.94f * reso);   // BP
+    }
+}
+
 // ============================================================== displays
 
 Display::Display (juce::AudioProcessorValueTreeState& s, Kind k, int index) : state (s), kind (k), oscIndex (index)
@@ -343,18 +382,12 @@ void Display::paint (juce::Graphics& g)
     {
         const int mode = (int) value (id::fltMode);
         const float fc = cutoffHz (value (id::fltCutoff));
-        const float q = 1.0f / juce::jmax (0.06f, 2.0f - 1.94f * value (id::fltReso));
+        const float reso = value (id::fltReso);
         for (int i = 0; i <= points; ++i)
         {
             const float x = (float) i / (float) points;
             const float f = 20.0f * std::pow (1000.0f, x);
-            const float w = f / fc;
-            const float den = std::sqrt ((1.0f - w * w) * (1.0f - w * w) + (w / q) * (w / q));
-            const float den2 = std::sqrt ((1.0f - w * w) * (1.0f - w * w) + (w * 1.4142f) * (w * 1.4142f));
-            float mag;
-            if (mode == LP24)     mag = (1.0f / den) * (1.0f / den2);
-            else if (mode == HP)  mag = (w * w / den) * (w * w / den2);
-            else                  mag = (w / q) / den * (2.0f - 1.94f * value (id::fltReso));
+            const float mag = filterMagnitude (mode, f, fc, reso);
             const float db = juce::jlimit (-36.0f, 18.0f, juce::Decibels::gainToDecibels (mag, -60.0f));
             const auto px = area.getX() + x * area.getWidth();
             const auto py = toYUnit ((db + 36.0f) / 54.0f);
@@ -813,7 +846,6 @@ void Spectrum::paint (juce::Graphics& g)
     const int mode = (int) value (id::fltMode);
     const float fc = cutoffHz (value (id::fltCutoff));
     const float reso = value (id::fltReso);
-    const float q = 1.0f / juce::jmax (0.06f, 2.0f - 1.94f * reso);
 
     juce::Path curve;
     const int points = 160;
@@ -821,13 +853,7 @@ void Spectrum::paint (juce::Graphics& g)
     {
         const float x = area.getX() + area.getWidth() * (float) i / (float) points;
         const float f = hzForX (x);
-        const float w = f / fc;
-        const float den = std::sqrt ((1.0f - w * w) * (1.0f - w * w) + (w / q) * (w / q));
-        const float den2 = std::sqrt ((1.0f - w * w) * (1.0f - w * w) + 2.0f * w * w);
-        float mag;
-        if (mode == LP24)    mag = (1.0f / den) * (1.0f / den2);
-        else if (mode == HP) mag = (w * w / den) * (w * w / den2);
-        else                 mag = (w / q) / den * (2.0f - 1.94f * reso);
+        const float mag = filterMagnitude (mode, f, fc, reso);
         const float db = juce::jlimit (-48.0f, 18.0f, juce::Decibels::gainToDecibels (mag, -100.0f));
         const float y = area.getY() + area.getHeight() * (1.0f - (db + 48.0f) / 66.0f);
         if (i == 0) curve.startNewSubPath (x, y); else curve.lineTo (x, y);
@@ -1124,10 +1150,12 @@ Content::Content (RatoProcessor& p)
             addAndMakeVisible (c);
     }
 
-    for (int i = 0; i < 3; ++i)
+    const char* shortNames[] = { "LP24", "HP", "BP", "LAD", "VOX" };
+    for (int i = 0; i < (int) filterButtons.size(); ++i)
     {
         auto& b = filterButtons[(size_t) i];
-        b.setButtonText (filterModes[i]);
+        b.setButtonText (shortNames[i]);
+        b.setTooltip (filterModes[i]);
         b.setClickingTogglesState (false);
         b.onClick = [this, i]
         {
@@ -1197,7 +1225,7 @@ Content::Content (RatoProcessor& p)
         &lfo1Shape, &lfo1Sync, &lfo1TargetM, &lfo2Shape, &lfo2Sync });
     for (auto* c : modPageComponents) addChildComponent (c);
 
-    synthPage = { &filterDisplay, &envDisplay, &lfoDisplay, &filterButtons[0], &filterButtons[1], &filterButtons[2],
+    synthPage = { &filterDisplay, &envDisplay, &lfoDisplay, &filterButtons[0], &filterButtons[1], &filterButtons[2], &filterButtons[3], &filterButtons[4],
                   &cutoff, &reso, &drive, &fenv, &keytrack, &attack, &decay, &sustain, &release, &lfoRate, &lfoAmount,
                   &lfoTarget, &uniVoices, &uniDetune, &uniWidth, &monoButton, &arpButton, &arpRate, &glide, &arpOctaves,
                   &pitchEnvAmt, &pitchEnvDecay, &velAmp, &velCutoff, &reverb, &size, &delay, &chorusKnob, &dist, &lowCut, &mix };
@@ -1221,7 +1249,7 @@ void Content::timerCallback()
     const bool filterOn = apvts.getRawParameterValue (id::fltOn)->load() > 0.5f;
     if (analyserSwitch.isOn() != filterOn) analyserSwitch.setOn (filterOn, true);
     for (juce::Component* c : std::initializer_list<juce::Component*> { &analyserCutoff, &cutoff, &reso, &drive, &fenv, &keytrack,
-                                                                         &filterButtons[0], &filterButtons[1], &filterButtons[2] })
+                                                                         &filterButtons[0], &filterButtons[1], &filterButtons[2], &filterButtons[3], &filterButtons[4] })
         c->setEnabled (filterOn);
     filterDisplay.setAlpha (filterOn ? 1.0f : 0.35f);
 
@@ -1231,7 +1259,7 @@ void Content::timerCallback()
 
     presetBar.refresh();
     const int mode = (int) apvts.getRawParameterValue (id::fltMode)->load();
-    for (int i = 0; i < 3; ++i)
+    for (int i = 0; i < (int) filterButtons.size(); ++i)
         filterButtons[(size_t) i].setToggleState (i == mode, juce::dontSendNotification);
 
     const bool arpOn = apvts.getRawParameterValue (id::arpOn)->load() > 0.5f;
@@ -1425,8 +1453,8 @@ void Content::resized()
     {
         auto inner = filterBounds.reduced (12, 8);
         auto top = inner.removeFromTop (20);
-        top.removeFromLeft (70);
-        for (auto& b : filterButtons) { b.setBounds (top.removeFromLeft (52).reduced (2, 0)); }
+        top.removeFromLeft (64);
+        for (auto& b : filterButtons) { b.setBounds (top.removeFromLeft (top.getWidth() / juce::jmax (1, (int) (&filterButtons.back() - &b) + 1)).reduced (2, 0)); }
         filterDisplay.setBounds (inner.removeFromTop (38).withTrimmedTop (4));
         knobRow (inner.withTrimmedTop (8), { &cutoff, &reso, &drive, &fenv, &keytrack });
     }

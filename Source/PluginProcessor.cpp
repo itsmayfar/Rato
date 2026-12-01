@@ -66,7 +66,7 @@ void RatoProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
     chorus.setDepth (0.3f);
     chorus.setCentreDelay (8.0f);
     chorus.setFeedback (0.0f);
-    reverb.prepare (spec);
+    reverb.prepare (sampleRate);
     reverbLowCut.prepare (spec);
     reverbLowCut.setType (juce::dsp::StateVariableTPTFilterType::highpass);
 
@@ -471,14 +471,8 @@ void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBu
         juce::dsp::AudioBlock<float> rb (rev);
         reverbLowCut.process (juce::dsp::ProcessContextReplacing<float> (rb));
 
-        juce::dsp::Reverb::Parameters rp;
-        rp.roomSize = 0.5f + 0.45f * p (id::fxSize)->load();
-        rp.damping = 0.45f;
-        rp.width = 1.0f;
-        rp.wetLevel = 0.8f;
-        rp.dryLevel = 0.0f;
-        reverb.setParameters (rp);
-        reverb.process (juce::dsp::ProcessContextReplacing<float> (rb));
+        reverb.setParameters (p (id::fxSize)->load(), 0.45f, 1.0f);
+        reverb.process (rev.getWritePointer (0), rev.getWritePointer (1), numSamples);
 
         sendBuffer.addFrom (0, 0, rev, 0, 0, numSamples);
         sendBuffer.addFrom (1, 0, rev, 1, 0, numSamples);

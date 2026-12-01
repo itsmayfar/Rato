@@ -10,7 +10,7 @@ static constexpr int maxUnison = 7;
 static constexpr int maxVoices = 16;
 
 inline const juce::StringArray waveNames { "Saw", "Square", "Sine", "Triangle", "Supersaw", "Noise", "Wavetable" };
-inline const juce::StringArray filterModes { "LP24", "HP", "BP" };
+inline const juce::StringArray filterModes { "LP24", "HP", "BP", "Ladder", "Formant" };
 inline const juce::StringArray lfoTargets { "Cutoff", "Pitch", "Shape", "Volume" };
 inline const juce::StringArray arpRates { "1/8", "1/16", "1/16T" };
 inline const juce::StringArray lfoShapes { "Sine", "Triangle", "Saw", "Square", "Random" };
@@ -29,7 +29,7 @@ inline double syncBeats (int index)   // length of one LFO cycle in beats (0 = f
 }
 
 enum Wave { Saw = 0, Square, Sine, Triangle, Supersaw, Noise, Wavetable };
-enum FilterMode { LP24 = 0, HP, BP };
+enum FilterMode { LP24 = 0, HP, BP, Ladder, Formant };
 enum LfoTarget { ToCutoff = 0, ToPitch, ToShape, ToVolume };
 
 namespace id

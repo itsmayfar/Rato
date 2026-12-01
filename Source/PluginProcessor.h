@@ -4,6 +4,7 @@
 #include "SynthVoice.h"
 #include "PresetManager.h"
 #include "LicenseManager.h"
+#include "FdnReverb.h"
 #include <juce_dsp/juce_dsp.h>
 
 class RatoProcessor : public juce::AudioProcessor,
@@ -82,7 +83,7 @@ private:
 
     // ---- effects ----
     juce::dsp::Chorus<float> chorus;
-    juce::dsp::Reverb reverb;
+    rato::FdnReverb reverb;
     juce::dsp::StateVariableTPTFilter<float> reverbLowCut;
     juce::AudioBuffer<float> delayBuffer, sendBuffer, workBuffer, revBuffer;
     int delayWritePos = 0;

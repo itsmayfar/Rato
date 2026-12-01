@@ -141,7 +141,10 @@ private:
     Envelope ampEnv, filterEnv, modEnv;
     float lfo2Phase = 0.0f, lfo1Hold = 0.0f, lfo2Hold = 0.0f, lastEnv2 = 0.0f, lastEnv3 = 0.0f;
     float advanceLfo (float& lfoPh, float& hold, int shape, double beats, float hz, float seconds, const VoiceParams& p);
-    Svf svf[2][2]; // [channel][stage]
+    Svf svf[2][2];          // [channel][stage]
+    Svf formant[2][3];      // [channel][formant]
+    float ladder[2][4] {};  // [channel][stage] one-pole states
+    float ladderOut[2] {};
     juce::Random random;
 };
 } // namespace rato
