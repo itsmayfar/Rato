@@ -97,7 +97,7 @@ jobs:
         continue-on-error: true
         run: |
           cmake --build build --config Release --target RatoSnapshot -- -quiet 2>&1 | tail -20 > logs/snapshot-build.log
-          S=$(find build -name RatoSnapshot -type f -perm -u+x | head -1)
+          S=$(find build -name RatoSnapshot -type f -perm -u+x -not -path "*Objects-normal*" | head -1)
           "$S" --stress 2>&1 | tee logs/stress.log
           for b in bank/*.json; do
             n=$(basename "$b" .json)
