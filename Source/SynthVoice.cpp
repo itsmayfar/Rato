@@ -35,6 +35,104 @@ namespace
     }
 }
 
+// ------------------------------------------------------------------ piano
+
+void PianoString::strike (float freqHz, float midiNote, float velocity, float hardness, float sampleRate) noexcept
+{
+    fs = sampleRate;
+    f0 = freqHz;
+    stiffness = juce::jlimit (0.00005f, 0.004f, 0.00012f * std::pow (2.0f, (midiNote - 36.0f) / 14.0f));
+    const float t60 = juce::jlimit (1.5f, 25.0f, 22.0f * std::pow (2.0f, -(midiNote - 33.0f) / 24.0f));   // ~10 s around middle C
+    const float rolloff = juce::jlimit (0.6f, 2.4f, 2.2f - 1.2f * velocity - 0.6f * hardness);
+
+    count = 0;
+    float energy = 0.0f;
+    for (int n = 1; n <= maxPartials; ++n)
+    {
+        const float fn = (float) n * f0 * std::sqrt (1.0f + stiffness * (float) (n * n));
+        if (fn > 0.45f * fs) break;
+        const int i = count++;
+        const float strikePos = 0.15f + std::abs (std::sin ((float) n * juce::MathConstants<float>::pi / 8.0f));   // hammer at 1/8 of the string
+        const float amp = strikePos / std::pow ((float) n, rolloff);
+        const float tn = t60 / (1.0f + 0.035f * std::pow ((float) (n - 1), 1.7f));
+        ampA[i] = 0.6f * amp;                                   // prompt sound: decays ~3x faster
+        ampB[i] = 0.4f * amp;                                   // aftersound
+        decA[i] = std::exp (-6.9f / (0.35f * tn * fs));
+        decB[i] = std::exp (-6.9f / (tn * fs));
+        detuneB[i] = 1.0f + 0.0004f * (1.0f + 0.5f * rng.nextFloat());   // second string ~0.7-1 cent sharp
+        reA[i] = reB[i] = 1.0f;
+        imA[i] = imB[i] = 0.0f;
+        energy += amp * amp;
+    }
+    const float norm = 0.75f / std::sqrt (juce::jmax (1.0e-6f, energy));
+    for (int i = 0; i < count; ++i) { ampA[i] *= norm; ampB[i] *= norm; }
+    setRotations();
+
+    hammer = 0.08f * velocity * (0.5f + hardness);
+    hammerDecay = std::exp (-1.0f / (0.004f * fs));
+    noiseCoef = juce::jlimit (0.05f, 0.9f, f0 * 8.0f / fs);
+    noiseLp = 0.0f;
+    renorm = 0;
+}
+
+void PianoString::setRotations() noexcept
+{
+    for (int i = 0; i < count; ++i)
+    {
+        const float n = (float) (i + 1);
+        const float fn = n * f0 * std::sqrt (1.0f + stiffness * n * n);
+        const float wA = juce::MathConstants<float>::twoPi * juce::jmin (fn, 0.49f * fs) / fs;
+        const float wB = juce::MathConstants<float>::twoPi * juce::jmin (fn * detuneB[i], 0.49f * fs) / fs;
+        cA[i] = std::cos (wA); sA[i] = std::sin (wA);
+        cB[i] = std::cos (wB); sB[i] = std::sin (wB);
+    }
+}
+
+void PianoString::setPitch (float freqHz) noexcept
+{
+    if (std::abs (freqHz - f0) > f0 * 1.0e-4f)
+    {
+        f0 = freqHz;
+        setRotations();
+    }
+}
+
+float PianoString::next() noexcept
+{
+    float sum = 0.0f;
+    for (int i = 0; i < count; ++i)
+    {
+        const float ra = reA[i] * cA[i] - imA[i] * sA[i];
+        imA[i] = reA[i] * sA[i] + imA[i] * cA[i];
+        reA[i] = ra;
+        const float rb = reB[i] * cB[i] - imB[i] * sB[i];
+        imB[i] = reB[i] * sB[i] + imB[i] * cB[i];
+        reB[i] = rb;
+        sum += ampA[i] * imA[i] + ampB[i] * imB[i];
+        ampA[i] *= decA[i];
+        ampB[i] *= decB[i];
+    }
+    if (++renorm >= 64)   // keep the rotating phasors on the unit circle
+    {
+        renorm = 0;
+        for (int i = 0; i < count; ++i)
+        {
+            const float ga = 1.5f - 0.5f * (reA[i] * reA[i] + imA[i] * imA[i]);
+            const float gb = 1.5f - 0.5f * (reB[i] * reB[i] + imB[i] * imB[i]);
+            reA[i] *= ga; imA[i] *= ga; reB[i] *= gb; imB[i] *= gb;
+        }
+    }
+    if (hammer > 1.0e-5f)
+    {
+        noiseLp += noiseCoef * ((rng.nextFloat() * 2.0f - 1.0f) - noiseLp);
+        sum += hammer * noiseLp;
+        hammer *= hammerDecay;
+    }
+    return sum;
+}
+
+// ------------------------------------------------------------------ voice
+
 void Voice::prepare (double sampleRate)
 {
     sr = sampleRate;
@@ -69,6 +167,7 @@ void Voice::noteOn (int midiNote, float vel, bool legato, juce::uint64 newOrder)
     }
     lfoPhase = lfo2Phase = 0.0f;
     pitchEnvTime = 0.0f;
+    for (auto& struck : pianoStruck) struck = false;   // every new note strikes the strings again
     active = gate = true;
     ampEnv.noteOn();
     filterEnv.noteOn();
@@ -191,11 +290,16 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
             detuneCents = juce::jmax (detuneCents, 10.0f + 50.0f * s.shape);
             width = juce::jmax (width, 0.6f);
         }
-        if (op.wave == Noise || op.wave == Sine)
+        if (op.wave == Noise || op.wave == Sine || op.wave == Piano)
             count = 1;   // sines (subs, FM tines) stay one clean centred voice even when unison is on
 
         s.count = count;
         const float freq = 440.0f * std::pow (2.0f, (baseNote + op.semis - 69.0f) / 12.0f);
+        if (op.wave == Piano)
+        {
+            if (! pianoStruck[o]) { piano[o].strike (freq, baseNote + op.semis, velocity, s.shape, fs); pianoStruck[o] = true; }
+            else                  piano[o].setPitch (freq);
+        }
         const float norm = 1.0f / std::sqrt ((float) count);
 
         for (int k = 0; k < count; ++k)
@@ -245,7 +349,11 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
 
             float ol = 0.0f, orr = 0.0f;
 
-            if (s.wave == Noise)
+            if (s.wave == Piano)
+            {
+                ol = orr = piano[o].next();
+            }
+            else if (s.wave == Noise)
             {
                 const float white = random.nextFloat() * 2.0f - 1.0f;
                 const float coeff = 0.05f + 0.95f * (1.0f - s.shape);

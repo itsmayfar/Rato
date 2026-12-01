@@ -89,6 +89,31 @@ private:
     float attackStep = 1.0f, decayCoef = 0.0f, releaseCoef = 0.0f;
 };
 
+// Acoustic piano oscillator: additive model of a struck string pair.
+//  - up to 32 partials, stretched by string stiffness (inharmonicity grows towards the treble)
+//  - hammer position and velocity set the spectrum (harder = brighter)
+//  - every partial decays at its own rate; two slightly detuned strings give the
+//    natural beating and the fast-then-slow (prompt + aftersound) decay
+//  - a short filtered hammer noise on the attack
+class PianoString
+{
+public:
+    void strike (float freqHz, float midiNote, float velocity, float hardness, float sampleRate) noexcept;
+    void setPitch (float freqHz) noexcept;   // glide / bend / modulation, keeps the ringing partials
+    float next() noexcept;
+
+private:
+    static constexpr int maxPartials = 32;
+    int count = 0, renorm = 0;
+    float fs = 44100.0f, f0 = 0.0f, stiffness = 0.0f;
+    float reA[maxPartials] {}, imA[maxPartials] {}, cA[maxPartials] {}, sA[maxPartials] {}, ampA[maxPartials] {}, decA[maxPartials] {};
+    float reB[maxPartials] {}, imB[maxPartials] {}, cB[maxPartials] {}, sB[maxPartials] {}, ampB[maxPartials] {}, decB[maxPartials] {};
+    float detuneB[maxPartials] {};
+    float hammer = 0.0f, hammerDecay = 0.0f, noiseLp = 0.0f, noiseCoef = 0.3f;
+    juce::Random rng;
+    void setRotations() noexcept;
+};
+
 class Voice
 {
 public:
@@ -146,6 +171,8 @@ private:
     Svf formant[2][3];      // [channel][formant]
     float ladder[2][4] {};  // [channel][stage] one-pole states
     float ladderOut[2] {};
+    PianoString piano[numOscillators];
+    bool pianoStruck[numOscillators] {};
     juce::Random random;
 };
 } // namespace rato

@@ -371,6 +371,8 @@ void Display::paint (juce::Graphics& g)
                     v = a + f * (b - a);
                     break;
                 }
+                case Piano:    v = std::exp (-2.2f * x) * (std::sin (tw * t) + 0.35f * std::sin (2.0f * tw * t) * (0.5f + shape)
+                                                           + 0.15f * std::sin (3.0f * tw * t)); break;
                 default: break;
             }
             const auto px = area.getX() + x * area.getWidth();

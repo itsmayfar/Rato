@@ -3416,6 +3416,3058 @@
     "amount": 0.0,
     "decay": 0.2191
    }
+  },
+  {
+   "name": "DH Funk Slap Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.2,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.7
+    },
+    {
+     "wave": "Saw",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.1
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.4924,
+    "resonance": 0.45,
+    "drive": 0.3,
+    "envAmount": 0.45,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.266,
+    "sustain": 0.3,
+    "release": 0.1574
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.1769,
+    "sustain": 0.0,
+    "release": 0.1574
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.35,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.4
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.15,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.8404,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.4
+   },
+   "mono": true,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 5.0,
+    "decay": 0.1
+   }
+  },
+  {
+   "name": "DH Electro Saw Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.05,
+     "shape": 0.0,
+     "level": 0.5
+    },
+    {
+     "wave": "Saw",
+     "pitch": 12,
+     "fine": 0.05,
+     "shape": 0.0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.7
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.5147,
+    "resonance": 0.3,
+    "drive": 0.5,
+    "envAmount": 0.4,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.7,
+    "release": 0.1769
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.228,
+    "sustain": 0.1,
+    "release": 0.1769
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.45,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.45
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.25,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.7934,
+   "unison": {
+    "voices": 3,
+    "detune": 0.12,
+    "width": 0.9
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": true,
+   "glide": 0.2,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Detroit Square Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.55
+    },
+    {
+     "wave": "Square",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0.4,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.466,
+    "resonance": 0.2,
+    "drive": 0.3,
+    "envAmount": 0.3,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.6,
+    "release": 0.1676
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.2084,
+    "sustain": 0.05,
+    "release": 0.1769
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.1,
+    "distortion": 0.12,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.7934,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.3,
+    "toCutoff": 0.3
+   },
+   "mono": true,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Upright Pluck Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.7
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.5
+    },
+    {
+     "wave": "Noise",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.4,
+     "level": 0.05
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.5511,
+    "resonance": 0.15,
+    "drive": 0.0,
+    "envAmount": 0.35,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3545,
+    "sustain": 0.15,
+    "release": 0.2084
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.1769,
+    "sustain": 0.0,
+    "release": 0.1769
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.1001,
+    "sustain": 0.0,
+    "release": 0.1001
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 3 Level",
+     "amount": 1.0
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.1,
+    "reverbSize": 0.3,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.0,
+    "mix": 0.4,
+    "lowCut": 300,
+    "monoBass": 110
+   },
+   "master": 0.8404,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.5,
+    "toCutoff": 0.3
+   },
+   "mono": true,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 1.0,
+    "decay": 0.1673
+   }
+  },
+  {
+   "name": "DH Fat Moog Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.04,
+     "shape": 0.0,
+     "level": 0.45
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.04,
+     "shape": 0.0,
+     "level": 0.45
+    },
+    {
+     "wave": "Square",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.3
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.392,
+    "resonance": 0.25,
+    "drive": 0.5,
+    "envAmount": 0.45,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3698,
+    "sustain": 0.75,
+    "release": 0.1856
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.256,
+    "sustain": 0.1,
+    "release": 0.1936
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.45
+    },
+    {
+     "src": "Macro 2",
+     "dst": "Resonance",
+     "amount": 0.4
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.15,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 110
+   },
+   "master": 0.7071,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.3,
+    "toCutoff": 0.3
+   },
+   "mono": true,
+   "glide": 0.3162,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Hollow Pump Bass",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.85,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.7
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.4717,
+    "resonance": 0.3,
+    "drive": 0.3,
+    "envAmount": 0.3,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3545,
+    "sustain": 0.7,
+    "release": 0.1856
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.2454,
+    "sustain": 0.1,
+    "release": 0.1856
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.5,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.0,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.15,
+    "distortion": 0.1,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 120
+   },
+   "master": 0.8404,
+   "unison": {
+    "voices": 3,
+    "detune": 0.1,
+    "width": 0.9
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": true,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Grand Piano",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Piano",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.55,
+     "level": 0.85
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.6667,
+    "resonance": 0.1,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": false
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.9999,
+    "sustain": 1.0,
+    "release": 0.3205
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.18,
+    "reverbSize": 0.45,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 150,
+    "monoBass": 0
+   },
+   "master": 0.7071,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.65,
+    "toCutoff": 0.0
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Soft Felt Piano",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Piano",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.85
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.7046,
+    "resonance": 0.0,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.6,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0308,
+    "decay": 0.9999,
+    "sustain": 1.0,
+    "release": 0.3382
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.3,
+    "reverbSize": 0.55,
+    "delay": 0.0,
+    "chorus": 0.0,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 200,
+    "monoBass": 0
+   },
+   "master": 0.749,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.6,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH House Piano 90s",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Piano",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.95,
+     "level": 0.75
+    },
+    {
+     "wave": "Piano",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.6,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.848,
+    "resonance": 0.05,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.9999,
+    "sustain": 1.0,
+    "release": 0.3013
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.22,
+    "reverbSize": 0.45,
+    "delay": 0.0,
+    "chorus": 0.2,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 200,
+    "monoBass": 0
+   },
+   "master": 0.6676,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.5,
+    "toCutoff": 0.1
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Dream Piano",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Piano",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.4,
+     "level": 0.75
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.1
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.7477,
+    "resonance": 0.05,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.9999,
+    "sustain": 1.0,
+    "release": 0.4464
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.3978,
+    "decay": 0.4882,
+    "sustain": 1.0,
+    "release": 0.4464
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 2 Level",
+     "amount": 1.0
+    },
+    {
+     "src": "Env 3",
+     "dst": "Osc 3 Level",
+     "amount": 1.0
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.45,
+    "reverbSize": 0.75,
+    "delay": 0.2,
+    "chorus": 0.2,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 250,
+    "monoBass": 0
+   },
+   "master": 0.6676,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Dub Chords",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.05,
+     "shape": 0.0,
+     "level": 0.45
+    },
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.05,
+     "shape": 0.2,
+     "level": 0.35
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.15
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.466,
+    "resonance": 0.25,
+    "drive": 0.0,
+    "envAmount": 0.35,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3698,
+    "sustain": 0.0,
+    "release": 0.3382
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.28,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.5
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.4,
+    "reverbSize": 0.7,
+    "delay": 0.4,
+    "chorus": 0.15,
+    "distortion": 0.0,
+    "mix": 0.55,
+    "lowCut": 300,
+    "monoBass": 0
+   },
+   "master": 0.6302,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Lush Velvet Chords",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.08,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.08,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.5801,
+    "resonance": 0.12,
+    "drive": 0.0,
+    "envAmount": 0.15,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.1001,
+    "decay": 0.4882,
+    "sustain": 0.7,
+    "release": 0.3698
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3978,
+    "sustain": 0.4,
+    "release": 0.3382
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.45
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.32,
+    "reverbSize": 0.6,
+    "delay": 0.0,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 250,
+    "monoBass": 0
+   },
+   "master": 0.5006,
+   "unison": {
+    "voices": 3,
+    "detune": 0.1,
+    "width": 0.85
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Organ Chords",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Sine",
+     "pitch": 19,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": 24,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.15
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.6667,
+    "resonance": 0.1,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": false
+   },
+   "ampEnvelope": {
+    "attack": 0.0536,
+    "decay": 0.3698,
+    "sustain": 0.9,
+    "release": 0.228
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.7991,
+    "amount": 0.15,
+    "target": "Volume",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.25,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.4,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 200,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Dusty Detroit Chords",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.45
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.06,
+     "shape": 0.0,
+     "level": 0.3
+    },
+    {
+     "wave": "Noise",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.7,
+     "level": 0.03
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.534,
+    "resonance": 0.18,
+    "drive": 0.3,
+    "envAmount": 0.3,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0308,
+    "decay": 0.4232,
+    "sustain": 0.4,
+    "release": 0.3382
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.2,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.3,
+    "reverbSize": 0.6,
+    "delay": 0.15,
+    "chorus": 0.3,
+    "distortion": 0.15,
+    "mix": 0.5,
+    "lowCut": 250,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Rising Pluck Arp",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.45
+    },
+    {
+     "wave": "Square",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.3656,
+    "resonance": 0.35,
+    "drive": 0.0,
+    "envAmount": 0.35,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.2454,
+    "sustain": 0.0,
+    "release": 0.228
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.1936,
+    "sustain": 0.0,
+    "release": 0.1936
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 1.0
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Resonance",
+     "amount": 0.3
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Volume",
+     "amount": 0.35
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": true,
+    "rate": "1/16",
+    "octaves": 2
+   },
+   "fx": {
+    "reverb": 0.25,
+    "reverbSize": 0.55,
+    "delay": 0.3,
+    "chorus": 0.0,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 250,
+    "monoBass": 0
+   },
+   "master": 0.7934,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Deep Pulse Arp",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.6,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.3
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.392,
+    "resonance": 0.4,
+    "drive": 0.0,
+    "envAmount": 0.3,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.256,
+    "sustain": 0.0,
+    "release": 0.228
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.2084,
+    "sustain": 0.0,
+    "release": 0.1936
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.35,
+    "target": "Volume",
+    "shape": "Saw",
+    "sync": "1/4"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.9
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Volume",
+     "amount": 0.3
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": true,
+    "rate": "1/8",
+    "octaves": 2
+   },
+   "fx": {
+    "reverb": 0.2,
+    "reverbSize": 0.5,
+    "delay": 0.25,
+    "chorus": 0.0,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 250,
+    "monoBass": 0
+   },
+   "master": 0.7934,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Bell Rise Arp",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.2
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 24,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.05
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.5927,
+    "resonance": 0.1,
+    "drive": 0.0,
+    "envAmount": 0.2,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3205,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.1936,
+    "sustain": 0.0,
+    "release": 0.1936
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 1 Shape",
+     "amount": 0.5
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Osc 1 Shape",
+     "amount": 0.6
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.7
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Volume",
+     "amount": 0.3
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": true,
+    "rate": "1/16",
+    "octaves": 2
+   },
+   "fx": {
+    "reverb": 0.35,
+    "reverbSize": 0.65,
+    "delay": 0.3,
+    "chorus": 0.0,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 300,
+    "monoBass": 0
+   },
+   "master": 0.7071,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Night Drive Arp",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.04,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.04,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.4143,
+    "resonance": 0.3,
+    "drive": 0.0,
+    "envAmount": 0.3,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.256,
+    "sustain": 0.0,
+    "release": 0.228
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.1936,
+    "sustain": 0.0,
+    "release": 0.1936
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.95
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Detune",
+     "amount": 0.3
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Volume",
+     "amount": 0.3
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": true,
+    "rate": "1/16T",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.25,
+    "reverbSize": 0.6,
+    "delay": 0.35,
+    "chorus": 0.15,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 300,
+    "monoBass": 0
+   },
+   "master": 0.7071,
+   "unison": {
+    "voices": 2,
+    "detune": 0.1,
+    "width": 0.8
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Soft Nylon Pluck",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.55
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.03,
+     "shape": 0.0,
+     "level": 0.15
+    },
+    {
+     "wave": "Noise",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.03
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.6043,
+    "resonance": 0.1,
+    "drive": 0.0,
+    "envAmount": 0.35,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3698,
+    "sustain": 0.0,
+    "release": 0.3205
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.228,
+    "sustain": 0.0,
+    "release": 0.256
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.0742,
+    "sustain": 0.0,
+    "release": 0.0742
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 3 Level",
+     "amount": 1.0
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.3,
+    "reverbSize": 0.5,
+    "delay": 0.2,
+    "chorus": 0.15,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 250,
+    "monoBass": 0
+   },
+   "master": 0.6676,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.5,
+    "toCutoff": 0.3
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Deep Bell Pluck",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.55
+    },
+    {
+     "wave": "Sine",
+     "pitch": 19,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.12
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.699,
+    "resonance": 0.05,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.4464,
+    "sustain": 0.0,
+    "release": 0.3698
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.228,
+    "sustain": 0.0,
+    "release": 0.1936
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 1 Shape",
+     "amount": 0.6
+    },
+    {
+     "src": "Velocity",
+     "dst": "Osc 1 Shape",
+     "amount": 0.2
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.35,
+    "reverbSize": 0.6,
+    "delay": 0.25,
+    "chorus": 0.0,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 250,
+    "monoBass": 0
+   },
+   "master": 0.6302,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Muted Key Pluck",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.4
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.5147,
+    "resonance": 0.15,
+    "drive": 0.0,
+    "envAmount": 0.3,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.2454,
+    "sustain": 0.0,
+    "release": 0.228
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.1769,
+    "sustain": 0.0,
+    "release": 0.1769
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.22,
+    "reverbSize": 0.45,
+    "delay": 0.25,
+    "chorus": 0.0,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 250,
+    "monoBass": 0
+   },
+   "master": 0.749,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Wide Chord Pluck",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.07,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.07,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.4798,
+    "resonance": 0.2,
+    "drive": 0.0,
+    "envAmount": 0.45,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0,
+    "decay": 0.3205,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.2454,
+    "sustain": 0.0,
+    "release": 0.256
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.5
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.3,
+    "reverbSize": 0.6,
+    "delay": 0.25,
+    "chorus": 0.2,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 300,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 4,
+    "detune": 0.12,
+    "width": 1.0
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Rhodes Tine Keys",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.65
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.12
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.1
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.7254,
+    "resonance": 0.05,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0308,
+    "decay": 0.5892,
+    "sustain": 0.3,
+    "release": 0.3545
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.2454,
+    "sustain": 0.0,
+    "release": 0.228
+   },
+   "lfo": {
+    "rate": 0.751,
+    "amount": 0.08,
+    "target": "Volume",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 1 Shape",
+     "amount": 0.45
+    },
+    {
+     "src": "Env 3",
+     "dst": "Osc 2 Level",
+     "amount": 0.8
+    },
+    {
+     "src": "Velocity",
+     "dst": "Osc 1 Shape",
+     "amount": 0.25
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.25,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.4,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 200,
+    "monoBass": 0
+   },
+   "master": 0.595,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.6,
+    "toCutoff": 0.3
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Wurli Keys",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.35
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.2,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.6514,
+    "resonance": 0.08,
+    "drive": 0.3,
+    "envAmount": 0.2,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0308,
+    "decay": 0.5251,
+    "sustain": 0.35,
+    "release": 0.3205
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.3,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.7845,
+    "amount": 0.12,
+    "target": "Volume",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.22,
+    "reverbSize": 0.45,
+    "delay": 0.0,
+    "chorus": 0.25,
+    "distortion": 0.12,
+    "mix": 0.5,
+    "lowCut": 200,
+    "monoBass": 0
+   },
+   "master": 0.595,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.6,
+    "toCutoff": 0.35
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Dusty Organ Keys",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.45
+    },
+    {
+     "wave": "Square",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.15
+    },
+    {
+     "wave": "Sine",
+     "pitch": 19,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.2
+    },
+    {
+     "wave": "Noise",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.8,
+     "level": 0.02
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.6805,
+    "resonance": 0.05,
+    "drive": 0.2,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0478,
+    "decay": 0.3698,
+    "sustain": 0.85,
+    "release": 0.228
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.8124,
+    "amount": 0.12,
+    "target": "Volume",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.25,
+    "reverbSize": 0.5,
+    "delay": 0.0,
+    "chorus": 0.35,
+    "distortion": 0.1,
+    "mix": 0.5,
+    "lowCut": 200,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "DH Glass EP Keys",
+   "category": "Deep House",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.55
+    },
+    {
+     "wave": "Sine",
+     "pitch": 24,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.06
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.767,
+    "resonance": 0.05,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0308,
+    "decay": 0.5586,
+    "sustain": 0.3,
+    "release": 0.3698
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.1936,
+    "sustain": 0.0,
+    "release": 0.1936
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 2 Level",
+     "amount": 1.0
+    },
+    {
+     "src": "Env 3",
+     "dst": "Osc 1 Shape",
+     "amount": 0.4
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.32,
+    "reverbSize": 0.6,
+    "delay": 0.15,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 200,
+    "monoBass": 0
+   },
+   "master": 0.595,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.55,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
   }
  ]
 }
