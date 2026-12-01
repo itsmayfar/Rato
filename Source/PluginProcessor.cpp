@@ -499,34 +499,35 @@ void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBu
     work.addFrom (0, 0, sendBuffer, 0, 0, numSamples, fxMix);
     work.addFrom (1, 0, sendBuffer, 1, 0, numSamples, fxMix);
 
-    // ---- mono bass: everything below the crossover is summed to mono (wide sound, solid centred sub) ----
+    // ---- mono bass: Linkwitz-Riley split; the low band is summed to mono, the high band stays stereo ----
+    // (LR4 low + LR4 high sum to a flat all-pass, so the bass level is untouched, only its width)
     if (const float monoHz = p (id::monoBass)->load(); monoHz >= 1.0f)
     {
         const float g = std::tan (juce::MathConstants<float>::pi * juce::jmin (monoHz, 1000.0f) / (float) currentSampleRate);
-        const float k = 1.41421356f;   // Butterworth
+        const float k = 1.41421356f;   // Butterworth stages
         const float a1 = 1.0f / (1.0f + g * (g + k)), a2 = g * a1, a3 = g * a2;
+        auto svf = [&] (float x, float* st, bool high)
+        {
+            const float v3 = x - st[1];
+            const float v1 = a1 * st[0] + a2 * v3;
+            const float v2 = st[1] + a2 * st[0] + a3 * v3;
+            st[0] = 2.0f * v1 - st[0];
+            st[1] = 2.0f * v2 - st[1];
+            return high ? x - k * v1 - v2 : v2;
+        };
+        float* ch[2] = { wl, wr };
         for (int i = 0; i < numSamples; ++i)
         {
-            float low[2];
-            float* ch[2] = { wl, wr };
+            float low[2], high[2];
             for (int c = 0; c < 2; ++c)
             {
-                float x = ch[c][i];
-                for (int stage = 0; stage < 2; ++stage)   // 4th order: steep, so 80-150 Hz is really mono
-                {
-                    auto& st = monoBassState[c][stage];
-                    const float v3 = x - st[1];
-                    const float v1 = a1 * st[0] + a2 * v3;
-                    const float v2 = st[1] + a2 * st[0] + a3 * v3;
-                    st[0] = 2.0f * v1 - st[0];
-                    st[1] = 2.0f * v2 - st[1];
-                    x = v2;
-                }
-                low[c] = x;
+                auto& st = monoBassState[c];
+                low[c]  = svf (svf (ch[c][i], st[0], false), st[1], false);
+                high[c] = svf (svf (ch[c][i], st[2], true),  st[3], true);
             }
             const float monoLow = 0.5f * (low[0] + low[1]);
-            wl[i] += monoLow - low[0];
-            wr[i] += monoLow - low[1];
+            wl[i] = high[0] + monoLow;
+            wr[i] = high[1] + monoLow;
         }
     }
 
