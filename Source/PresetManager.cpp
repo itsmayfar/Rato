@@ -120,7 +120,12 @@ void PresetManager::loadPreset (int index)
     userPresetName.clear();
     source = Source::System;
     currentFile = juce::File();
-    const auto& d = presets.getReference (index).data;
+    applyPresetData (presets.getReference (index).data);
+}
+
+// Sets every parameter from one preset's JSON description.
+void PresetManager::applyPresetData (const juce::var& d)
+{
 
     if (auto* oscs = d["oscillators"].getArray())
     {

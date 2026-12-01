@@ -144,6 +144,117 @@ static int renderVideo (const juce::File& dir, const juce::StringArray& specs, d
     return 0;
 }
 
+// ---- new preset bank previews -------------------------------------------------------------
+// A two-bar loop at 120 BPM in A minor (Am9 - Fmaj9), repeated twice, chosen by the preset name.
+static NoteList bankPhrase (const juce::String& name)
+{
+    NoteList notes;
+    const double bar = 2.0, s16 = 0.125;
+    for (int rep = 0; rep < 2; ++rep)
+    {
+        const double o = rep * 2.0 * bar;
+        if (name.containsIgnoreCase ("Arp"))
+        {
+            for (int n : { 57, 60, 64, 67 }) notes.push_back ({ o, bar * 0.98, n });          // Am7 held: the arp plays it
+            for (int n : { 53, 57, 60, 64 }) notes.push_back ({ o + bar, bar * 0.98, n });    // Fmaj7
+        }
+        else if (name.containsIgnoreCase ("Bass"))
+        {
+            const std::pair<int, int> line[] = { { 0, 33 }, { 3, 33 }, { 6, 45 }, { 8, 33 }, { 11, 36 }, { 14, 40 },
+                                                 { 16, 29 }, { 19, 29 }, { 22, 41 }, { 24, 29 }, { 27, 31 }, { 30, 33 } };
+            for (auto [step, n] : line) notes.push_back ({ o + step * s16, s16 * 1.6, n });
+        }
+        else if (name.containsIgnoreCase ("Lead") || name.containsIgnoreCase ("Whistle") || name.containsIgnoreCase ("Vocal")
+                 || name.containsIgnoreCase ("Flute"))
+        {
+            const std::tuple<double, double, int> line[] = { { 0.0, 0.4, 76 }, { 0.5, 0.2, 74 }, { 0.75, 0.45, 72 }, { 1.25, 0.7, 69 },
+                                                             { 2.0, 0.22, 67 }, { 2.25, 0.22, 69 }, { 2.5, 0.45, 72 }, { 3.0, 0.45, 74 }, { 3.5, 0.4, 72 } };
+            for (auto [t, len, n] : line) notes.push_back ({ o + t, len, n });
+        }
+        else if (name.containsIgnoreCase ("Stab") || name.containsIgnoreCase ("Pluck") || name.containsIgnoreCase ("Organ"))
+        {
+            for (int beat = 0; beat < 8; ++beat)   // off-beat stabs
+                for (int n : beat < 4 ? std::initializer_list<int> { 57, 60, 64, 67, 71 } : std::initializer_list<int> { 53, 57, 60, 64, 67 })
+                    notes.push_back ({ o + beat * 0.5 + 0.25, 0.16, n });
+        }
+        else
+        {
+            for (int n : { 45, 57, 60, 64, 67, 71 }) notes.push_back ({ o, bar * 0.97, n });          // Am9
+            for (int n : { 41, 53, 57, 60, 64, 67 }) notes.push_back ({ o + bar, bar * 0.97, n });    // Fmaj9
+        }
+    }
+    return notes;
+}
+
+// Simple four-on-the-floor kick + off-beat hat, so a sound is judged in a club context.
+static void addGroove (juce::AudioBuffer<float>& out, double sr, double seconds)
+{
+    juce::Random rng (3);
+    for (double beat = 0.0; beat < seconds; beat += 0.5)
+    {
+        const int k0 = (int) (beat * sr);
+        double ph = 0.0;
+        for (int i = 0; i < (int) (0.35 * sr) && k0 + i < out.getNumSamples(); ++i)
+        {
+            const double t = i / sr;
+            const double f = 48.0 + 110.0 * std::exp (-t / 0.035);
+            ph += f / sr;
+            const float v = (float) (0.5 * std::sin (juce::MathConstants<double>::twoPi * ph) * std::exp (-t / 0.16));
+            out.addSample (0, k0 + i, v); out.addSample (1, k0 + i, v);
+        }
+        const int h0 = (int) ((beat + 0.25) * sr);
+        float prev = 0.0f;
+        for (int i = 0; i < (int) (0.04 * sr) && h0 + i < out.getNumSamples(); ++i)
+        {
+            const float w = rng.nextFloat() * 2.0f - 1.0f;
+            const float v = (w - prev) * 0.05f * std::exp (-(float) i / (float) (0.012 * sr));
+            prev = w;
+            out.addSample (0, h0 + i, v); out.addSample (1, h0 + i, v);
+        }
+    }
+}
+
+static int renderBank (const juce::File& json, const juce::File& dir)
+{
+    constexpr double sr = 44100.0;
+    constexpr int block = 256;
+    auto bank = juce::JSON::parse (json);
+    auto* list = bank["presets"].getArray();
+    if (list == nullptr) { std::printf ("no presets in %s\n", json.getFullPathName().toRawUTF8()); return 1; }
+    dir.createDirectory();
+    RatoProcessor proc;
+    int number = 0;
+    for (const auto& preset : *list)
+    {
+        ++number;
+        proc.prepareToPlay (sr, block);
+        proc.presets.applyPresetData (preset);
+        const auto name = preset["name"].toString();
+        const auto notes = bankPhrase (name);
+        const double seconds = 8.0 + 1.5;
+        const int total = (int) (sr * seconds);
+        juce::AudioBuffer<float> out (2, total), buffer (2, block);
+        out.clear();
+        for (int pos = 0; pos < total; pos += block)
+        {
+            const int n = juce::jmin (block, total - pos);
+            juce::MidiBuffer midi;
+            addMidi (midi, notes, sr, pos, n);
+            if (name.containsIgnoreCase ("Rising"))   // demonstrate the rise: Macro 1 from 0 to 100 % over the loop
+                if (auto* macro = proc.apvts.getParameter (rato::id::macro (0)))
+                    macro->setValueNotifyingHost (juce::jlimit (0.0f, 1.0f, (float) pos / (float) (sr * 8.0)));
+            buffer.setSize (2, n, false, false, true);
+            proc.processBlock (buffer, midi);
+            for (int c = 0; c < 2; ++c) out.copyFrom (c, pos, buffer, c, 0, n);
+        }
+        writeWav (out, sr, dir.getChildFile (juce::String (number).paddedLeft ('0', 2) + " " + name + ".wav"));
+        addGroove (out, sr, 8.0);
+        writeWav (out, sr, dir.getChildFile (juce::String (number).paddedLeft ('0', 2) + " " + name + " (with groove).wav"));
+        std::printf ("%02d %s peak %.2f\n", number, name.toRawUTF8(), out.getMagnitude (0, total));
+    }
+    return 0;
+}
+
 // Stress test: every preset, random chords, random parameter moves, odd block sizes.
 // Prints one summary line; exit code 1 if any output sample was not finite or above full scale.
 static int stressTest()
@@ -193,6 +304,10 @@ static int stressTest()
 int main (int argc, char** argv)
 {
     juce::ScopedJuceInitialiser_GUI gui;
+
+    if (argc > 3 && juce::String (argv[1]) == "--bank")
+        return renderBank (juce::File::getCurrentWorkingDirectory().getChildFile (argv[2]),
+                           juce::File::getCurrentWorkingDirectory().getChildFile (argv[3]));
 
     if (argc > 1 && juce::String (argv[1]) == "--stress")
         return stressTest();

@@ -99,6 +99,12 @@ jobs:
           cmake --build build --config Release --target RatoSnapshot -- -quiet 2>&1 | tail -20 > logs/snapshot-build.log
           S=$(find build -name RatoSnapshot -type f -perm -u+x | head -1)
           "$S" --stress 2>&1 | tee logs/stress.log
+          for b in bank/*.json; do
+            n=$(basename "$b" .json)
+            "$S" --bank "$b" "bankwav/$n" 2>&1 | tee "logs/bank-$n.log"
+            mkdir -p "logs/bank/$n"
+            for f in bankwav/$n/*.wav; do afconvert -f m4af -d aac -b 192000 "$f" "logs/bank/$n/$(basename "${f%.wav}").m4a"; done
+          done
           "$S" logs/ui-pluck.png 250
           "$S" logs/ui-emotional.png 0
           "$S" logs/ui-mod.png 63 --mod

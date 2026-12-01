@@ -38,6 +38,7 @@ public:
     juce::String getCurrentCategory() const;
 
     void loadPreset (int index);
+    void applyPresetData (const juce::var& presetJson);   // parameters only (used by tools and loadPreset)
     void next();
     void previous();
     void loadRandom (bool anyCategory);   // another preset from the same category (or from anywhere)

@@ -1,0 +1,139 @@
+"""RATO new preset bank. Presets are written in real units (seconds, Hz) and converted
+to RATO's normalised parameter values. Output: bank/<category>.json"""
+import json, math, sys, os
+
+def env(s):   return round(((max(s, 0.001) - 0.001) / 6.0) ** (1 / 2.5), 4)       # seconds -> 0..1
+def hz(f):    return round(math.log(f / 20.0) / math.log(1000.0), 4)              # cutoff Hz -> 0..1
+def lfo(f):   return round(math.log(f / 0.05) / math.log(400.0), 4)               # LFO Hz -> 0..1
+def glide(s): return round(math.sqrt(s / 0.5), 4)
+def pdec(s):  return round(math.sqrt(max(s - 0.002, 0)), 4)
+def master(db): return round(math.sqrt(10 ** (db / 20) / 2.0), 4)                 # output gain dB -> 0..1
+
+def osc(wave="Sine", pitch=0, fine=0.0, shape=0.0, level=0.0):
+    return {"wave": wave, "pitch": pitch, "fine": fine, "shape": shape, "level": level}
+
+def preset(name, category, oscs, *, mode="LP24", cutoff=2000, reso=0.1, drive=0.0, envamt=0.0, keytrack=0.5, filter_on=True,
+           amp=(0.002, 0.5, 0.8, 0.3), fenv=(0.0, 0.3, 0.0, 0.3), menv=(0.0, 0.4, 0.0, 0.3),
+           lfo1=dict(rate=1.0, amount=0.0, target="Cutoff", shape="Sine", sync="Free"),
+           lfo2=dict(rate=1.0, shape="Sine", sync="Free"), mods=(), macros=(0, 0, 0, 0),
+           uni=(1, 0.1, 0.5), mono=False, glide_s=0.0, pitch_env=(0.0, 0.05),
+           vel=(0.4, 0.2), fx=dict(), gain_db=0.0):
+    oscs = list(oscs) + [osc()] * (4 - len(oscs))
+    f = dict(reverb=0.0, reverbSize=0.5, delay=0.0, chorus=0.0, distortion=0.0, mix=0.5, lowCut=150)
+    f.update(fx)
+    l1 = dict(rate=1.0, amount=0.0, target="Cutoff", shape="Sine", sync="Free"); l1.update(lfo1)
+    l2 = dict(rate=1.0, shape="Sine", sync="Free"); l2.update(lfo2)
+    return {
+        "name": name, "category": category, "oscillators": oscs,
+        "filter": {"mode": mode, "cutoff": hz(cutoff), "resonance": reso, "drive": drive, "envAmount": envamt,
+                   "keytrack": keytrack, "enabled": filter_on},
+        "ampEnvelope": {"attack": env(amp[0]), "decay": env(amp[1]), "sustain": amp[2], "release": env(amp[3])},
+        "env2": {"attack": env(fenv[0]), "decay": env(fenv[1]), "sustain": fenv[2], "release": env(fenv[3])},
+        "env3": {"attack": env(menv[0]), "decay": env(menv[1]), "sustain": menv[2], "release": env(menv[3])},
+        "lfo": {"rate": lfo(l1["rate"]), "amount": l1["amount"], "target": l1["target"], "shape": l1["shape"], "sync": l1["sync"]},
+        "lfo2": {"rate": lfo(l2["rate"]), "shape": l2["shape"], "sync": l2["sync"]},
+        "mod": [{"src": s, "dst": d, "amount": a} for s, d, a in mods],
+        "macros": list(macros),
+        "arp": {"enabled": False, "rate": "1/16", "octaves": 1},
+        "fx": f, "master": master(gain_db),
+        "unison": {"voices": uni[0], "detune": uni[1], "width": uni[2]},
+        "velocity": {"toAmp": vel[0], "toCutoff": vel[1]},
+        "mono": mono, "glide": glide(glide_s),
+        "pitchEnv": {"amount": pitch_env[0], "decay": pdec(pitch_env[1])},
+    }
+
+PUMP = dict(rate=1.0, amount=0.55, target="Volume", shape="Saw", sync="1/4")   # sidechain-style pump on every beat
+
+def deep_house():
+    C = "Deep House"
+    sidechain = dict(rate=1.0, amount=0.6, target="Volume", shape="Saw", sync="1/4")   # ducks on every kick
+    return [
+        # ---------------- BASS: the heart of deep house ----------------
+        # 1. Bouncy deep bass: round sub + short filtered saw "knock" on top
+        preset("DH Bouncy Deep Bass", C,
+               [osc("Sine", 0, level=0.75), osc("Saw", 0, 0.04, level=0.45), osc("Square", 12, shape=0.25, level=0.12)],
+               mode="Ladder", cutoff=180, reso=0.32, drive=0.25, envamt=0.42, keytrack=0.6,
+               amp=(0.001, 0.32, 0.55, 0.08), fenv=(0.0, 0.16, 0.0, 0.1), mono=True, glide_s=0.03,
+               pitch_env=(2.0, 0.02), vel=(0.3, 0.3), fx=dict(distortion=0.12), gain_db=-1.0,
+               mods=[("Macro 1", "Cutoff", 0.45), ("Macro 2", "Drive", 0.6)]),
+        # 2. M1-style organ bass (classic house organ, rounded)
+        preset("DH M1 Organ Bass", C,
+               [osc("Sine", 0, level=0.7), osc("Sine", 12, level=0.45), osc("Sine", 19, level=0.22), osc("Square", -12, shape=0.0, level=0.18)],
+               cutoff=1400, reso=0.08, envamt=0.25, amp=(0.001, 0.28, 0.35, 0.07), fenv=(0.0, 0.12, 0.0, 0.1),
+               mono=True, vel=(0.35, 0.2), fx=dict(chorus=0.12, distortion=0.08), gain_db=-2.0,
+               mods=[("Macro 1", "Cutoff", 0.4)]),
+        # 3. Rubber pump bass: square + sub, ducks with the kick like a sidechained bass
+        preset("DH Rubber Pump Bass", C,
+               [osc("Square", 0, shape=0.35, level=0.5), osc("Sine", 0, level=0.7), osc("Saw", 12, 0.05, level=0.08)],
+               mode="Ladder", cutoff=260, reso=0.4, drive=0.3, envamt=0.35, keytrack=0.5,
+               amp=(0.001, 0.4, 0.7, 0.1), fenv=(0.0, 0.2, 0.15, 0.1), lfo1=sidechain, mono=True, glide_s=0.02,
+               vel=(0.3, 0.25), fx=dict(distortion=0.1), gain_db=-1.0,
+               mods=[("Macro 1", "Cutoff", 0.45), ("Macro 2", "Resonance", 0.4)]),
+        # 4. Deep reese: two detuned saws through a dark ladder, slow movement, sub underneath
+        preset("DH Deep Reese Bass", C,
+               [osc("Saw", 0, -0.12, level=0.45), osc("Saw", 0, 0.12, level=0.45), osc("Sine", 0, level=0.6)],
+               mode="Ladder", cutoff=240, reso=0.28, drive=0.35, envamt=0.15,
+               amp=(0.002, 0.6, 0.85, 0.12), fenv=(0.0, 0.4, 0.3, 0.2), lfo2=dict(rate=0.3, shape="Triangle"),
+               mods=[("LFO 2", "Cutoff", 0.12), ("Macro 1", "Cutoff", 0.4)], mono=True, glide_s=0.04,
+               uni=(1, 0.1, 0.3), fx=dict(distortion=0.15, chorus=0.1), gain_db=-2.0),
+        # 5. Garage knock bass: FM sine with a pitch drop - short, punchy, very "bouncy"
+        preset("DH Knock FM Bass", C,
+               [osc("Sine", 0, shape=0.0, level=0.8), osc("Sine", 12, shape=0.0, level=0.15)],
+               filter_on=False, amp=(0.001, 0.25, 0.35, 0.06), menv=(0.0, 0.09, 0.0, 0.05),
+               mods=[("Env 3", "Osc 1 Shape", 0.7), ("Velocity", "Osc 1 Shape", 0.2), ("Macro 1", "Osc 1 Shape", 0.5)],
+               pitch_env=(7.0, 0.025), mono=True, vel=(0.3, 0.0), fx=dict(distortion=0.18), gain_db=-1.0),
+
+        # ---------------- PLUCK ----------------
+        # 6. Deep plucked chord stab: warm, short, with reverb + delay space
+        preset("DH Velvet Chord Stab", C,
+               [osc("Saw", 0, -0.06, level=0.5), osc("Saw", 0, 0.07, level=0.5), osc("Square", -12, shape=0.3, level=0.22)],
+               cutoff=420, reso=0.22, envamt=0.38, keytrack=0.4, amp=(0.001, 0.42, 0.0, 0.35),
+               fenv=(0.0, 0.22, 0.0, 0.25), uni=(3, 0.12, 0.7), vel=(0.4, 0.35),
+               fx=dict(reverb=0.3, reverbSize=0.55, delay=0.22, chorus=0.25, mix=0.5, lowCut=250), gain_db=-3.0,
+               mods=[("Macro 1", "Cutoff", 0.5), ("Macro 2", "Resonance", 0.4)]),
+        # 7. Glass pluck: bell-like FM attack over a soft body
+        preset("DH Glass Pluck", C,
+               [osc("Sine", 0, shape=0.0, level=0.55), osc("Triangle", 12, level=0.25), osc("Sine", 24, level=0.06)],
+               cutoff=3000, reso=0.1, envamt=0.3, amp=(0.001, 0.5, 0.0, 0.4), fenv=(0.0, 0.25, 0.0, 0.3),
+               menv=(0.0, 0.12, 0.0, 0.1), mods=[("Env 3", "Osc 1 Shape", 0.55), ("Velocity", "Osc 1 Shape", 0.25)],
+               vel=(0.5, 0.3), fx=dict(reverb=0.32, reverbSize=0.55, delay=0.25, chorus=0.15, mix=0.5, lowCut=300), gain_db=-3.0),
+
+        # ---------------- RISING ARPS (turn Macro 1 up - or automate it - to open them) ----------------
+        # 8. Rising saw arp: starts dark and thin, Macro 1 opens filter, resonance and space
+        dict(preset("DH Rising Arp", C,
+               [osc("Saw", 0, -0.05, level=0.5), osc("Saw", 12, 0.05, level=0.25), osc("Square", -12, shape=0.3, level=0.2)],
+               cutoff=300, reso=0.3, envamt=0.35, amp=(0.001, 0.22, 0.0, 0.18), fenv=(0.0, 0.12, 0.0, 0.1),
+               uni=(2, 0.1, 0.7), fx=dict(reverb=0.25, reverbSize=0.55, delay=0.25, chorus=0.1, mix=0.5, lowCut=250), gain_db=-4.0,
+               mods=[("Macro 1", "Cutoff", 0.75), ("Macro 1", "Resonance", 0.3), ("Macro 1", "Detune", 0.25)]),
+             arp={"enabled": True, "rate": "1/16", "octaves": 2}),
+        # 9. Rising glass arp: soft sine/triangle arp that blooms with Macro 1
+        dict(preset("DH Rising Glass Arp", C,
+               [osc("Triangle", 0, level=0.5), osc("Sine", 12, shape=0.2, level=0.3), osc("Sine", 19, level=0.08)],
+               cutoff=600, reso=0.15, envamt=0.3, amp=(0.001, 0.3, 0.0, 0.25), fenv=(0.0, 0.15, 0.0, 0.1),
+               fx=dict(reverb=0.3, reverbSize=0.6, delay=0.3, mix=0.5, lowCut=300), gain_db=-4.0,
+               mods=[("Macro 1", "Cutoff", 0.7), ("Macro 1", "Osc 2 Shape", 0.5)]),
+             arp={"enabled": True, "rate": "1/16", "octaves": 2}),
+
+        # ---------------- INTERESTING ----------------
+        # 10. Vocal chop lead through the formant filter: the "oh-ah" voice of melodic deep house
+        preset("DH Vocal Chop Lead", C,
+               [osc("Saw", 0, level=0.6), osc("Square", 0, 0.08, shape=0.2, level=0.35), osc("Noise", 0, shape=0.6, level=0.04)],
+               mode="Formant", cutoff=520, reso=0.55, envamt=0.32, amp=(0.005, 0.3, 0.75, 0.18), fenv=(0.03, 0.35, 0.45, 0.3),
+               lfo1=dict(rate=5.2, amount=0.05, target="Pitch"), mono=True, glide_s=0.05,
+               fx=dict(reverb=0.3, reverbSize=0.55, delay=0.25, chorus=0.15, mix=0.5, lowCut=250), gain_db=-2.0,
+               mods=[("Macro 1", "Cutoff", 0.5)]),
+        # 11. Warm electric piano chords with chorus (the "interesting" piano; the grand piano comes with the piano engine)
+        preset("DH Warm Rhodes Keys", C,
+               [osc("Sine", 0, shape=0.38, level=0.65), osc("Triangle", 12, level=0.18), osc("Saw", 0, 0.05, level=0.1)],
+               cutoff=2600, reso=0.05, envamt=0.18, amp=(0.003, 1.4, 0.35, 0.45), fenv=(0.0, 0.6, 0.2, 0.4),
+               menv=(0.0, 0.25, 0.0, 0.2), mods=[("Env 3", "Osc 1 Shape", 0.35), ("Velocity", "Osc 1 Shape", 0.2)],
+               vel=(0.55, 0.3), fx=dict(reverb=0.28, reverbSize=0.5, chorus=0.45, mix=0.5, lowCut=200), gain_db=-4.0),
+    ]
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    for name, fn in (("deep_house", deep_house),):
+        bank = {"plugin": "RATO", "bank": name, "presets": fn()}
+        with open(os.path.join(here, name + ".json"), "w") as fp:
+            json.dump(bank, fp, indent=1)
+        print(name, len(bank["presets"]))
