@@ -13,7 +13,7 @@ env:
 
 jobs:
   macos:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 75
     env:
       # Developer ID signing + notarisation run only when these secrets exist (see SIGNING.md)
