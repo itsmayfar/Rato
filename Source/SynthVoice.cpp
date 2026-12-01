@@ -41,6 +41,7 @@ void PianoString::strike (float freqHz, float midiNote, float velocity, float ha
 {
     fs = sampleRate;
     f0 = freqHz;
+    rng.setSeed ((juce::int64) (midiNote * 7919.0f) ^ juce::Time::getHighResolutionTicks());   // each key gets its own hammer noise
     stiffness = juce::jlimit (0.00005f, 0.004f, 0.00012f * std::pow (2.0f, (midiNote - 36.0f) / 14.0f));
     const float t60 = juce::jlimit (1.5f, 25.0f, 22.0f * std::pow (2.0f, -(midiNote - 33.0f) / 24.0f));   // ~10 s around middle C
     const float rolloff = juce::jlimit (0.6f, 2.4f, 2.2f - 1.2f * velocity - 0.6f * hardness);

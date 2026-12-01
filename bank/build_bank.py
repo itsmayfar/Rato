@@ -354,7 +354,7 @@ def deep_house():
         preset("DH Muted Key Pluck", C,
                [osc("Square", 0, shape=0.1, level=0.4), osc("Sine", 0, level=0.4)],
                cutoff=700, reso=0.15, envamt=0.3, amp=(0.001, 0.18, 0.0, 0.15), fenv=(0.0, 0.08, 0.0, 0.08),
-               fx=dict(reverb=0.22, reverbSize=0.45, delay=0.25, mix=0.5, lowCut=250), gain_db=1.3),
+               fx=dict(reverb=0.22, reverbSize=0.45, delay=0.25, mix=0.5, lowCut=250), gain_db=-0.7),
         preset("DH Wide Chord Pluck", C,
                [osc("Saw", 0, -0.07, level=0.4), osc("Saw", 0, 0.07, level=0.4), osc("Triangle", 12, level=0.12)],
                cutoff=550, reso=0.2, envamt=0.45, amp=(0.001, 0.35, 0.0, 0.3), fenv=(0.0, 0.18, 0.0, 0.2),
