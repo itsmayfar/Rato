@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: "1.6.0"
+  VERSION: "1.6.1"
 
 jobs:
   macos:
@@ -98,22 +98,11 @@ jobs:
         run: |
           cmake --build build --config Release --target RatoSnapshot -- -quiet 2>&1 | tail -20 > logs/snapshot-build.log
           S=$(find build -name RatoSnapshot -type f -perm -u+x | head -1)
+          "$S" --stress 2>&1 | tee logs/stress.log
           "$S" logs/ui-pluck.png 250
           "$S" logs/ui-emotional.png 0
           "$S" logs/ui-mod.png 63 --mod
           "$S" logs/ui-browser.png 61 --browser
-
-      - name: Render demo video
-        continue-on-error: true
-        run: |
-          S=$(find build -name RatoSnapshot -type f -perm -u+x | head -1)
-          "$S" --video video 0 60b 250 170 240 63m 420 523
-          ls video | wc -l
-          brew install ffmpeg > /dev/null 2>&1 || true
-          mkdir -p logs/video
-          ffmpeg -y -loglevel error -framerate 24 -i video/frame_%05d.jpg -i video/audio.wav \
-                 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -shortest logs/video/rato-demo-raw.mp4
-          ls -la logs/video
 
       - name: Build installer
         run: |

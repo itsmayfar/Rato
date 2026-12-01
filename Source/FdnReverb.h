@@ -74,13 +74,15 @@ public:
             {
                 auto& line = lines[(size_t) i];
                 line.modPhase += line.modRate; if (line.modPhase >= 1.0f) line.modPhase -= 1.0f;
-                const float d = line.delay + line.modDepth * std::sin (juce::MathConstants<float>::twoPi * line.modPhase);
-                float pos = (float) line.write - d;
-                const float size = (float) line.buffer.size();
-                if (pos < 0.0f) pos += size;
-                const int i0 = (int) pos;
-                const int i1 = (i0 + 1) % (int) line.buffer.size();
-                const float frac = pos - (float) i0;
+                // Read position in whole samples + fraction, wrapped with integers only, so a read can
+                // never land outside the buffer (float rounding of "position + size" used to do that).
+                const int size = (int) line.buffer.size();
+                const float d = juce::jlimit (1.0f, (float) (size - 2),
+                                              line.delay + line.modDepth * std::sin (juce::MathConstants<float>::twoPi * line.modPhase));
+                const int di = (int) d;
+                const float frac = d - (float) di;
+                int i0 = line.write - di;  if (i0 < 0) i0 += size;   // delay di
+                int i1 = i0 - 1;           if (i1 < 0) i1 += size;   // delay di + 1
                 const float s = line.buffer[(size_t) i0] + frac * (line.buffer[(size_t) i1] - line.buffer[(size_t) i0]);
                 line.lp = s + line.lpCoef * (line.lp - s);       // damping
                 y[i] = line.lp * line.gain;

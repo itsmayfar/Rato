@@ -144,9 +144,58 @@ static int renderVideo (const juce::File& dir, const juce::StringArray& specs, d
     return 0;
 }
 
+// Stress test: every preset, random chords, random parameter moves, odd block sizes.
+// Prints one summary line; exit code 1 if any output sample was not finite or above full scale.
+static int stressTest()
+{
+    RatoProcessor proc;
+    proc.presets.setDemoMode (false);
+    juce::Random rng (42);
+    long badSamples = 0;
+    float peak = 0.0f;
+    double worstBlockMs = 0.0;
+    auto& params = proc.getParameters();
+    for (double sr : { 44100.0, 48000.0 })
+    {
+        proc.prepareToPlay (sr, 512);
+        for (int index = 0; index < proc.presets.getNumPresets(); ++index)
+        {
+            proc.presets.loadPreset (index);
+            for (int block = 0; block < 200; ++block)
+            {
+                const int n = 1 + rng.nextInt (512);
+                juce::AudioBuffer<float> buffer (2, n);
+                juce::MidiBuffer midi;
+                if (rng.nextInt (8) == 0) midi.addEvent (juce::MidiMessage::noteOn (1, 24 + rng.nextInt (84), rng.nextFloat()), rng.nextInt (n));
+                if (rng.nextInt (10) == 0) midi.addEvent (juce::MidiMessage::noteOff (1, 24 + rng.nextInt (84)), rng.nextInt (n));
+                if (rng.nextInt (50) == 0) midi.addEvent (juce::MidiMessage::controllerEvent (1, 1, rng.nextInt (128)), 0);
+                if (rng.nextInt (60) == 0) midi.addEvent (juce::MidiMessage::pitchWheel (1, rng.nextInt (16384)), 0);
+                if (index % 5 == 0 && rng.nextInt (6) == 0)
+                    params[rng.nextInt (params.size())]->setValueNotifyingHost (rng.nextFloat());
+                const auto t0 = juce::Time::getMillisecondCounterHiRes();
+                proc.processBlock (buffer, midi);
+                worstBlockMs = juce::jmax (worstBlockMs, (juce::Time::getMillisecondCounterHiRes() - t0) / (n / sr * 1000.0));
+                for (int c = 0; c < 2; ++c)
+                    for (int i = 0; i < n; ++i)
+                    {
+                        const float x = buffer.getSample (c, i);
+                        if (! std::isfinite (x) || std::abs (x) > 1.0f) ++badSamples;
+                        else peak = juce::jmax (peak, std::abs (x));
+                    }
+            }
+        }
+    }
+    std::printf ("STRESS presets=%d bad_samples=%ld peak=%.3f worst_block_cpu=%.1f%%\n",
+                 proc.presets.getNumPresets(), badSamples, peak, worstBlockMs * 100.0);
+    return badSamples == 0 ? 0 : 1;
+}
+
 int main (int argc, char** argv)
 {
     juce::ScopedJuceInitialiser_GUI gui;
+
+    if (argc > 1 && juce::String (argv[1]) == "--stress")
+        return stressTest();
 
     if (argc > 2 && juce::String (argv[1]) == "--audio")
     {

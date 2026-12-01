@@ -67,6 +67,7 @@ void RatoProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
     chorus.setCentreDelay (8.0f);
     chorus.setFeedback (0.0f);
     reverb.prepare (sampleRate);
+    prepared = true;
     reverbLowCut.prepare (spec);
     reverbLowCut.setType (juce::dsp::StateVariableTPTFilterType::highpass);
 
@@ -349,11 +350,25 @@ void RatoProcessor::runArp (juce::MidiBuffer& midi, int numSamples, double bpm)
 
 // ------------------------------------------------------------------ audio
 
+void RatoProcessor::resetDsp()
+{
+    for (auto& v : voices) v.kill();
+    sustained.fill (false);
+    monoStack.clearQuick();
+    reverb.reset();
+    reverbLowCut.reset();
+    chorus.reset();
+    delayBuffer.clear();
+    delayWritePos = 0;
+}
+
 void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     juce::ScopedNoDenormals noDenormals;
     const int numSamples = buffer.getNumSamples();
     buffer.clear();
+    if (! prepared || buffer.getNumChannels() == 0)
+        return;   // a host called us before prepareToPlay
 
     keyboardState.processNextMidiBuffer (midi, 0, numSamples, true);
 
@@ -492,6 +507,24 @@ void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBu
         const float r = softClip (wr[i] * g);
         if (right != nullptr) { left[i] = l; right[i] = r; }
         else                  { left[i] = 0.5f * (l + r); }
+    }
+
+    // ---- safety net: never let a broken value reach the speakers ----
+    // If anything produced NaN/inf, silence this block and reset every sound generator and effect,
+    // so a glitch can never turn into a stuck full-scale noise.
+    {
+        bool broken = false;
+        for (int c = 0; c < buffer.getNumChannels() && ! broken; ++c)
+        {
+            const float* d = buffer.getReadPointer (c);
+            for (int i = 0; i < numSamples; ++i)
+                if (! std::isfinite (d[i])) { broken = true; break; }
+        }
+        if (broken)
+        {
+            buffer.clear();
+            resetDsp();
+        }
     }
 
     // ---- feed the spectrum display (drops samples if the GUI is not reading) ----

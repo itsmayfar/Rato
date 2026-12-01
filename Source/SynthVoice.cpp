@@ -91,6 +91,9 @@ void Voice::kill()
     modEnv.reset();
     lastEnv2 = lastEnv3 = 0.0f;
     for (auto& s : svf) for (auto& st : s) st.reset();
+    for (auto& s : formant) for (auto& st : s) st.reset();
+    for (auto& s : ladder) for (auto& st : s) st = 0.0f;
+    ladderOut[0] = ladderOut[1] = 0.0f;
 }
 
 // One LFO step per render block. Tempo-synced LFOs follow the host's beat position while

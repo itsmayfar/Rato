@@ -63,6 +63,8 @@ private:
 
     // ---- voices ----
     void handleMidi (const juce::MidiMessage& m);
+    void resetDsp();
+    bool prepared = false;
     void startNote (int note, float velocity);
     void stopNote (int note);
     void renderVoices (float* left, float* right, int numSamples, int blockOffset);
