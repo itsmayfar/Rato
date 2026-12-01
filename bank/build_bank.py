@@ -128,6 +128,62 @@ def deep_house():
                cutoff=2600, reso=0.05, envamt=0.18, amp=(0.003, 1.4, 0.35, 0.45), fenv=(0.0, 0.6, 0.2, 0.4),
                menv=(0.0, 0.25, 0.0, 0.2), mods=[("Env 3", "Osc 1 Shape", 0.35), ("Velocity", "Osc 1 Shape", 0.2)],
                vel=(0.55, 0.3), fx=dict(reverb=0.28, reverbSize=0.5, chorus=0.45, mix=0.5, lowCut=200), gain_db=-6.0),
+
+        # ================= batch 2: more bass styles + plucks =================
+        # 12. Acid-touched deep bass: resonant ladder with a squelchy envelope (303 flavour, kept deep)
+        preset("DH Acid Deep Bass", C,
+               [osc("Saw", 0, level=0.6), osc("Sine", 0, level=0.55)],
+               mode="Ladder", cutoff=300, reso=0.62, drive=0.4, envamt=0.5, keytrack=0.4,
+               amp=(0.001, 0.3, 0.6, 0.08), fenv=(0.0, 0.18, 0.05, 0.1), mono=True, glide_s=0.06,
+               vel=(0.3, 0.5), fx=dict(distortion=0.15, delay=0.08, mix=0.4), gain_db=1.0,
+               mods=[("Macro 1", "Cutoff", 0.45), ("Macro 2", "Resonance", 0.35)]),
+        # 13. Octave-jump bass: every note gets a short octave-up blip on top of the sub (very bouncy)
+        preset("DH Octave Jump Bass", C,
+               [osc("Sine", 0, level=0.7), osc("Square", 12, shape=0.3, level=0.3), osc("Saw", 0, 0.03, level=0.25)],
+               cutoff=650, reso=0.2, drive=0.25, envamt=0.35, amp=(0.001, 0.3, 0.5, 0.07), fenv=(0.0, 0.1, 0.0, 0.08),
+               menv=(0.0, 0.08, 0.0, 0.05), mods=[("Env 3", "Osc 2 Level", 0.9), ("Macro 1", "Cutoff", 0.4)],
+               mono=True, vel=(0.3, 0.3), fx=dict(distortion=0.1), gain_db=1.0),
+        # 14. Analog round bass: one fat square + sub through a 4-pole, like a classic mono synth
+        preset("DH Analog Round Bass", C,
+               [osc("Square", 0, shape=0.15, level=0.55), osc("Sine", -12, level=0.25), osc("Sine", 0, level=0.4)],
+               mode="Ladder", cutoff=380, reso=0.18, drive=0.45, envamt=0.3, amp=(0.001, 0.5, 0.8, 0.09), fenv=(0.0, 0.25, 0.2, 0.1),
+               mono=True, glide_s=0.03, vel=(0.25, 0.25), fx=dict(distortion=0.12), gain_db=0.0,
+               mods=[("Macro 1", "Cutoff", 0.45)]),
+        # 15. Groove wobble bass: the filter moves in 1/8 notes on its own
+        preset("DH Groove Wobble Bass", C,
+               [osc("Saw", 0, -0.05, level=0.5), osc("Saw", 0, 0.05, level=0.4), osc("Sine", 0, level=0.6)],
+               mode="Ladder", cutoff=280, reso=0.35, drive=0.35, envamt=0.2, amp=(0.001, 0.5, 0.8, 0.1), fenv=(0.0, 0.2, 0.2, 0.1),
+               lfo1=dict(rate=1.0, amount=0.35, target="Cutoff", shape="Triangle", sync="1/8"), mono=True,
+               vel=(0.3, 0.2), fx=dict(distortion=0.15), gain_db=0.0, mods=[("Macro 1", "Cutoff", 0.4)]),
+        # 16. Soft sub pluck: the "radio deep house" bass - short, warm, round, sits under vocals
+        preset("DH Soft Sub Pluck Bass", C,
+               [osc("Triangle", 0, level=0.6), osc("Sine", 0, level=0.6), osc("Sine", 12, level=0.12)],
+               cutoff=900, reso=0.1, envamt=0.25, amp=(0.001, 0.26, 0.2, 0.08), fenv=(0.0, 0.1, 0.0, 0.08),
+               mono=True, vel=(0.35, 0.2), fx=dict(chorus=0.05), gain_db=1.0),
+        # 17. Dirty garage bass: driven saw/square with a growl, still deep
+        preset("DH Dirty Garage Bass", C,
+               [osc("Saw", 0, level=0.5), osc("Square", 0, 0.1, shape=0.4, level=0.35), osc("Sine", 0, level=0.55)],
+               mode="Ladder", cutoff=450, reso=0.3, drive=0.7, envamt=0.35, amp=(0.001, 0.35, 0.6, 0.08), fenv=(0.0, 0.15, 0.1, 0.08),
+               mono=True, glide_s=0.02, vel=(0.3, 0.3), fx=dict(distortion=0.35), gain_db=-2.0,
+               mods=[("Macro 1", "Cutoff", 0.4), ("Macro 2", "Drive", 0.4)]),
+        # 18. Deep marimba pluck: wooden, round, melodic
+        preset("DH Deep Marimba Pluck", C,
+               [osc("Sine", 0, shape=0.0, level=0.6), osc("Sine", 24, level=0.1), osc("Triangle", 12, level=0.15)],
+               cutoff=2400, reso=0.05, envamt=0.2, amp=(0.001, 0.35, 0.0, 0.3), fenv=(0.0, 0.2, 0.0, 0.2),
+               menv=(0.0, 0.05, 0.0, 0.05), mods=[("Env 3", "Osc 1 Shape", 0.5), ("Velocity", "Osc 1 Shape", 0.2)],
+               vel=(0.5, 0.2), fx=dict(reverb=0.28, reverbSize=0.5, delay=0.22, mix=0.5, lowCut=250), gain_db=-2.0),
+        # 19. Supersaw house pluck: big, wide, bright - the festival side of deep house
+        preset("DH Wide Saw Pluck", C,
+               [osc("Supersaw", 0, shape=0.25, level=0.45), osc("Saw", -12, 0.04, level=0.25)],
+               cutoff=800, reso=0.2, envamt=0.45, amp=(0.001, 0.3, 0.0, 0.3), fenv=(0.0, 0.18, 0.0, 0.2),
+               vel=(0.4, 0.35), fx=dict(reverb=0.3, reverbSize=0.6, delay=0.25, chorus=0.15, mix=0.5, lowCut=300), gain_db=-5.0,
+               mods=[("Macro 1", "Cutoff", 0.5)]),
+        # 20. Kalimba key pluck: bright FM tine, very musical for melodies
+        preset("DH Kalimba Key Pluck", C,
+               [osc("Sine", 0, shape=0.0, level=0.55), osc("Sine", 12, shape=0.3, level=0.2), osc("Noise", 0, shape=0.3, level=0.03)],
+               filter_on=False, amp=(0.001, 0.5, 0.0, 0.35), menv=(0.0, 0.06, 0.0, 0.05),
+               mods=[("Env 3", "Osc 1 Shape", 0.7), ("Env 3", "Osc 3 Level", 1.0), ("Velocity", "Osc 1 Shape", 0.25)],
+               vel=(0.5, 0.0), fx=dict(reverb=0.3, reverbSize=0.5, delay=0.25, mix=0.5, lowCut=300), gain_db=-3.0),
     ]
 
 if __name__ == "__main__":
