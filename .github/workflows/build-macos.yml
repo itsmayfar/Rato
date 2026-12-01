@@ -1,4 +1,4 @@
-name: Build RATO (macOS + Windows)
+name: Build RATO for macOS
 
 on:
   push:
@@ -164,64 +164,8 @@ jobs:
             logs
             dist
 
-  windows:
-    runs-on: windows-latest
-    timeout-minutes: 75
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download fonts (SIL Open Font License)
-        run: |
-          curl -sSfL -o Resources/KaushanScript-Regular.ttf "https://github.com/google/fonts/raw/main/ofl/kaushanscript/KaushanScript-Regular.ttf"
-          curl -sSfL -o Resources/LexendExa.ttf "https://github.com/google/fonts/raw/main/ofl/lexendexa/LexendExa%5Bwght%5D.ttf"
-
-      - name: Configure (x64)
-        run: |
-          mkdir -p logs-windows
-          cmake -B build -G "Visual Studio 17 2022" -A x64 2>&1 | tee logs-windows/configure.log
-
-      - name: Build VST3 and Standalone
-        run: |
-          set -o pipefail
-          cmake --build build --config Release --parallel 4 --target RATO_VST3 RATO_Standalone -- /m /v:minimal 2>&1 | tee logs-windows/build.log
-
-      - name: Validate VST3 (pluginval, strictness 5)
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          curl -sSfL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip
-          unzip -q pluginval.zip
-          ./pluginval.exe --strictness-level 5 --validate-in-process --timeout-ms 300000 \
-            --output-dir logs-windows build/RATO_artefacts/Release/VST3/RATO.vst3 2>&1 | tee logs-windows/pluginval.log
-
-      - name: Build installer (Inno Setup)
-        run: |
-          ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
-          if [ ! -f "$ISCC" ]; then choco install innosetup -y --no-progress > /dev/null; fi
-          A=$(cygpath -w "$PWD/build/RATO_artefacts/Release")
-          "$ISCC" //Q "//DMyVersion=$VERSION" "//DArtefacts=$A" packaging/windows/RATO.iss 2>&1 | tee logs-windows/installer.log
-          mkdir -p "RATO-$VERSION-Windows" dist-windows
-          cp "dist/RATO-$VERSION-Windows-Setup.exe" "RATO-$VERSION-Windows/RATO-Setup.exe"
-          cp packaging/windows/INSTALL-Windows.txt "RATO-$VERSION-Windows/INSTALL.txt"
-          7z a -tzip "dist-windows/RATO-$VERSION-Windows-Installer.zip" "RATO-$VERSION-Windows" > /dev/null
-          mkdir -p plugins && cp -R build/RATO_artefacts/Release/VST3/RATO.vst3 plugins/
-          7z a -tzip "dist-windows/RATO-$VERSION-Windows-VST3-only.zip" plugins > /dev/null
-          ls -la dist-windows | tee logs-windows/dist.log
-
-      - name: Upload
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows
-          path: |
-            logs-windows
-            dist-windows
-
   publish:
-    needs: [macos, windows]
+    needs: [macos]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -233,10 +177,7 @@ jobs:
           mkdir -p out/logs out/dist
           cp -R art/macos/logs/. out/logs/ 2>/dev/null || true
           cp -R art/macos/dist/. out/dist/ 2>/dev/null || true
-          mkdir -p out/logs/windows
-          cp -R art/windows/logs-windows/. out/logs/windows/ 2>/dev/null || true
-          cp -R art/windows/dist-windows/. out/dist/ 2>/dev/null || true
-          echo "${{ github.sha }} macos=${{ needs.macos.result }} windows=${{ needs.windows.result }}" > out/STATUS.txt
+          echo "${{ github.sha }} macos=${{ needs.macos.result }}" > out/STATUS.txt
           cd out
           git init -q
           git checkout -q -b builds
