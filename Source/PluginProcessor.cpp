@@ -360,7 +360,7 @@ void RatoProcessor::resetDsp()
     chorus.reset();
     delayBuffer.clear();
     delayWritePos = 0;
-    for (auto& st : monoBassState) st[0] = st[1] = 0.0f;
+    for (auto& ch : monoBassState) for (auto& st : ch) st[0] = st[1] = 0.0f;
 }
 
 void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
@@ -511,13 +511,18 @@ void RatoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBu
             float* ch[2] = { wl, wr };
             for (int c = 0; c < 2; ++c)
             {
-                auto& st = monoBassState[c];
-                const float v3 = ch[c][i] - st[1];
-                const float v1 = a1 * st[0] + a2 * v3;
-                const float v2 = st[1] + a2 * st[0] + a3 * v3;
-                st[0] = 2.0f * v1 - st[0];
-                st[1] = 2.0f * v2 - st[1];
-                low[c] = v2;
+                float x = ch[c][i];
+                for (int stage = 0; stage < 2; ++stage)   // 4th order: steep, so 80-150 Hz is really mono
+                {
+                    auto& st = monoBassState[c][stage];
+                    const float v3 = x - st[1];
+                    const float v1 = a1 * st[0] + a2 * v3;
+                    const float v2 = st[1] + a2 * st[0] + a3 * v3;
+                    st[0] = 2.0f * v1 - st[0];
+                    st[1] = 2.0f * v2 - st[1];
+                    x = v2;
+                }
+                low[c] = x;
             }
             const float monoLow = 0.5f * (low[0] + low[1]);
             wl[i] += monoLow - low[0];
