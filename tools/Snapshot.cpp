@@ -153,7 +153,14 @@ static NoteList bankPhrase (const juce::String& name)
     for (int rep = 0; rep < 2; ++rep)
     {
         const double o = rep * 2.0 * bar;
-        if (name.containsIgnoreCase ("Arp"))
+        if (name.startsWith ("EMO") && name.containsIgnoreCase ("Pluck"))
+        {
+            // emotional plucks: a gentle broken-chord melody in eighths
+            const int am[] = { 57, 64, 69, 71, 72, 71, 69, 64 }, fm[] = { 53, 60, 65, 67, 69, 67, 65, 60 };
+            for (int k = 0; k < 8; ++k) notes.push_back ({ o + k * 0.25, 0.3, am[k] });
+            for (int k = 0; k < 8; ++k) notes.push_back ({ o + bar + k * 0.25, 0.3, fm[k] });
+        }
+        else if (name.containsIgnoreCase ("Arp"))
         {
             for (int n : { 57, 60, 64, 67 }) notes.push_back ({ o, bar * 0.98, n });          // Am7 held: the arp plays it
             for (int n : { 53, 57, 60, 64 }) notes.push_back ({ o + bar, bar * 0.98, n });    // Fmaj7

@@ -3,58 +3,58 @@
  "bank": "emotional",
  "presets": [
   {
-   "name": "EMO Rolling Melodic Bass",
+   "name": "EMO First Love Pad",
    "category": "Emotional",
    "oscillators": [
     {
      "wave": "Saw",
      "pitch": 0,
-     "fine": -0.04,
+     "fine": -0.07,
      "shape": 0.0,
-     "level": 0.578
+     "level": 0.32
     },
     {
      "wave": "Saw",
      "pitch": 0,
-     "fine": 0.04,
+     "fine": 0.07,
      "shape": 0.0,
-     "level": 0.506
+     "level": 0.32
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.14
     },
     {
      "wave": "Sine",
-     "pitch": 0,
+     "pitch": -12,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 1.0
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
+     "level": 0.12
     }
    ],
    "filter": {
-    "mode": "Ladder",
-    "cutoff": 0.4263,
-    "resonance": 0.25,
-    "drive": 0.3,
-    "envAmount": 0.35,
+    "mode": "LP24",
+    "cutoff": 0.5589,
+    "resonance": 0.08,
+    "drive": 0.0,
+    "envAmount": 0.08,
     "keytrack": 0.5,
     "enabled": true
    },
    "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.28,
-    "sustain": 0.4,
-    "release": 0.1769
+    "attack": 0.468,
+    "decay": 0.4882,
+    "sustain": 0.92,
+    "release": 0.6693
    },
    "env2": {
-    "attack": 0.0,
-    "decay": 0.2084,
-    "sustain": 0.05,
-    "release": 0.1769
+    "attack": 0.5251,
+    "decay": 0.4882,
+    "sustain": 0.85,
+    "release": 0.5742
    },
    "env3": {
     "attack": 0.0,
@@ -64,17 +64,22 @@
    },
    "lfo": {
     "rate": 0.5,
-    "amount": 0.45,
-    "target": "Volume",
-    "shape": "Saw",
-    "sync": "1/4"
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
    },
    "lfo2": {
-    "rate": 0.5,
+    "rate": 0.0981,
     "shape": "Sine",
     "sync": "Free"
    },
    "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Cutoff",
+     "amount": 0.12
+    },
     {
      "src": "Macro 1",
      "dst": "Cutoff",
@@ -93,26 +98,26 @@
     "octaves": 1
    },
    "fx": {
-    "reverb": 0.0,
-    "reverbSize": 0.5,
-    "delay": 0.0,
-    "chorus": 0.0,
-    "distortion": 0.1,
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.22,
+    "chorus": 0.35,
+    "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 150,
-    "monoBass": 120
+    "lowCut": 280,
+    "monoBass": 0
    },
-   "master": 0.9988,
+   "master": 0.5006,
    "unison": {
-    "voices": 3,
-    "detune": 0.1,
-    "width": 0.9
+    "voices": 4,
+    "detune": 0.12,
+    "width": 0.95
    },
    "velocity": {
-    "toAmp": 0.3,
-    "toCutoff": 0.3
+    "toAmp": 0.4,
+    "toCutoff": 0.2
    },
-   "mono": true,
+   "mono": false,
    "glide": 0.0,
    "pitchEnv": {
     "amount": 0.0,
@@ -120,15 +125,144 @@
    }
   },
   {
-   "name": "EMO Warm Sub Bass",
+   "name": "EMO Heartbreak Pad",
    "category": "Emotional",
    "oscillators": [
+    {
+     "wave": "Wavetable",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.25,
+     "level": 0.4
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.08,
+     "shape": 0.0,
+     "level": 0.22
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.08
+    },
     {
      "wave": "Sine",
      "pitch": 0,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.85
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.534,
+    "resonance": 0.12,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.5251,
+    "decay": 0.4882,
+    "sustain": 0.9,
+    "release": 0.7044
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.3248,
+    "amount": 0.012,
+    "target": "Pitch",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.0562,
+    "shape": "Triangle",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Osc 1 Shape",
+     "amount": 0.25
+    },
+    {
+     "src": "LFO 2",
+     "dst": "Cutoff",
+     "amount": 0.1
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.52,
+    "reverbSize": 0.82,
+    "delay": 0.22,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5303,
+   "unison": {
+    "voices": 3,
+    "detune": 0.1,
+    "width": 0.9
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Golden Hour Pad",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.05,
+     "shape": 0.0,
+     "level": 0.3
+    },
+    {
+     "wave": "Saw",
+     "pitch": 12,
+     "fine": 0.05,
+     "shape": 0.0,
+     "level": 0.12
     },
     {
      "wave": "Triangle",
@@ -138,506 +272,32 @@
      "level": 0.3
     },
     {
-     "wave": "Saw",
-     "pitch": 12,
-     "fine": 0.05,
-     "shape": 0.0,
-     "level": 0.06
-    },
-    {
-     "wave": "Sine",
+     "wave": "Noise",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
+     "shape": 0.85,
+     "level": 0.015
     }
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.5147,
-    "resonance": 0.05,
+    "cutoff": 0.5986,
+    "resonance": 0.06,
     "drive": 0.0,
-    "envAmount": 0.15,
+    "envAmount": 0.0,
     "keytrack": 0.5,
     "enabled": true
    },
    "ampEnvelope": {
-    "attack": 0.0407,
-    "decay": 0.3978,
-    "sustain": 0.85,
-    "release": 0.228
+    "attack": 0.4232,
+    "decay": 0.4882,
+    "sustain": 0.9,
+    "release": 0.6443
    },
    "env2": {
     "attack": 0.0,
     "decay": 0.3013,
-    "sustain": 0.3,
-    "release": 0.256
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
     "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.5,
-    "amount": 0.45,
-    "target": "Volume",
-    "shape": "Saw",
-    "sync": "1/4"
-   },
-   "lfo2": {
-    "rate": 0.5,
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "mod": [],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": false,
-    "rate": "1/16",
-    "octaves": 1
-   },
-   "fx": {
-    "reverb": 0.0,
-    "reverbSize": 0.5,
-    "delay": 0.0,
-    "chorus": 0.0,
-    "distortion": 0.0,
-    "mix": 0.5,
-    "lowCut": 150,
-    "monoBass": 120
-   },
-   "master": 0.9005,
-   "unison": {
-    "voices": 1,
-    "detune": 0.1,
-    "width": 0.5
-   },
-   "velocity": {
-    "toAmp": 0.4,
-    "toCutoff": 0.2
-   },
-   "mono": true,
-   "glide": 0.2828,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Analog Pulse Bass",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.55,
-     "level": 0.636
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.989
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "Ladder",
-    "cutoff": 0.4407,
-    "resonance": 0.3,
-    "drive": 0.25,
-    "envAmount": 0.3,
-    "keytrack": 0.5,
-    "enabled": true
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.3205,
-    "sustain": 0.55,
-    "release": 0.1769
-   },
-   "env2": {
-    "attack": 0.0,
-    "decay": 0.228,
-    "sustain": 0.1,
-    "release": 0.1769
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.5,
-    "amount": 0.45,
-    "target": "Volume",
-    "shape": "Saw",
-    "sync": "1/4"
-   },
-   "lfo2": {
-    "rate": 0.5,
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "mod": [
-    {
-     "src": "Macro 1",
-     "dst": "Cutoff",
-     "amount": 0.45
-    }
-   ],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": false,
-    "rate": "1/16",
-    "octaves": 1
-   },
-   "fx": {
-    "reverb": 0.0,
-    "reverbSize": 0.5,
-    "delay": 0.0,
-    "chorus": 0.1,
-    "distortion": 0.08,
-    "mix": 0.5,
-    "lowCut": 150,
-    "monoBass": 120
-   },
-   "master": 0.9988,
-   "unison": {
-    "voices": 3,
-    "detune": 0.1,
-    "width": 0.9
-   },
-   "velocity": {
-    "toAmp": 0.4,
-    "toCutoff": 0.2
-   },
-   "mono": true,
-   "glide": 0.0,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Dark Groove Bass",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.45
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.7
-    },
-    {
-     "wave": "Square",
-     "pitch": -12,
-     "fine": 0.0,
-     "shape": 0.3,
-     "level": 0.15
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "Ladder",
-    "cutoff": 0.3713,
-    "resonance": 0.35,
-    "drive": 0.4,
-    "envAmount": 0.3,
-    "keytrack": 0.5,
-    "enabled": true
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.7,
-    "release": 0.1936
-   },
-   "env2": {
-    "attack": 0.0,
-    "decay": 0.256,
-    "sustain": 0.15,
-    "release": 0.1936
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.5,
-    "amount": 0.45,
-    "target": "Volume",
-    "shape": "Saw",
-    "sync": "1/4"
-   },
-   "lfo2": {
-    "rate": 0.1834,
-    "shape": "Triangle",
-    "sync": "Free"
-   },
-   "mod": [
-    {
-     "src": "LFO 2",
-     "dst": "Cutoff",
-     "amount": 0.1
-    },
-    {
-     "src": "Macro 1",
-     "dst": "Cutoff",
-     "amount": 0.4
-    }
-   ],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": false,
-    "rate": "1/16",
-    "octaves": 1
-   },
-   "fx": {
-    "reverb": 0.0,
-    "reverbSize": 0.5,
-    "delay": 0.0,
-    "chorus": 0.0,
-    "distortion": 0.12,
-    "mix": 0.5,
-    "lowCut": 150,
-    "monoBass": 120
-   },
-   "master": 0.9931,
-   "unison": {
-    "voices": 1,
-    "detune": 0.1,
-    "width": 0.5
-   },
-   "velocity": {
-    "toAmp": 0.4,
-    "toCutoff": 0.2
-   },
-   "mono": true,
-   "glide": 0.2449,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Soft Saw Lead",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.05,
-     "shape": 0.0,
-     "level": 0.45
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.05,
-     "shape": 0.0,
-     "level": 0.45
-    },
-    {
-     "wave": "Sine",
-     "pitch": -12,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.15
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.6344,
-    "resonance": 0.1,
-    "drive": 0.0,
-    "envAmount": 0.15,
-    "keytrack": 0.5,
-    "enabled": true
-   },
-   "ampEnvelope": {
-    "attack": 0.1001,
-    "decay": 0.3698,
-    "sustain": 0.8,
-    "release": 0.3382
-   },
-   "env2": {
-    "attack": 0.1001,
-    "decay": 0.3382,
-    "sustain": 0.6,
-    "release": 0.3013
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.7686,
-    "amount": 0.04,
-    "target": "Pitch",
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "lfo2": {
-    "rate": 0.5,
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "mod": [
-    {
-     "src": "Macro 1",
-     "dst": "Cutoff",
-     "amount": 0.4
-    }
-   ],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": false,
-    "rate": "1/16",
-    "octaves": 1
-   },
-   "fx": {
-    "reverb": 0.4,
-    "reverbSize": 0.7,
-    "delay": 0.35,
-    "chorus": 0.15,
-    "distortion": 0.0,
-    "mix": 0.5,
-    "lowCut": 300,
-    "monoBass": 0
-   },
-   "master": 0.6676,
-   "unison": {
-    "voices": 3,
-    "detune": 0.1,
-    "width": 0.8
-   },
-   "velocity": {
-    "toAmp": 0.4,
-    "toCutoff": 0.2
-   },
-   "mono": true,
-   "glide": 0.3464,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Glow Square Lead",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Square",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.3,
-     "level": 0.5
-    },
-    {
-     "wave": "Sine",
-     "pitch": 12,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.15
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.2
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.5927,
-    "resonance": 0.2,
-    "drive": 0.0,
-    "envAmount": 0.2,
-    "keytrack": 0.5,
-    "enabled": true
-   },
-   "ampEnvelope": {
-    "attack": 0.0742,
-    "decay": 0.3698,
-    "sustain": 0.75,
-    "release": 0.3205
-   },
-   "env2": {
-    "attack": 0.0,
-    "decay": 0.3013,
-    "sustain": 0.5,
     "release": 0.3013
    },
    "env3": {
@@ -654,15 +314,610 @@
     "sync": "Free"
    },
    "lfo2": {
-    "rate": 0.2686,
+    "rate": 0.1461,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Cutoff",
+     "amount": 0.1
+    },
+    {
+     "src": "LFO 2",
+     "dst": "Volume",
+     "amount": 0.05
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.22,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5006,
+   "unison": {
+    "voices": 4,
+    "detune": 0.1,
+    "width": 1.0
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Midnight Tears Pad",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.09,
+     "shape": 0.0,
+     "level": 0.3
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.09,
+     "shape": 0.0,
+     "level": 0.3
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.15
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Ladder",
+    "cutoff": 0.4717,
+    "resonance": 0.18,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.4882,
+    "decay": 0.4882,
+    "sustain": 0.9,
+    "release": 0.7044
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.3248,
+    "amount": 0.01,
+    "target": "Pitch",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.0304,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Cutoff",
+     "amount": 0.15
+    },
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.5
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.55,
+    "reverbSize": 0.9,
+    "delay": 0.22,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 3,
+    "detune": 0.12,
+    "width": 0.95
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Angel Choir Pad",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.05,
+     "shape": 0.0,
+     "level": 0.38
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.05,
+     "shape": 0.0,
+     "level": 0.38
+    },
+    {
+     "wave": "Noise",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.6,
+     "level": 0.025
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "Formant",
+    "cutoff": 0.4475,
+    "resonance": 0.42,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.468,
+    "decay": 0.4882,
+    "sustain": 0.9,
+    "release": 0.6693
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.751,
+    "amount": 0.015,
+    "target": "Pitch",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.0784,
     "shape": "Triangle",
     "sync": "Free"
    },
    "mod": [
     {
      "src": "LFO 2",
-     "dst": "Osc 1 Shape",
-     "amount": 0.25
+     "dst": "Cutoff",
+     "amount": 0.18
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.55,
+    "reverbSize": 0.9,
+    "delay": 0.22,
+    "chorus": 0.3,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 5,
+    "detune": 0.1,
+    "width": 1.0
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Warm Blanket Pad",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.45
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.04,
+     "shape": 0.0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.25
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.6667,
+    "resonance": 0.0,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.3978,
+    "decay": 0.4882,
+    "sustain": 0.95,
+    "release": 0.6443
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.1834,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Volume",
+     "amount": 0.06
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.22,
+    "chorus": 0.45,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 3,
+    "detune": 0.12,
+    "width": 0.9
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Memories Tape Pad",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.32
+    },
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.06,
+     "shape": 0.3,
+     "level": 0.2
+    },
+    {
+     "wave": "Noise",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.9,
+     "level": 0.02
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.5147,
+    "resonance": 0.1,
+    "drive": 0.2,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.4464,
+    "decay": 0.4882,
+    "sustain": 0.9,
+    "release": 0.6443
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.3248,
+    "amount": 0.018,
+    "target": "Pitch",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.1157,
+    "shape": "Triangle",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Cutoff",
+     "amount": 0.12
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.22,
+    "chorus": 0.45,
+    "distortion": 0.08,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5303,
+   "unison": {
+    "voices": 3,
+    "detune": 0.1,
+    "width": 0.9
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Lost In You Pad",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Supersaw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.12,
+     "level": 0.3
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.1
+    },
+    {
+     "wave": "Sine",
+     "pitch": 19,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.04
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.5734,
+    "resonance": 0.08,
+    "drive": 0.0,
+    "envAmount": 0.1,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.5586,
+    "decay": 0.4882,
+    "sustain": 0.9,
+    "release": 0.7578
+   },
+   "env2": {
+    "attack": 0.6443,
+    "decay": 0.4882,
+    "sustain": 0.9,
+    "release": 0.6443
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.0,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Cutoff",
+     "amount": 0.15
     },
     {
      "src": "Macro 1",
@@ -682,16 +937,16 @@
     "octaves": 1
    },
    "fx": {
-    "reverb": 0.38,
-    "reverbSize": 0.65,
-    "delay": 0.35,
-    "chorus": 0.2,
+    "reverb": 0.58,
+    "reverbSize": 0.92,
+    "delay": 0.28,
+    "chorus": 0.35,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 300,
+    "lowCut": 280,
     "monoBass": 0
    },
-   "master": 0.5748,
+   "master": 0.5006,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -701,125 +956,8 @@
     "toAmp": 0.4,
     "toCutoff": 0.2
    },
-   "mono": true,
-   "glide": 0.3162,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Choir Vocal Lead",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.04,
-     "shape": 0.0,
-     "level": 0.5
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.04,
-     "shape": 0.0,
-     "level": 0.4
-    },
-    {
-     "wave": "Noise",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.7,
-     "level": 0.04
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "Formant",
-    "cutoff": 0.4924,
-    "resonance": 0.5,
-    "drive": 0.0,
-    "envAmount": 0.15,
-    "keytrack": 0.5,
-    "enabled": true
-   },
-   "ampEnvelope": {
-    "attack": 0.1334,
-    "decay": 0.3698,
-    "sustain": 0.85,
-    "release": 0.3698
-   },
-   "env2": {
-    "attack": 0.1462,
-    "decay": 0.3978,
-    "sustain": 0.6,
-    "release": 0.3382
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.7686,
-    "amount": 0.04,
-    "target": "Pitch",
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "lfo2": {
-    "rate": 0.2314,
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "mod": [
-    {
-     "src": "LFO 2",
-     "dst": "Cutoff",
-     "amount": 0.15
-    }
-   ],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": false,
-    "rate": "1/16",
-    "octaves": 1
-   },
-   "fx": {
-    "reverb": 0.45,
-    "reverbSize": 0.7,
-    "delay": 0.3,
-    "chorus": 0.2,
-    "distortion": 0.0,
-    "mix": 0.5,
-    "lowCut": 250,
-    "monoBass": 0
-   },
-   "master": 0.7153,
-   "unison": {
-    "voices": 3,
-    "detune": 0.1,
-    "width": 0.8
-   },
-   "velocity": {
-    "toAmp": 0.4,
-    "toCutoff": 0.2
-   },
-   "mono": true,
-   "glide": 0.4,
+   "mono": false,
+   "glide": 0.0,
    "pitchEnv": {
     "amount": 0.0,
     "decay": 0.2191
@@ -848,7 +986,7 @@
      "pitch": 0,
      "fine": 0.04,
      "shape": 0.0,
-     "level": 0.1
+     "level": 0.08
     },
     {
      "wave": "Sine",
@@ -860,18 +998,18 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.5801,
-    "resonance": 0.12,
+    "cutoff": 0.5663,
+    "resonance": 0.1,
     "drive": 0.0,
-    "envAmount": 0.3,
+    "envAmount": 0.28,
     "keytrack": 0.5,
     "enabled": true
    },
    "ampEnvelope": {
-    "attack": 0.0308,
-    "decay": 0.3978,
+    "attack": 0.0407,
+    "decay": 0.4232,
     "sustain": 0.0,
-    "release": 0.3698
+    "release": 0.4464
    },
    "env2": {
     "attack": 0.0,
@@ -916,13 +1054,13 @@
     "octaves": 1
    },
    "fx": {
-    "reverb": 0.4,
-    "reverbSize": 0.7,
-    "delay": 0.25,
-    "chorus": 0.2,
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.32,
+    "chorus": 0.35,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 250,
+    "lowCut": 280,
     "monoBass": 0
    },
    "master": 0.6676,
@@ -943,22 +1081,22 @@
    }
   },
   {
-   "name": "EMO Felt Pluck",
+   "name": "EMO Felt Heart Pluck",
    "category": "Emotional",
    "oscillators": [
     {
      "wave": "Piano",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.05,
-     "level": 0.7
+     "shape": 0.02,
+     "level": 0.75
     },
     {
      "wave": "Sine",
      "pitch": 12,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.05
+     "level": 0.04
     },
     {
      "wave": "Sine",
@@ -977,7 +1115,7 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.6514,
+    "cutoff": 0.625,
     "resonance": 0.0,
     "drive": 0.0,
     "envAmount": 0.0,
@@ -985,10 +1123,10 @@
     "enabled": true
    },
    "ampEnvelope": {
-    "attack": 0.0308,
-    "decay": 0.468,
+    "attack": 0.0407,
+    "decay": 0.5251,
     "sustain": 0.0,
-    "release": 0.3698
+    "release": 0.468
    },
    "env2": {
     "attack": 0.0,
@@ -1027,16 +1165,16 @@
     "octaves": 1
    },
    "fx": {
-    "reverb": 0.4,
-    "reverbSize": 0.7,
+    "reverb": 0.48,
+    "reverbSize": 0.82,
     "delay": 0.3,
-    "chorus": 0.2,
+    "chorus": 0.15,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 250,
+    "lowCut": 280,
     "monoBass": 0
    },
-   "master": 0.6449,
+   "master": 0.6676,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -1054,26 +1192,26 @@
    }
   },
   {
-   "name": "EMO Echo Bell Pluck",
+   "name": "EMO Music Box Pluck",
    "category": "Emotional",
    "oscillators": [
     {
      "wave": "Sine",
-     "pitch": 0,
+     "pitch": 12,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.5
+     "level": 0.45
     },
     {
      "wave": "Sine",
      "pitch": 24,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.05
+     "level": 0.06
     },
     {
      "wave": "Triangle",
-     "pitch": 12,
+     "pitch": 0,
      "fine": 0.0,
      "shape": 0.0,
      "level": 0.12
@@ -1088,8 +1226,8 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.6805,
-    "resonance": 0.05,
+    "cutoff": 0.7477,
+    "resonance": 0.0,
     "drive": 0.0,
     "envAmount": 0.0,
     "keytrack": 0.5,
@@ -1097,9 +1235,9 @@
    },
    "ampEnvelope": {
     "attack": 0.0308,
-    "decay": 0.468,
+    "decay": 0.5072,
     "sustain": 0.0,
-    "release": 0.3978
+    "release": 0.4882
    },
    "env2": {
     "attack": 0.0,
@@ -1109,9 +1247,126 @@
    },
    "env3": {
     "attack": 0.0,
-    "decay": 0.2084,
+    "decay": 0.1769,
     "sustain": 0.0,
-    "release": 0.1936
+    "release": 0.1462
+   },
+   "lfo": {
+    "rate": 0.7314,
+    "amount": 0.006,
+    "target": "Pitch",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 1 Shape",
+     "amount": 0.3
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.3,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.6302,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Soft Harp Pluck",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.5
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.18
+    },
+    {
+     "wave": "Noise",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.3,
+     "level": 0.02
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.6514,
+    "resonance": 0.05,
+    "drive": 0.0,
+    "envAmount": 0.2,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0308,
+    "decay": 0.5251,
+    "sustain": 0.0,
+    "release": 0.4882
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.256,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.0742,
+    "sustain": 0.0,
+    "release": 0.0742
    },
    "lfo": {
     "rate": 0.5,
@@ -1128,8 +1383,8 @@
    "mod": [
     {
      "src": "Env 3",
-     "dst": "Osc 1 Shape",
-     "amount": 0.4
+     "dst": "Osc 3 Level",
+     "amount": 1.0
     }
    ],
    "macros": [
@@ -1144,727 +1399,23 @@
     "octaves": 1
    },
    "fx": {
-    "reverb": 0.45,
-    "reverbSize": 0.7,
-    "delay": 0.4,
-    "chorus": 0.2,
-    "distortion": 0.0,
-    "mix": 0.5,
-    "lowCut": 250,
-    "monoBass": 0
-   },
-   "master": 0.5781,
-   "unison": {
-    "voices": 1,
-    "detune": 0.1,
-    "width": 0.5
-   },
-   "velocity": {
-    "toAmp": 0.4,
-    "toCutoff": 0.2
-   },
-   "mono": false,
-   "glide": 0.0,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Felt Piano",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Piano",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.85
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.6431,
-    "resonance": 0.0,
-    "drive": 0.0,
-    "envAmount": 0.0,
-    "keytrack": 0.6,
-    "enabled": true
-   },
-   "ampEnvelope": {
-    "attack": 0.0407,
-    "decay": 0.9999,
-    "sustain": 1.0,
-    "release": 0.3978
-   },
-   "env2": {
-    "attack": 0.0,
-    "decay": 0.3013,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.5,
-    "amount": 0.0,
-    "target": "Cutoff",
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "lfo2": {
-    "rate": 0.5,
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "mod": [],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": false,
-    "rate": "1/16",
-    "octaves": 1
-   },
-   "fx": {
-    "reverb": 0.45,
-    "reverbSize": 0.75,
-    "delay": 0.0,
-    "chorus": 0.05,
-    "distortion": 0.0,
-    "mix": 0.5,
-    "lowCut": 150,
-    "monoBass": 0
-   },
-   "master": 0.431,
-   "unison": {
-    "voices": 1,
-    "detune": 0.1,
-    "width": 0.5
-   },
-   "velocity": {
-    "toAmp": 0.6,
-    "toCutoff": 0.25
-   },
-   "mono": false,
-   "glide": 0.0,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Night Grand Piano",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Piano",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.4,
-     "level": 0.85
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.6667,
-    "resonance": 0.1,
-    "drive": 0.0,
-    "envAmount": 0.0,
-    "keytrack": 0.5,
-    "enabled": false
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.9999,
-    "sustain": 1.0,
-    "release": 0.3698
-   },
-   "env2": {
-    "attack": 0.0,
-    "decay": 0.3013,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.5,
-    "amount": 0.0,
-    "target": "Cutoff",
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "lfo2": {
-    "rate": 0.5,
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "mod": [],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": false,
-    "rate": "1/16",
-    "octaves": 1
-   },
-   "fx": {
-    "reverb": 0.38,
-    "reverbSize": 0.7,
-    "delay": 0.12,
-    "chorus": 0.0,
-    "distortion": 0.0,
-    "mix": 0.5,
-    "lowCut": 150,
-    "monoBass": 0
-   },
-   "master": 0.6018,
-   "unison": {
-    "voices": 1,
-    "detune": 0.1,
-    "width": 0.5
-   },
-   "velocity": {
-    "toAmp": 0.65,
-    "toCutoff": 0.0
-   },
-   "mono": false,
-   "glide": 0.0,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Breathing Pad",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.08,
-     "shape": 0.0,
-     "level": 0.35
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.08,
-     "shape": 0.0,
-     "level": 0.35
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 12,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.12
-    },
-    {
-     "wave": "Noise",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.8,
-     "level": 0.02
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.5511,
-    "resonance": 0.1,
-    "drive": 0.0,
-    "envAmount": 0.1,
-    "keytrack": 0.5,
-    "enabled": true
-   },
-   "ampEnvelope": {
-    "attack": 0.4464,
-    "decay": 0.4882,
-    "sustain": 0.9,
-    "release": 0.5251
-   },
-   "env2": {
-    "attack": 0.4882,
-    "decay": 0.4882,
-    "sustain": 0.8,
-    "release": 0.4882
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.5,
-    "amount": 0.0,
-    "target": "Cutoff",
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "lfo2": {
-    "rate": 0.1461,
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "mod": [
-    {
-     "src": "LFO 2",
-     "dst": "Cutoff",
-     "amount": 0.15
-    },
-    {
-     "src": "LFO 2",
-     "dst": "Volume",
-     "amount": 0.08
-    },
-    {
-     "src": "Macro 1",
-     "dst": "Cutoff",
-     "amount": 0.4
-    }
-   ],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": false,
-    "rate": "1/16",
-    "octaves": 1
-   },
-   "fx": {
-    "reverb": 0.45,
-    "reverbSize": 0.8,
-    "delay": 0.0,
-    "chorus": 0.3,
-    "distortion": 0.0,
-    "mix": 0.5,
-    "lowCut": 300,
-    "monoBass": 0
-   },
-   "master": 0.4836,
-   "unison": {
-    "voices": 3,
-    "detune": 0.12,
-    "width": 0.9
-   },
-   "velocity": {
-    "toAmp": 0.4,
-    "toCutoff": 0.2
-   },
-   "mono": false,
-   "glide": 0.0,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Choir Pad",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.06,
-     "shape": 0.0,
-     "level": 0.4
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.06,
-     "shape": 0.0,
-     "level": 0.4
-    },
-    {
-     "wave": "Noise",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.6,
-     "level": 0.03
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "Formant",
-    "cutoff": 0.4601,
-    "resonance": 0.45,
-    "drive": 0.0,
-    "envAmount": 0.0,
-    "keytrack": 0.5,
-    "enabled": true
-   },
-   "ampEnvelope": {
-    "attack": 0.3978,
-    "decay": 0.4882,
-    "sustain": 0.9,
-    "release": 0.5251
-   },
-   "env2": {
-    "attack": 0.0,
-    "decay": 0.3013,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.5,
-    "amount": 0.0,
-    "target": "Cutoff",
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "lfo2": {
-    "rate": 0.1157,
-    "shape": "Triangle",
-    "sync": "Free"
-   },
-   "mod": [
-    {
-     "src": "LFO 2",
-     "dst": "Cutoff",
-     "amount": 0.2
-    }
-   ],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": false,
-    "rate": "1/16",
-    "octaves": 1
-   },
-   "fx": {
-    "reverb": 0.5,
-    "reverbSize": 0.85,
-    "delay": 0.0,
-    "chorus": 0.3,
-    "distortion": 0.0,
-    "mix": 0.5,
-    "lowCut": 300,
-    "monoBass": 0
-   },
-   "master": 0.5848,
-   "unison": {
-    "voices": 4,
-    "detune": 0.12,
-    "width": 1.0
-   },
-   "velocity": {
-    "toAmp": 0.4,
-    "toCutoff": 0.2
-   },
-   "mono": false,
-   "glide": 0.0,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Sunrise Strings",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.1,
-     "shape": 0.0,
-     "level": 0.35
-    },
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": 0.1,
-     "shape": 0.0,
-     "level": 0.35
-    },
-    {
-     "wave": "Saw",
-     "pitch": 12,
-     "fine": 0.05,
-     "shape": 0.0,
-     "level": 0.12
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.625,
-    "resonance": 0.05,
-    "drive": 0.0,
-    "envAmount": 0.1,
-    "keytrack": 0.5,
-    "enabled": true
-   },
-   "ampEnvelope": {
-    "attack": 0.3382,
-    "decay": 0.4882,
-    "sustain": 0.9,
-    "release": 0.468
-   },
-   "env2": {
-    "attack": 0.3698,
-    "decay": 0.4882,
-    "sustain": 0.8,
-    "release": 0.4464
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.7686,
-    "amount": 0.02,
-    "target": "Pitch",
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "lfo2": {
-    "rate": 0.5,
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "mod": [],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": false,
-    "rate": "1/16",
-    "octaves": 1
-   },
-   "fx": {
-    "reverb": 0.42,
-    "reverbSize": 0.75,
-    "delay": 0.0,
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.18,
     "chorus": 0.35,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 300,
+    "lowCut": 280,
     "monoBass": 0
    },
-   "master": 0.5212,
+   "master": 0.6676,
    "unison": {
-    "voices": 4,
-    "detune": 0.14,
-    "width": 1.0
-   },
-   "velocity": {
-    "toAmp": 0.4,
-    "toCutoff": 0.2
-   },
-   "mono": false,
-   "glide": 0.0,
-   "pitchEnv": {
-    "amount": 0.0,
-    "decay": 0.2191
-   }
-  },
-  {
-   "name": "EMO Melodic Rising Arp",
-   "category": "Emotional",
-   "oscillators": [
-    {
-     "wave": "Saw",
-     "pitch": 0,
-     "fine": -0.04,
-     "shape": 0.0,
-     "level": 0.4
-    },
-    {
-     "wave": "Triangle",
-     "pitch": 12,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.25
-    },
-    {
-     "wave": "Sine",
-     "pitch": -12,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.15
-    },
-    {
-     "wave": "Sine",
-     "pitch": 0,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.0
-    }
-   ],
-   "filter": {
-    "mode": "LP24",
-    "cutoff": 0.392,
-    "resonance": 0.25,
-    "drive": 0.0,
-    "envAmount": 0.3,
-    "keytrack": 0.5,
-    "enabled": true
-   },
-   "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.28,
-    "sustain": 0.0,
-    "release": 0.28
-   },
-   "env2": {
-    "attack": 0.0,
-    "decay": 0.2084,
-    "sustain": 0.0,
-    "release": 0.1936
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
-    "sustain": 0.0,
-    "release": 0.3013
-   },
-   "lfo": {
-    "rate": 0.5,
-    "amount": 0.0,
-    "target": "Cutoff",
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "lfo2": {
-    "rate": 0.5,
-    "shape": "Sine",
-    "sync": "Free"
-   },
-   "mod": [
-    {
-     "src": "Macro 1",
-     "dst": "Cutoff",
-     "amount": 0.75
-    },
-    {
-     "src": "Macro 1",
-     "dst": "Resonance",
-     "amount": 0.15
-    },
-    {
-     "src": "Macro 1",
-     "dst": "Volume",
-     "amount": 0.35
-    }
-   ],
-   "macros": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "arp": {
-    "enabled": true,
-    "rate": "1/16",
-    "octaves": 2
-   },
-   "fx": {
-    "reverb": 0.4,
-    "reverbSize": 0.7,
-    "delay": 0.3,
-    "chorus": 0.2,
-    "distortion": 0.0,
-    "mix": 0.5,
-    "lowCut": 250,
-    "monoBass": 0
-   },
-   "master": 0.9375,
-   "unison": {
-    "voices": 2,
+    "voices": 1,
     "detune": 0.1,
-    "width": 0.8
+    "width": 0.5
    },
    "velocity": {
-    "toAmp": 0.4,
+    "toAmp": 0.5,
     "toCutoff": 0.2
    },
    "mono": false,
@@ -1875,7 +1426,7 @@
    }
   },
   {
-   "name": "EMO Glass Cascade Arp",
+   "name": "EMO Glass Rain Pluck",
    "category": "Emotional",
    "oscillators": [
     {
@@ -1890,14 +1441,14 @@
      "pitch": 12,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.2
+     "level": 0.15
     },
     {
      "wave": "Sine",
      "pitch": 19,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.06
+     "level": 0.05
     },
     {
      "wave": "Sine",
@@ -1909,18 +1460,18 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.534,
-    "resonance": 0.1,
+    "cutoff": 0.6931,
+    "resonance": 0.05,
     "drive": 0.0,
     "envAmount": 0.0,
     "keytrack": 0.5,
     "enabled": true
    },
    "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.3382,
+    "attack": 0.0308,
+    "decay": 0.4464,
     "sustain": 0.0,
-    "release": 0.3205
+    "release": 0.468
    },
    "env2": {
     "attack": 0.0,
@@ -1950,22 +1501,12 @@
     {
      "src": "Env 3",
      "dst": "Osc 1 Shape",
-     "amount": 0.4
+     "amount": 0.35
     },
     {
-     "src": "Macro 1",
+     "src": "Velocity",
      "dst": "Osc 1 Shape",
-     "amount": 0.5
-    },
-    {
-     "src": "Macro 1",
-     "dst": "Cutoff",
-     "amount": 0.8
-    },
-    {
-     "src": "Macro 1",
-     "dst": "Volume",
-     "amount": 0.3
+     "amount": 0.15
     }
    ],
    "macros": [
@@ -1975,21 +1516,21 @@
     0
    ],
    "arp": {
-    "enabled": true,
+    "enabled": false,
     "rate": "1/16",
-    "octaves": 2
+    "octaves": 1
    },
    "fx": {
-    "reverb": 0.45,
-    "reverbSize": 0.7,
-    "delay": 0.35,
-    "chorus": 0.2,
+    "reverb": 0.52,
+    "reverbSize": 0.82,
+    "delay": 0.4,
+    "chorus": 0.35,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 250,
+    "lowCut": 280,
     "monoBass": 0
    },
-   "master": 0.8026,
+   "master": 0.6676,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -2007,22 +1548,29 @@
    }
   },
   {
-   "name": "EMO Pulse Rising Arp",
+   "name": "EMO Lullaby Pluck",
    "category": "Emotional",
    "oscillators": [
     {
      "wave": "Square",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.5,
-     "level": 0.567
+     "shape": 0.4,
+     "level": 0.25
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.35
     },
     {
      "wave": "Sine",
      "pitch": 12,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.189
+     "level": 0.12
     },
     {
      "wave": "Sine",
@@ -2030,6 +1578,572 @@
      "fine": 0.0,
      "shape": 0.0,
      "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.5511,
+    "resonance": 0.05,
+    "drive": 0.0,
+    "envAmount": 0.25,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0536,
+    "decay": 0.4464,
+    "sustain": 0.0,
+    "release": 0.468
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3382
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.3248,
+    "amount": 0.008,
+    "target": "Pitch",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.3,
+    "chorus": 0.4,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.6676,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Light Chords",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.4
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.05,
+     "shape": 0.0,
+     "level": 0.15
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.6431,
+    "resonance": 0.05,
+    "drive": 0.0,
+    "envAmount": 0.12,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.1185,
+    "decay": 0.5251,
+    "sustain": 0.55,
+    "release": 0.4882
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3978,
+    "sustain": 0.4,
+    "release": 0.3978
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.15,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 2,
+    "detune": 0.1,
+    "width": 0.8
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Sunset Chords",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": -0.06,
+     "shape": 0.0,
+     "level": 0.3
+    },
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.06,
+     "shape": 0.0,
+     "level": 0.3
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.12
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.5927,
+    "resonance": 0.08,
+    "drive": 0.0,
+    "envAmount": 0.12,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.1462,
+    "decay": 0.5742,
+    "sustain": 0.6,
+    "release": 0.5251
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.4464,
+    "sustain": 0.45,
+    "release": 0.4464
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Macro 1",
+     "dst": "Cutoff",
+     "amount": 0.4
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.22,
+    "chorus": 0.4,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5006,
+   "unison": {
+    "voices": 3,
+    "detune": 0.1,
+    "width": 0.9
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Airy Felt Chords",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Piano",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.05,
+     "level": 0.7
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.06
+    },
+    {
+     "wave": "Noise",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.9,
+     "level": 0.01
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.6592,
+    "resonance": 0.0,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0478,
+    "decay": 0.9999,
+    "sustain": 1.0,
+    "release": 0.4882
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.3698,
+    "decay": 0.4882,
+    "sustain": 1.0,
+    "release": 0.4882
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 2 Level",
+     "amount": 1.0
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.5,
+    "reverbSize": 0.82,
+    "delay": 0.22,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5006,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.6,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Soft Glow Chords",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Wavetable",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.15,
+     "level": 0.38
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.2
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.1
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.615,
+    "resonance": 0.05,
+    "drive": 0.0,
+    "envAmount": 0.1,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.1334,
+    "decay": 0.5586,
+    "sustain": 0.6,
+    "release": 0.5251
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.4464,
+    "sustain": 0.5,
+    "release": 0.4464
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.1461,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "LFO 2",
+     "dst": "Osc 1 Shape",
+     "amount": 0.15
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.22,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5303,
+   "unison": {
+    "voices": 3,
+    "detune": 0.1,
+    "width": 0.9
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Distant Love Chords",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Saw",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.3
+    },
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.05,
+     "shape": 0.25,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.1
     },
     {
      "wave": "Sine",
@@ -2041,24 +2155,135 @@
    ],
    "filter": {
     "mode": "Ladder",
-    "cutoff": 0.382,
-    "resonance": 0.2,
+    "cutoff": 0.504,
+    "resonance": 0.15,
     "drive": 0.0,
-    "envAmount": 0.3,
+    "envAmount": 0.15,
     "keytrack": 0.5,
     "enabled": true
    },
    "ampEnvelope": {
-    "attack": 0.0,
-    "decay": 0.256,
-    "sustain": 0.0,
-    "release": 0.256
+    "attack": 0.1574,
+    "decay": 0.5892,
+    "sustain": 0.55,
+    "release": 0.5742
    },
    "env2": {
     "attack": 0.0,
-    "decay": 0.2084,
+    "decay": 0.4464,
+    "sustain": 0.4,
+    "release": 0.4882
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.3382,
     "sustain": 0.0,
-    "release": 0.1936
+    "release": 0.3013
+   },
+   "lfo": {
+    "rate": 0.3248,
+    "amount": 0.01,
+    "target": "Pitch",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.55,
+    "reverbSize": 0.9,
+    "delay": 0.3,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 3,
+    "detune": 0.1,
+    "width": 0.9
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Dream Keys",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Wavetable",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.2,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.15
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.615,
+    "resonance": 0.1,
+    "drive": 0.0,
+    "envAmount": 0.15,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0742,
+    "decay": 0.5742,
+    "sustain": 0.5,
+    "release": 0.468
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.4464,
+    "sustain": 0.4,
+    "release": 0.3978
    },
    "env3": {
     "attack": 0.0,
@@ -2068,26 +2293,21 @@
    },
    "lfo": {
     "rate": 0.5,
-    "amount": 0.45,
-    "target": "Volume",
-    "shape": "Saw",
-    "sync": "1/4"
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
    },
    "lfo2": {
-    "rate": 0.5,
-    "shape": "Sine",
+    "rate": 0.2314,
+    "shape": "Triangle",
     "sync": "Free"
    },
    "mod": [
     {
-     "src": "Macro 1",
-     "dst": "Cutoff",
-     "amount": 0.55
-    },
-    {
-     "src": "Macro 1",
-     "dst": "Volume",
-     "amount": 0.3
+     "src": "LFO 2",
+     "dst": "Osc 1 Shape",
+     "amount": 0.2
     }
    ],
    "macros": [
@@ -2097,21 +2317,21 @@
     0
    ],
    "arp": {
-    "enabled": true,
-    "rate": "1/8",
-    "octaves": 2
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
    },
    "fx": {
-    "reverb": 0.4,
-    "reverbSize": 0.7,
-    "delay": 0.3,
-    "chorus": 0.2,
+    "reverb": 0.45,
+    "reverbSize": 0.82,
+    "delay": 0.2,
+    "chorus": 0.35,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 300,
+    "lowCut": 280,
     "monoBass": 0
    },
-   "master": 0.9988,
+   "master": 0.5617,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -2174,7 +2394,7 @@
     "attack": 0.0478,
     "decay": 0.5892,
     "sustain": 0.35,
-    "release": 0.3978
+    "release": 0.4464
    },
    "env2": {
     "attack": 0.0,
@@ -2224,16 +2444,16 @@
     "octaves": 1
    },
    "fx": {
-    "reverb": 0.38,
-    "reverbSize": 0.65,
+    "reverb": 0.4,
+    "reverbSize": 0.82,
     "delay": 0.1,
     "chorus": 0.4,
     "distortion": 0.0,
     "mix": 0.5,
-    "lowCut": 200,
+    "lowCut": 280,
     "monoBass": 0
    },
-   "master": 0.5212,
+   "master": 0.5617,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -2251,29 +2471,29 @@
    }
   },
   {
-   "name": "EMO Dream Keys",
+   "name": "EMO Lofi Heart Keys",
    "category": "Emotional",
    "oscillators": [
     {
-     "wave": "Wavetable",
+     "wave": "Sine",
      "pitch": 0,
      "fine": 0.0,
-     "shape": 0.2,
-     "level": 0.45
-    },
-    {
-     "wave": "Sine",
-     "pitch": 12,
-     "fine": 0.0,
-     "shape": 0.0,
-     "level": 0.15
+     "shape": 0.25,
+     "level": 0.55
     },
     {
      "wave": "Triangle",
-     "pitch": 0,
+     "pitch": 12,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.2
+     "level": 0.12
+    },
+    {
+     "wave": "Noise",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.95,
+     "level": 0.015
     },
     {
      "wave": "Sine",
@@ -2285,48 +2505,48 @@
    ],
    "filter": {
     "mode": "LP24",
-    "cutoff": 0.615,
-    "resonance": 0.1,
-    "drive": 0.0,
-    "envAmount": 0.15,
+    "cutoff": 0.6043,
+    "resonance": 0.05,
+    "drive": 0.2,
+    "envAmount": 0.0,
     "keytrack": 0.5,
     "enabled": true
    },
    "ampEnvelope": {
-    "attack": 0.0742,
+    "attack": 0.0536,
     "decay": 0.5742,
-    "sustain": 0.5,
+    "sustain": 0.4,
     "release": 0.4464
    },
    "env2": {
     "attack": 0.0,
-    "decay": 0.4464,
-    "sustain": 0.4,
-    "release": 0.3978
-   },
-   "env3": {
-    "attack": 0.0,
-    "decay": 0.3382,
+    "decay": 0.3013,
     "sustain": 0.0,
     "release": 0.3013
    },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.256,
+    "sustain": 0.0,
+    "release": 0.256
+   },
    "lfo": {
-    "rate": 0.5,
-    "amount": 0.0,
-    "target": "Cutoff",
+    "rate": 0.3248,
+    "amount": 0.015,
+    "target": "Pitch",
     "shape": "Sine",
     "sync": "Free"
    },
    "lfo2": {
-    "rate": 0.2314,
-    "shape": "Triangle",
+    "rate": 0.5,
+    "shape": "Sine",
     "sync": "Free"
    },
    "mod": [
     {
-     "src": "LFO 2",
+     "src": "Env 3",
      "dst": "Osc 1 Shape",
-     "amount": 0.2
+     "amount": 0.25
     }
    ],
    "macros": [
@@ -2341,20 +2561,259 @@
     "octaves": 1
    },
    "fx": {
-    "reverb": 0.45,
-    "reverbSize": 0.75,
-    "delay": 0.2,
-    "chorus": 0.3,
-    "distortion": 0.0,
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.22,
+    "chorus": 0.45,
+    "distortion": 0.1,
     "mix": 0.5,
-    "lowCut": 250,
+    "lowCut": 280,
     "monoBass": 0
    },
-   "master": 0.4892,
+   "master": 0.5617,
    "unison": {
     "voices": 1,
     "detune": 0.1,
     "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Starlight Keys",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.1,
+     "level": 0.45
+    },
+    {
+     "wave": "Sine",
+     "pitch": 12,
+     "fine": 0.0,
+     "shape": 0.05,
+     "level": 0.2
+    },
+    {
+     "wave": "Sine",
+     "pitch": 24,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.04
+    },
+    {
+     "wave": "Triangle",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.15
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.7254,
+    "resonance": 0.0,
+    "drive": 0.0,
+    "envAmount": 0.0,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0587,
+    "decay": 0.6177,
+    "sustain": 0.35,
+    "release": 0.5251
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3013,
+    "sustain": 0.0,
+    "release": 0.3013
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.2084,
+    "sustain": 0.0,
+    "release": 0.1936
+   },
+   "lfo": {
+    "rate": 0.5,
+    "amount": 0.0,
+    "target": "Cutoff",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 3 Level",
+     "amount": 1.0
+    },
+    {
+     "src": "Env 3",
+     "dst": "Osc 1 Shape",
+     "amount": 0.25
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.52,
+    "reverbSize": 0.82,
+    "delay": 0.3,
+    "chorus": 0.35,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 1,
+    "detune": 0.1,
+    "width": 0.5
+   },
+   "velocity": {
+    "toAmp": 0.4,
+    "toCutoff": 0.2
+   },
+   "mono": false,
+   "glide": 0.0,
+   "pitchEnv": {
+    "amount": 0.0,
+    "decay": 0.2191
+   }
+  },
+  {
+   "name": "EMO Velvet EP Keys",
+   "category": "Emotional",
+   "oscillators": [
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.35,
+     "level": 0.55
+    },
+    {
+     "wave": "Square",
+     "pitch": 0,
+     "fine": 0.04,
+     "shape": 0.2,
+     "level": 0.08
+    },
+    {
+     "wave": "Sine",
+     "pitch": -12,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.1
+    },
+    {
+     "wave": "Sine",
+     "pitch": 0,
+     "fine": 0.0,
+     "shape": 0.0,
+     "level": 0.0
+    }
+   ],
+   "filter": {
+    "mode": "LP24",
+    "cutoff": 0.6344,
+    "resonance": 0.05,
+    "drive": 0.0,
+    "envAmount": 0.1,
+    "keytrack": 0.5,
+    "enabled": true
+   },
+   "ampEnvelope": {
+    "attack": 0.0536,
+    "decay": 0.5892,
+    "sustain": 0.4,
+    "release": 0.468
+   },
+   "env2": {
+    "attack": 0.0,
+    "decay": 0.3978,
+    "sustain": 0.3,
+    "release": 0.3698
+   },
+   "env3": {
+    "attack": 0.0,
+    "decay": 0.256,
+    "sustain": 0.0,
+    "release": 0.228
+   },
+   "lfo": {
+    "rate": 0.7091,
+    "amount": 0.08,
+    "target": "Volume",
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "lfo2": {
+    "rate": 0.5,
+    "shape": "Sine",
+    "sync": "Free"
+   },
+   "mod": [
+    {
+     "src": "Env 3",
+     "dst": "Osc 1 Shape",
+     "amount": 0.3
+    }
+   ],
+   "macros": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arp": {
+    "enabled": false,
+    "rate": "1/16",
+    "octaves": 1
+   },
+   "fx": {
+    "reverb": 0.48,
+    "reverbSize": 0.82,
+    "delay": 0.22,
+    "chorus": 0.45,
+    "distortion": 0.0,
+    "mix": 0.5,
+    "lowCut": 280,
+    "monoBass": 0
+   },
+   "master": 0.5617,
+   "unison": {
+    "voices": 2,
+    "detune": 0.08,
+    "width": 0.7
    },
    "velocity": {
     "toAmp": 0.4,
