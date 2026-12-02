@@ -30,13 +30,14 @@ public:
     static bool isStoreConfigured();
 
 private:
-    struct VerifyResult { bool ok = false; bool networkError = false; int uses = 0; juce::String email, message; };
+    struct VerifyResult { bool ok = false; bool networkError = false; bool revoked = false; int uses = 0; juce::String email, message; };
     static VerifyResult verify (const juce::String& key, bool incrementUses);
 
     void load();
     void save() const;
     juce::String checksum (const juce::String& key, const juce::String& mail) const;
     static juce::File getLicenseFile();
+    static juce::File getBackupFile();   // second copy, restores the activation if the main file disappears
 
     std::atomic<bool> activated { false }, busy { false };
     juce::String licenseKey, email, statusMessage;

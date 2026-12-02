@@ -129,6 +129,8 @@ VoiceParams RatoProcessor::snapshotParams()
     vp.lfo1Beats = syncBeats ((int) p (id::lfoSync)->load());
     vp.lfo2Shape = (int) p (id::lfo2Shape)->load();
     vp.lfo2Beats = syncBeats ((int) p (id::lfo2Sync)->load());
+    vp.lfo1Retrig = p (id::lfoRetrig)->load() > 0.5f;
+    vp.lfo2Retrig = p (id::lfo2Retrig)->load() > 0.5f;
     vp.lfo2Hz = lfoHz (p (id::lfo2Rate)->load());
     vp.modWheel = modWheel;
     for (int i = 0; i < numMacros; ++i)
@@ -256,9 +258,11 @@ void RatoProcessor::renderVoices (float* left, float* right, int numSamples, int
         vp.bpm = blockBpm;
         vp.hostPlaying = hostPlaying;
         vp.ppq = blockPpq + (double) (blockOffset + pos + n / 2) / currentSampleRate * blockBpm / 60.0;
+        vp.songSeconds = songSeconds;
         for (auto& v : voices)
             v.render (left + pos, right + pos, n, vp);
         pos += n;
+        songSeconds += (double) n / currentSampleRate;
     }
 }
 

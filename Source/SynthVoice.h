@@ -37,6 +37,8 @@ struct VoiceParams
     float lfo2Hz = 1.0f;
     double bpm = 120.0, ppq = 0.0;
     bool  hostPlaying = false;
+    bool  lfo1Retrig = true, lfo2Retrig = true;
+    double songSeconds = 0.0;   // running time, for free-running (non-retriggered) LFOs
     float modWheel = 0.0f;
     float macro[numMacros] {};
     struct Slot { int src = 0, dst = 0; float amount = 0.0f; };
@@ -166,7 +168,7 @@ private:
 
     Envelope ampEnv, filterEnv, modEnv;
     float lfo2Phase = 0.0f, lfo1Hold = 0.0f, lfo2Hold = 0.0f, lastEnv2 = 0.0f, lastEnv3 = 0.0f;
-    float advanceLfo (float& lfoPh, float& hold, int shape, double beats, float hz, float seconds, const VoiceParams& p);
+    float advanceLfo (float& lfoPh, float& hold, int shape, double beats, float hz, float seconds, bool retrig, const VoiceParams& p);
     Svf svf[2][2];          // [channel][stage]
     Svf formant[2][3];      // [channel][formant]
     float ladder[2][4] {};  // [channel][stage] one-pole states

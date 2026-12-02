@@ -198,11 +198,16 @@ void Voice::kill()
 
 // One LFO step per render block. Tempo-synced LFOs follow the host's beat position while
 // it plays (so a 1/4 pump always lands on the beat); otherwise they run from the note start.
-float Voice::advanceLfo (float& lfoPh, float& hold, int shape, double beats, float hz, float seconds, const VoiceParams& p)
+float Voice::advanceLfo (float& lfoPh, float& hold, int shape, double beats, float hz, float seconds, bool retrig, const VoiceParams& p)
 {
     const float previous = lfoPh;
     if (beats > 0.0 && p.hostPlaying)
         lfoPh = (float) std::fmod (p.ppq / beats, 1.0);
+    else if (! retrig)   // free running: every note shares one LFO, so movement continues across notes (arps, risers)
+    {
+        const double rate = beats > 0.0 ? p.bpm / 60.0 / beats : (double) hz;
+        lfoPh = (float) std::fmod (p.songSeconds * rate, 1.0);
+    }
     else
     {
         const float rate = beats > 0.0 ? (float) (p.bpm / 60.0 / beats) : hz;
@@ -239,8 +244,8 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
         currentNote = targetNote;
 
     // ---- LFOs (evaluated once per block, they are slow) ----
-    const float lfo1Raw = advanceLfo (lfoPhase, lfo1Hold, p.lfo1Shape, p.lfo1Beats, p.lfoHz, blockSeconds, p);
-    const float lfo2Raw = advanceLfo (lfo2Phase, lfo2Hold, p.lfo2Shape, p.lfo2Beats, p.lfo2Hz, blockSeconds, p);
+    const float lfo1Raw = advanceLfo (lfoPhase, lfo1Hold, p.lfo1Shape, p.lfo1Beats, p.lfoHz, blockSeconds, p.lfo1Retrig, p);
+    const float lfo2Raw = advanceLfo (lfo2Phase, lfo2Hold, p.lfo2Shape, p.lfo2Beats, p.lfo2Hz, blockSeconds, p.lfo2Retrig, p);
     const float lfo = lfo1Raw * p.lfoAmount;
 
     const float lfoPitch  = p.lfoTarget == ToPitch  ? lfo * 2.0f : 0.0f;

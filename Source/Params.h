@@ -88,6 +88,8 @@ namespace id
     inline const juce::String lfo2Rate    = "lfo2_rate";
     inline const juce::String lfo2Shape   = "lfo2_shape";
     inline const juce::String lfo2Sync    = "lfo2_sync";
+    inline const juce::String lfoRetrig   = "lfo_retrig";    // on: restart on every note; off: one free-running LFO for all notes
+    inline const juce::String lfo2Retrig  = "lfo2_retrig";
     inline juce::String macro (int i)  { return "macro" + juce::String (i + 1); }
     inline juce::String modSrc (int i) { return "mod" + juce::String (i + 1) + "_src"; }
     inline juce::String modDst (int i) { return "mod" + juce::String (i + 1) + "_dst"; }

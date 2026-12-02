@@ -32,6 +32,12 @@ juce::File LicenseManager::getLicenseFile()
                .getChildFile ("MAYFAR").getChildFile ("RATO").getChildFile ("license.xml");
 }
 
+juce::File LicenseManager::getBackupFile()
+{
+    return juce::File::getSpecialLocation (juce::File::userMusicDirectory)
+               .getChildFile ("RATO").getChildFile (".license-backup.xml");
+}
+
 juce::String LicenseManager::checksum (const juce::String& key, const juce::String& mail) const
 {
     const auto text = key + "|" + mail + "|" + machineFingerprint() + "|" + salt;
@@ -40,8 +46,11 @@ juce::String LicenseManager::checksum (const juce::String& key, const juce::Stri
 
 void LicenseManager::load()
 {
-    if (auto xml = juce::XmlDocument::parse (getLicenseFile()))
+    for (const auto& file : { getLicenseFile(), getBackupFile() })
     {
+        auto xml = juce::XmlDocument::parse (file);
+        if (xml == nullptr)
+            continue;
         const auto key  = xml->getStringAttribute ("key");
         const auto mail = xml->getStringAttribute ("email");
         const auto check = xml->getStringAttribute ("check");
@@ -52,17 +61,20 @@ void LicenseManager::load()
             email = mail;
             lastCheckMs = xml->getStringAttribute ("lastCheck").getLargeIntValue();
             activated = true;
-            if (check == legacy) save();   // upgrade to the stable fingerprint
+            // upgrade a legacy fingerprint, and rewrite whichever copy was missing
+            if (check == legacy || ! getLicenseFile().existsAsFile() || ! getBackupFile().existsAsFile())
+                save();
+            return;
         }
     }
 }
 
 void LicenseManager::save() const
 {
-    auto file = getLicenseFile();
     if (! activated)
     {
-        file.deleteFile();
+        getLicenseFile().deleteFile();
+        getBackupFile().deleteFile();
         return;
     }
     juce::XmlElement xml ("RATOLicense");
@@ -70,8 +82,11 @@ void LicenseManager::save() const
     xml.setAttribute ("email", email);
     xml.setAttribute ("lastCheck", juce::String (lastCheckMs));
     xml.setAttribute ("check", checksum (licenseKey, email));
-    file.getParentDirectory().createDirectory();
-    xml.writeTo (file);
+    for (const auto& file : { getLicenseFile(), getBackupFile() })
+    {
+        file.getParentDirectory().createDirectory();
+        xml.writeTo (file);
+    }
 }
 
 LicenseManager::VerifyResult LicenseManager::verify (const juce::String& key, bool incrementUses)
@@ -94,9 +109,17 @@ LicenseManager::VerifyResult LicenseManager::verify (const juce::String& key, bo
     }
 
     const auto json = juce::JSON::parse (stream->readEntireStreamAsString());
+    if (! json.isObject() || ! json.hasProperty ("success"))
+    {
+        // not a Gumroad answer at all (captive portal, proxy, outage page): never treat this as a bad key
+        r.networkError = true;
+        r.message = "The activation server is not responding. Try again in a minute.";
+        return r;
+    }
     if (! (bool) json["success"])
     {
-        r.networkError = (status >= 500 || status == 0);
+        r.networkError = (status >= 500 || status == 0 || status == 429);
+        r.revoked = (status == 404);   // Gumroad: this key does not exist for this product
         r.message = r.networkError ? juce::String ("The activation server is not responding. Try again in a minute.")
                                    : juce::String ("This license key is not valid for RATO. Check it and try again.");
         return r;
@@ -106,6 +129,7 @@ LicenseManager::VerifyResult LicenseManager::verify (const juce::String& key, bo
     if ((bool) purchase["refunded"] || (bool) purchase["chargebacked"] || (bool) purchase["disputed"])
     {
         r.message = "This purchase was refunded or disputed, so the key is no longer active.";
+        r.revoked = true;
         return r;
     }
 
@@ -193,12 +217,12 @@ void LicenseManager::recheckIfDue()
         juce::MessageManager::callAsync ([this, check, keepAlive]
         {
             busy = false;
-            if (check.networkError)
-                return;                       // offline: keep working, try again next time
             if (check.ok)
                 lastCheckMs = juce::Time::currentTimeMillis();
+            else if (check.revoked)
+                activated = false;            // Gumroad clearly says: refunded, disputed or unknown key
             else
-                activated = false;            // refunded, disputed or revoked
+                return;                       // offline or an unclear answer: keep working, try again next time
             save();
             sendChangeMessage();
         });

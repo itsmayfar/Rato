@@ -108,6 +108,8 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
     unit (id::lfo2Rate, "LFO 2 Rate", 0.4f, lfoFmt);
     layout.add (std::make_unique<AudioParameterChoice> (ParameterID { id::lfo2Shape, version }, "LFO 2 Shape", lfoShapes, 0));
     layout.add (std::make_unique<AudioParameterChoice> (ParameterID { id::lfo2Sync, version }, "LFO 2 Sync", lfoSyncs, 0));
+    layout.add (std::make_unique<AudioParameterBool> (ParameterID { id::lfoRetrig, version }, "LFO Retrigger", true));
+    layout.add (std::make_unique<AudioParameterBool> (ParameterID { id::lfo2Retrig, version }, "LFO 2 Retrigger", true));
     for (int i = 0; i < numMacros; ++i)
         layout.add (std::make_unique<AudioParameterFloat> (ParameterID { id::macro (i), version }, "Macro " + String (i + 1),
                                                            NormalisableRange<float> (0.0f, 1.0f), 0.0f,

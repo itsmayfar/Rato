@@ -1262,6 +1262,14 @@ Content::Content (RatoProcessor& p)
         box.addItemList (items, 1);
         comboAttachments.push_back (std::make_unique<ComboAttachment> (apvts, pid, box));
     };
+    for (auto* b : { &lfo1Retrig, &lfo2Retrig })
+    {
+        b->setClickingTogglesState (true);
+        b->setTooltip ("On: the LFO restarts with every note.  Off: one free-running LFO for all notes (smooth movement across arps and chords).");
+        addAndMakeVisible (b);
+    }
+    lfo1RetrigAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (apvts, id::lfoRetrig, lfo1Retrig);
+    lfo2RetrigAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (apvts, id::lfo2Retrig, lfo2Retrig);
     combo (lfo1Shape, lfoShapes, id::lfoShape);
     combo (lfo1Sync, lfoSyncs, id::lfoSync);
     combo (lfo1TargetM, lfoTargets, id::lfoTarget);
@@ -1286,7 +1294,7 @@ Content::Content (RatoProcessor& p)
     modPageComponents.insert (modPageComponents.end(), {
         &env2Display, &env3Display, &lfo1ModDisplay, &lfo2Display, &env2A, &env2D, &env2S, &env2R,
         &env3A, &env3D, &env3S, &env3R, &lfo1RateM, &lfo1AmountM, &lfo2RateK,
-        &lfo1Shape, &lfo1Sync, &lfo1TargetM, &lfo2Shape, &lfo2Sync });
+        &lfo1Shape, &lfo1Sync, &lfo1TargetM, &lfo2Shape, &lfo2Sync, &lfo1Retrig, &lfo2Retrig });
     for (auto* c : modPageComponents) addChildComponent (c);
 
     synthPage = { &filterDisplay, &envDisplay, &lfoDisplay, &filterButtons[0], &filterButtons[1], &filterButtons[2], &filterButtons[3], &filterButtons[4],
@@ -1725,20 +1733,22 @@ void Content::resized()
         envPanel (env2Bounds, env2Display, { &env2A, &env2D, &env2S, &env2R });
         envPanel (env3Bounds, env3Display, { &env3A, &env3D, &env3S, &env3R });
 
-        auto lfoPanel = [&] (juce::Rectangle<int> b, Display& d, juce::ComboBox& shape, juce::ComboBox& sync)
+        auto lfoPanel = [&] (juce::Rectangle<int> b, Display& d, juce::ComboBox& shape, juce::ComboBox& sync, juce::Button& retrig)
         {
             auto inner = b.reduced (12, 8);
             auto top = inner.removeFromTop (20);
             sync.setBounds (top.removeFromRight (62));
             top.removeFromRight (6);
             shape.setBounds (top.removeFromRight (72));
+            top.removeFromRight (6);
+            retrig.setBounds (top.removeFromRight (54));
             d.setBounds (inner.removeFromTop (38).withTrimmedTop (4));
             return inner.withTrimmedTop (8);
         };
-        auto l1 = lfoPanel (lfo1Bounds, lfo1ModDisplay, lfo1Shape, lfo1Sync);
+        auto l1 = lfoPanel (lfo1Bounds, lfo1ModDisplay, lfo1Shape, lfo1Sync, lfo1Retrig);
         lfo1TargetM.setBounds (l1.removeFromLeft (76).withSizeKeepingCentre (76, 22));
         knobRow (l1, { &lfo1RateM, &lfo1AmountM });
-        auto l2 = lfoPanel (lfo2Bounds, lfo2Display, lfo2Shape, lfo2Sync);
+        auto l2 = lfoPanel (lfo2Bounds, lfo2Display, lfo2Shape, lfo2Sync, lfo2Retrig);
         lfo2RateK.setBounds (l2.removeFromRight (62));
 
         auto inner = matrixBounds.reduced (12, 8);

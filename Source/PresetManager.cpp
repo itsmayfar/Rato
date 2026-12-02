@@ -210,6 +210,8 @@ void PresetManager::applyPresetData (const juce::var& d)
     setParam (id::lfo2Rate,  num (l2["rate"], 0.4f));
     setParam (id::lfo2Shape, (float) juce::jmax (0, lfoShapes.indexOf (l2["shape"].toString())));
     setParam (id::lfo2Sync,  (float) juce::jmax (0, lfoSyncs.indexOf (l2["sync"].toString())));
+    setParam (id::lfoRetrig,  l.hasProperty ("retrigger")  ? ((bool) l["retrigger"]  ? 1.0f : 0.0f) : 1.0f);
+    setParam (id::lfo2Retrig, l2.hasProperty ("retrigger") ? ((bool) l2["retrigger"] ? 1.0f : 0.0f) : 1.0f);
 
     const auto* macros = d["macros"].getArray();
     for (int i = 0; i < numMacros; ++i)

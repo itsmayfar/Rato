@@ -288,6 +288,8 @@ private:
     Display env2Display, env3Display, lfo1ModDisplay, lfo2Display;
     Knob env2A, env2D, env2S, env2R, env3A, env3D, env3S, env3R, lfo1RateM, lfo1AmountM, lfo2RateK;
     juce::ComboBox lfo1Shape, lfo1Sync, lfo1TargetM, lfo2Shape, lfo2Sync;
+    juce::TextButton lfo1Retrig { "RETRIG" }, lfo2Retrig { "RETRIG" };
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> lfo1RetrigAttachment, lfo2RetrigAttachment;
     std::vector<std::unique_ptr<ComboAttachment>> comboAttachments;
     struct ModSlot
     {

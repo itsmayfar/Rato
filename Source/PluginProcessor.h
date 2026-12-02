@@ -66,6 +66,7 @@ private:
     void resetDsp();
     float monoBassState[2][4][2] {};   // [channel][LP1, LP2, HP1, HP2][state]
     bool prepared = false;
+    double songSeconds = 0.0;
     void startNote (int note, float velocity);
     void stopNote (int note);
     void renderVoices (float* left, float* right, int numSamples, int blockOffset);
