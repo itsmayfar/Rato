@@ -384,9 +384,127 @@ def deep_house():
                vel=(0.55, 0.2), fx=dict(reverb=0.32, reverbSize=0.6, delay=0.15, chorus=0.35, mix=0.5, lowCut=200), gain_db=-6.0),
     ]
 
+
+def emotional():
+    C = "Emotional"
+    pump = dict(rate=1.0, amount=0.45, target="Volume", shape="Saw", sync="1/4")
+    soft_fx = dict(reverb=0.4, reverbSize=0.7, delay=0.25, chorus=0.2, mix=0.5, lowCut=250)
+    return [
+        # ---------- bass: melodic house ----------
+        preset("EMO Rolling Melodic Bass", C,
+               [osc("Saw", 0, -0.04, level=0.4), osc("Saw", 0, 0.04, level=0.35), osc("Sine", 0, level=0.7)],
+               mode="Ladder", cutoff=380, reso=0.25, drive=0.3, envamt=0.35, amp=(0.001, 0.25, 0.4, 0.08), fenv=(0.0, 0.12, 0.05, 0.08),
+               lfo1=pump, uni=(3, 0.1, 0.9), mono=True, vel=(0.3, 0.3), fx=dict(distortion=0.1, monoBass=120), gain_db=3.0,
+               mods=[("Macro 1", "Cutoff", 0.45)]),
+        preset("EMO Warm Sub Bass", C,
+               [osc("Sine", 0, level=0.85), osc("Triangle", 0, level=0.3), osc("Saw", 12, 0.05, level=0.06)],
+               cutoff=700, reso=0.05, envamt=0.15, amp=(0.003, 0.6, 0.85, 0.15), fenv=(0.0, 0.3, 0.3, 0.2),
+               lfo1=pump, mono=True, glide_s=0.04, fx=dict(monoBass=120), gain_db=2.0),
+        preset("EMO Analog Pulse Bass", C,
+               [osc("Square", 0, shape=0.55, level=0.45), osc("Sine", 0, level=0.7)],
+               mode="Ladder", cutoff=420, reso=0.3, drive=0.25, envamt=0.3, amp=(0.001, 0.35, 0.55, 0.08), fenv=(0.0, 0.15, 0.1, 0.08),
+               lfo1=pump, uni=(3, 0.1, 0.9), mono=True, fx=dict(distortion=0.08, chorus=0.1, monoBass=120), gain_db=3.0,
+               mods=[("Macro 1", "Cutoff", 0.45)]),
+        preset("EMO Dark Groove Bass", C,
+               [osc("Saw", 0, level=0.45), osc("Sine", 0, level=0.7), osc("Square", -12, shape=0.3, level=0.15)],
+               mode="Ladder", cutoff=260, reso=0.35, drive=0.4, envamt=0.3, amp=(0.001, 0.4, 0.7, 0.1), fenv=(0.0, 0.2, 0.15, 0.1),
+               lfo1=pump, lfo2=dict(rate=0.15, shape="Triangle"), mods=[("LFO 2", "Cutoff", 0.1), ("Macro 1", "Cutoff", 0.4)],
+               mono=True, glide_s=0.03, fx=dict(distortion=0.12, monoBass=120), gain_db=2.0),
+
+        # ---------- leads ----------
+        preset("EMO Soft Saw Lead", C,
+               [osc("Saw", 0, -0.05, level=0.45), osc("Saw", 0, 0.05, level=0.45), osc("Sine", -12, level=0.15)],
+               cutoff=1600, reso=0.1, envamt=0.15, amp=(0.02, 0.5, 0.8, 0.4), fenv=(0.02, 0.4, 0.6, 0.3),
+               lfo1=dict(rate=5.0, amount=0.04, target="Pitch"), uni=(3, 0.1, 0.8), mono=True, glide_s=0.06,
+               fx=dict(reverb=0.4, reverbSize=0.7, delay=0.35, chorus=0.15, mix=0.5, lowCut=300), gain_db=-4.0,
+               mods=[("Macro 1", "Cutoff", 0.4)]),
+        preset("EMO Glow Square Lead", C,
+               [osc("Square", 0, shape=0.3, level=0.5), osc("Sine", 12, level=0.15), osc("Triangle", 0, level=0.2)],
+               cutoff=1200, reso=0.2, envamt=0.2, amp=(0.01, 0.5, 0.75, 0.35), fenv=(0.0, 0.3, 0.5, 0.3),
+               lfo2=dict(rate=0.25, shape="Triangle"), mods=[("LFO 2", "Osc 1 Shape", 0.25), ("Macro 1", "Cutoff", 0.4)],
+               mono=True, glide_s=0.05, fx=dict(reverb=0.38, reverbSize=0.65, delay=0.35, chorus=0.2, mix=0.5, lowCut=300), gain_db=-2.0),
+        preset("EMO Choir Vocal Lead", C,
+               [osc("Saw", 0, -0.04, level=0.5), osc("Saw", 0, 0.04, level=0.4), osc("Noise", 0, shape=0.7, level=0.04)],
+               mode="Formant", cutoff=600, reso=0.5, envamt=0.15, amp=(0.04, 0.5, 0.85, 0.5), fenv=(0.05, 0.6, 0.6, 0.4),
+               lfo1=dict(rate=5.0, amount=0.04, target="Pitch"), lfo2=dict(rate=0.2, shape="Sine"), mods=[("LFO 2", "Cutoff", 0.15)],
+               uni=(3, 0.1, 0.8), mono=True, glide_s=0.08, fx=dict(soft_fx, reverb=0.45, delay=0.3), gain_db=-2.0),
+
+        # ---------- plucks ----------
+        preset("EMO Teardrop Pluck", C,
+               [osc("Triangle", 0, level=0.5), osc("Sine", 12, shape=0.15, level=0.25), osc("Saw", 0, 0.04, level=0.1)],
+               cutoff=1100, reso=0.12, envamt=0.3, amp=(0.002, 0.6, 0.0, 0.5), fenv=(0.0, 0.25, 0.0, 0.3),
+               vel=(0.5, 0.3), fx=soft_fx, gain_db=-1.0, mods=[("Macro 1", "Cutoff", 0.45)]),
+        preset("EMO Felt Pluck", C,
+               [osc("Piano", 0, shape=0.05, level=0.7), osc("Sine", 12, level=0.05)],
+               cutoff=1800, reso=0.0, amp=(0.002, 0.9, 0.0, 0.5), vel=(0.55, 0.2),
+               fx=dict(soft_fx, delay=0.3), gain_db=0.0),
+        preset("EMO Echo Bell Pluck", C,
+               [osc("Sine", 0, shape=0.0, level=0.5), osc("Sine", 24, level=0.05), osc("Triangle", 12, level=0.12)],
+               cutoff=2200, reso=0.05, amp=(0.002, 0.9, 0.0, 0.6), menv=(0.0, 0.12, 0.0, 0.1),
+               mods=[("Env 3", "Osc 1 Shape", 0.4)], fx=dict(soft_fx, delay=0.4, reverb=0.45), gain_db=-1.0),
+
+        # ---------- piano ----------
+        preset("EMO Felt Piano", C, [osc("Piano", 0, shape=0.0, level=0.85)],
+               cutoff=1700, reso=0.0, keytrack=0.6, amp=(0.003, 6.0, 1.0, 0.6), vel=(0.6, 0.25),
+               fx=dict(reverb=0.45, reverbSize=0.75, chorus=0.05, mix=0.5, lowCut=150), gain_db=-6.0),
+        preset("EMO Night Grand Piano", C, [osc("Piano", 0, shape=0.4, level=0.85)],
+               filter_on=False, amp=(0.001, 6.0, 1.0, 0.5), vel=(0.65, 0.0),
+               fx=dict(reverb=0.38, reverbSize=0.7, delay=0.12, mix=0.5, lowCut=150), gain_db=-6.0),
+
+        # ---------- pads ----------
+        preset("EMO Breathing Pad", C,
+               [osc("Saw", 0, -0.08, level=0.35), osc("Saw", 0, 0.08, level=0.35), osc("Triangle", 12, level=0.12), osc("Noise", 0, shape=0.8, level=0.02)],
+               cutoff=900, reso=0.1, envamt=0.1, amp=(0.8, 1.0, 0.9, 1.2), fenv=(1.0, 1.0, 0.8, 1.0),
+               lfo2=dict(rate=0.12, shape="Sine"), mods=[("LFO 2", "Cutoff", 0.15), ("LFO 2", "Volume", 0.08), ("Macro 1", "Cutoff", 0.4)],
+               uni=(3, 0.12, 0.9), fx=dict(reverb=0.45, reverbSize=0.8, chorus=0.3, mix=0.5, lowCut=300), gain_db=-6.0),
+        preset("EMO Choir Pad", C,
+               [osc("Saw", 0, -0.06, level=0.4), osc("Saw", 0, 0.06, level=0.4), osc("Noise", 0, shape=0.6, level=0.03)],
+               mode="Formant", cutoff=480, reso=0.45, amp=(0.6, 1.0, 0.9, 1.2), lfo2=dict(rate=0.1, shape="Triangle"),
+               mods=[("LFO 2", "Cutoff", 0.2)], uni=(4, 0.12, 1.0),
+               fx=dict(reverb=0.5, reverbSize=0.85, chorus=0.3, mix=0.5, lowCut=300), gain_db=-4.0),
+        preset("EMO Sunrise Strings", C,
+               [osc("Saw", 0, -0.1, level=0.35), osc("Saw", 0, 0.1, level=0.35), osc("Saw", 12, 0.05, level=0.12)],
+               cutoff=1500, reso=0.05, envamt=0.1, amp=(0.4, 1.0, 0.9, 0.9), fenv=(0.5, 1.0, 0.8, 0.8),
+               lfo1=dict(rate=5.0, amount=0.02, target="Pitch"), uni=(4, 0.14, 1.0),
+               fx=dict(reverb=0.42, reverbSize=0.75, chorus=0.35, mix=0.5, lowCut=300), gain_db=-7.0),
+
+        # ---------- arps (Macro 1 = rise) ----------
+        dict(preset("EMO Melodic Rising Arp", C,
+               [osc("Saw", 0, -0.04, level=0.4), osc("Triangle", 12, level=0.25), osc("Sine", -12, level=0.15)],
+               cutoff=300, reso=0.25, envamt=0.3, amp=(0.001, 0.25, 0.0, 0.25), fenv=(0.0, 0.12, 0.0, 0.1),
+               uni=(2, 0.1, 0.8), fx=dict(soft_fx, delay=0.3), gain_db=1.0,
+               mods=[("Macro 1", "Cutoff", 1.0), ("Macro 1", "Resonance", 0.25), ("Macro 1", "Volume", 0.35)]),
+             arp={"enabled": True, "rate": "1/16", "octaves": 2}),
+        dict(preset("EMO Glass Cascade Arp", C,
+               [osc("Sine", 0, shape=0.0, level=0.45), osc("Triangle", 12, level=0.2), osc("Sine", 19, level=0.06)],
+               cutoff=800, reso=0.1, amp=(0.001, 0.4, 0.0, 0.35), menv=(0.0, 0.1, 0.0, 0.1),
+               mods=[("Env 3", "Osc 1 Shape", 0.4), ("Macro 1", "Osc 1 Shape", 0.5), ("Macro 1", "Cutoff", 0.8), ("Macro 1", "Volume", 0.3)],
+               fx=dict(soft_fx, delay=0.35, reverb=0.45), gain_db=0.0),
+             arp={"enabled": True, "rate": "1/16", "octaves": 2}),
+        dict(preset("EMO Pulse Rising Arp", C,
+               [osc("Square", 0, shape=0.5, level=0.45), osc("Sine", 12, level=0.15)],
+               mode="Ladder", cutoff=280, reso=0.35, envamt=0.3, amp=(0.001, 0.2, 0.0, 0.2), fenv=(0.0, 0.12, 0.0, 0.1),
+               lfo1=pump, fx=dict(soft_fx, delay=0.3), gain_db=2.0,
+               mods=[("Macro 1", "Cutoff", 0.95), ("Macro 1", "Volume", 0.3)]),
+             arp={"enabled": True, "rate": "1/8", "octaves": 2}),
+
+        # ---------- keys ----------
+        preset("EMO Soft Rhodes", C,
+               [osc("Sine", 0, shape=0.3, level=0.6), osc("Triangle", 12, level=0.15), osc("Saw", 0, 0.05, level=0.06)],
+               cutoff=2000, reso=0.05, envamt=0.15, amp=(0.004, 1.6, 0.35, 0.6), fenv=(0.0, 0.6, 0.2, 0.4),
+               menv=(0.0, 0.25, 0.0, 0.2), mods=[("Env 3", "Osc 1 Shape", 0.3), ("Velocity", "Osc 1 Shape", 0.15)],
+               lfo1=dict(rate=4.0, amount=0.06, target="Volume"), vel=(0.55, 0.25),
+               fx=dict(reverb=0.38, reverbSize=0.65, chorus=0.4, delay=0.1, mix=0.5, lowCut=200), gain_db=-4.0),
+        preset("EMO Dream Keys", C,
+               [osc("Wavetable", 0, shape=0.2, level=0.45), osc("Sine", 12, level=0.15), osc("Triangle", 0, level=0.2)],
+               cutoff=1400, reso=0.1, envamt=0.15, amp=(0.01, 1.5, 0.5, 0.8), fenv=(0.0, 0.8, 0.4, 0.6),
+               lfo2=dict(rate=0.2, shape="Triangle"), mods=[("LFO 2", "Osc 1 Shape", 0.2)],
+               fx=dict(reverb=0.45, reverbSize=0.75, chorus=0.3, delay=0.2, mix=0.5, lowCut=250), gain_db=-4.0),
+    ]
+
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
-    for name, fn in (("deep_house", deep_house),):
+    for name, fn in (("deep_house", deep_house), ("emotional", emotional)):
         bank = {"plugin": "RATO", "bank": name, "presets": fn()}
         with open(os.path.join(here, name + ".json"), "w") as fp:
             json.dump(bank, fp, indent=1)
