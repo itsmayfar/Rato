@@ -1643,7 +1643,7 @@
     "lowCut": 280,
     "monoBass": 0
    },
-   "master": 0.9162,
+   "master": 0.7533,
    "unison": {
     "voices": 1,
     "detune": 0.1,
@@ -3785,21 +3785,21 @@
      "pitch": 0,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.669
+     "level": 0.55
     },
     {
      "wave": "Sine",
      "pitch": 0,
      "fine": 0.0,
      "shape": 0.0,
-     "level": 0.73
+     "level": 0.6
     },
     {
      "wave": "Square",
      "pitch": 12,
      "fine": 0.0,
      "shape": 0.4,
-     "level": 0.146
+     "level": 0.12
     },
     {
      "wave": "Sine",
@@ -3881,7 +3881,7 @@
     "lowCut": 150,
     "monoBass": 120
    },
-   "master": 0.9988,
+   "master": 0.9109,
    "unison": {
     "voices": 3,
     "detune": 0.1,

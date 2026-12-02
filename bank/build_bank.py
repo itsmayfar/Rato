@@ -459,7 +459,7 @@ def emotional():
         preset("EMO Lullaby Pluck", C,
                [osc("Square", 0, shape=0.4, level=0.25), osc("Triangle", 0, level=0.35), osc("Sine", 12, level=0.12)],
                cutoff=900, reso=0.05, envamt=0.25, amp=(0.005, 0.8, 0.0, 0.9), fenv=(0.0, 0.3, 0.0, 0.4),
-               lfo1=dict(tape, amount=0.008, target="Pitch"), fx=dict(space, delay=0.3, chorus=0.4), gain_db=4.5),
+               lfo1=dict(tape, amount=0.008, target="Pitch"), fx=dict(space, delay=0.3, chorus=0.4), gain_db=1.1),
 
         # ======================= LIGHT CHORDS =======================
         preset("EMO Light Chords", C,
@@ -566,7 +566,7 @@ def emotional():
                cutoff=1200, reso=0.25, envamt=0.25, amp=(0.001, 0.6, 0.8, 0.15), fenv=(0.0, 0.3, 0.3, 0.15),
                lfo2=dict(rate=1.0, shape="Sine", sync="1/16T"), mods=[("LFO 2", "Volume", 0.22), ("LFO 2", "Osc 3 Level", 0.6)],
                lfo1=dict(rate=1.0, amount=0.35, target="Volume", shape="Saw", sync="1/4"),
-               uni=(3, 0.1, 0.9), mono=True, glide_s=0.03, fx=dict(chorus=0.15, monoBass=120), gain_db=7.7),
+               uni=(3, 0.1, 0.9), mono=True, glide_s=0.03, fx=dict(chorus=0.15, monoBass=120), gain_db=4.4),
     ]
 
 if __name__ == "__main__":
