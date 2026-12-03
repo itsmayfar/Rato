@@ -245,7 +245,7 @@ private:
 
     // ---- macros + toolbar (shown on both pages) ----
     std::array<std::unique_ptr<Knob>, numMacros> macros;
-    juce::TextButton undoButton { "UNDO" }, redoButton { "REDO" }, aButton { "A" }, bButton { "B" },
+    juce::TextButton aButton { "A" }, bButton { "B" },
                      copyButton { "COPY" }, randomButton { "RANDOM" };
     StarButton starButton;
     juce::Rectangle<int> macroBounds, toolBounds;

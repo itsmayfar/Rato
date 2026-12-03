@@ -1168,21 +1168,17 @@ Content::Content (RatoProcessor& p)
     }
 
     // ---- toolbar ----
-    for (auto* b : { &undoButton, &redoButton, &aButton, &bButton, &copyButton, &randomButton })
+    for (auto* b : { &aButton, &bButton, &copyButton, &randomButton })
     {
         b->setClickingTogglesState (false);
         addAndMakeVisible (b);
     }
     addAndMakeVisible (starButton);
-    undoButton.setTooltip ("Undo the last change");
-    redoButton.setTooltip ("Redo");
     aButton.setTooltip ("Compare: sound A");
     bButton.setTooltip ("Compare: sound B (starts as a copy of A)");
     copyButton.setTooltip ("Copy the sound you hear now into the other slot");
     randomButton.setTooltip ("Random preset from the same category  (Shift-click: from any category)");
     starButton.setTooltip ("Add this preset to your favourites");
-    undoButton.onClick = [this] { proc.undoManager.undo(); };
-    redoButton.onClick = [this] { proc.undoManager.redo(); };
     aButton.onClick = [this] { proc.selectAB (0); presetBar.refresh(); };
     bButton.onClick = [this] { proc.selectAB (1); presetBar.refresh(); };
     copyButton.onClick = [this] { proc.copyToOtherSlot(); };
@@ -1335,8 +1331,6 @@ void Content::timerCallback()
     // a new undo step whenever no mouse button is held (a knob drag is one step, a preset change another)
     if (! juce::ModifierKeys::currentModifiers.isAnyMouseButtonDown())
         proc.undoManager.beginNewTransaction();
-    undoButton.setEnabled (proc.undoManager.canUndo());
-    redoButton.setEnabled (proc.undoManager.canRedo());
     aButton.setToggleState (proc.getABSlot() == 0, juce::dontSendNotification);
     bButton.setToggleState (proc.getABSlot() == 1, juce::dontSendNotification);
     copyButton.setButtonText (proc.getABSlot() == 0 ? "A > B" : "B > A");
@@ -1531,7 +1525,7 @@ void Content::paint (juce::Graphics& g)
     g.setFont (uiFont (13.0f, true).withExtraKerningFactor (0.08f));
     g.drawText ("MACROS", macroBounds.getX() + 14, macroBounds.getY(), 80, macroBounds.getHeight(), juce::Justification::centredLeft);
     g.setColour (colour::border);
-    for (auto* c : std::initializer_list<juce::Component*> { &undoButton, &aButton, &starButton })
+    for (auto* c : std::initializer_list<juce::Component*> { &aButton, &starButton })
         g.drawVerticalLine (c->getX() - 11, (float) toolBounds.getY() + 16.0f, (float) toolBounds.getBottom() - 16.0f);
 
     for (int i = 0; i < numOscillators; ++i)
@@ -1636,8 +1630,6 @@ void Content::resized()
         auto place = [&row] (juce::Component& c, int w, int gapAfter) { c.setBounds (row.removeFromLeft (w)); row.removeFromLeft (gapAfter); };
         place (synthTab, 62, 6);
         place (modTab, 52, 22);
-        place (undoButton, 58, 6);
-        place (redoButton, 58, 22);
         place (aButton, 30, 4);
         place (bButton, 30, 6);
         place (copyButton, 58, 22);
