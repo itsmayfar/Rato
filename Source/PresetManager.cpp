@@ -27,8 +27,8 @@ PresetManager::PresetManager (juce::AudioProcessorValueTreeState& state) : apvts
 
     // 20 demo presets spread over the main categories
     const std::pair<const char*, int> demoPlan[] = {
-        { "Emotional", 3 }, { "Deep House", 3 }, { "Bass", 2 }, { "EDM", 2 }, { "Pluck", 2 },
-        { "Arp", 2 }, { "Pad", 2 }, { "Lead", 1 }, { "Keys", 1 }, { "Piano", 1 }, { "Brass", 1 } };
+        { "Bass", 3 }, { "EDM", 3 }, { "Pluck", 3 }, { "Pad", 3 }, { "Arp", 2 },
+        { "Lead", 2 }, { "Keys", 2 }, { "Piano", 1 }, { "Brass", 1 } };
     for (const auto& [category, count] : demoPlan)
     {
         int taken = 0;

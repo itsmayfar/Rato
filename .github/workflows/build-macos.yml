@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: "1.8.1"
+  VERSION: "1.9.0"
 
 jobs:
   macos:
@@ -99,6 +99,7 @@ jobs:
           cmake --build build --config Release --target RatoSnapshot -- -quiet 2>&1 | tail -20 > logs/snapshot-build.log
           S=$(find build -name RatoSnapshot -type f -perm -u+x -not -path "*Objects-normal*" | head -1)
           "$S" --stress 2>&1 | tee logs/stress.log
+          "$S" --audit Resources/presets.json 2>&1 | tee logs/audit-library.log
           for b in bank/*.json; do
             n=$(basename "$b" .json)
             "$S" --audit "$b" 2>&1 | tee "logs/audit-$n.log"
@@ -106,10 +107,10 @@ jobs:
             mkdir -p "logs/bank/$n"
             for f in bankwav/$n/*.wav; do afconvert -f m4af -d aac -b 192000 "$f" "logs/bank/$n/$(basename "${f%.wav}").m4a"; done
           done
-          "$S" logs/ui-pluck.png 217
-          "$S" logs/ui-emotional.png 0
-          "$S" logs/ui-mod.png 35 --mod
-          "$S" logs/ui-browser.png 34 --browser
+          "$S" logs/ui-pluck.png 130
+          "$S" logs/ui-pad.png 300
+          "$S" logs/ui-mod.png 50 --mod
+          "$S" logs/ui-browser.png 50 --browser
 
       - name: Build installer
         run: |
