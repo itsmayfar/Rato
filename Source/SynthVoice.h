@@ -174,6 +174,15 @@ private:
     float ladder[2][4] {};  // [channel][stage] one-pole states
     float ladderOut[2] {};
     PianoString piano[numOscillators];
+
+    // Values from the previous render block. Everything that is computed once per block
+    // (gain, levels, pitch, shape, cutoff) is ramped sample by sample from these, so
+    // modulation never "steps" (stepping every 32 samples made an audible ~1.4 kHz whine).
+    bool  smoothReady = false;
+    float prevGain = 0.0f, smoothGain = 0.0f, prevBaseOct = 0.0f, prevPan = 0.0f;
+    float prevLevel[numOscillators] {}, prevShape[numOscillators] {};
+    float prevInc[numOscillators][maxUnison] {};
+    int   prevCount[numOscillators] {};
     bool pianoStruck[numOscillators] {};
     juce::Random random;
 };

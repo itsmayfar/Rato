@@ -169,6 +169,7 @@ void Voice::noteOn (int midiNote, float vel, bool legato, juce::uint64 newOrder)
     lfoPhase = lfo2Phase = 0.0f;
     pitchEnvTime = 0.0f;
     for (auto& struck : pianoStruck) struck = false;   // every new note strikes the strings again
+    smoothReady = false;
     active = gate = true;
     ampEnv.noteOn();
     filterEnv.noteOn();
@@ -333,12 +334,34 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
     const float ampVel = 1.0f - p.velAmp * (1.0f - velocity);
     const float voiceGain = 0.35f * ampVel * lfoVolume * juce::jlimit (0.0f, 2.0f, 1.0f + m[DstVolume]);
     const float pan = juce::jlimit (-1.0f, 1.0f, m[DstPan]);
-    const float panL = juce::jmin (1.0f, 1.0f - pan), panR = juce::jmin (1.0f, 1.0f + pan);
     const float maxFc = 0.45f * fs;
     const float resoNow = juce::jlimit (0.0f, 1.0f, p.reso + m[DstReso]);
     const float ladderFeedback = 4.1f * resoNow;          // ~4 = self-oscillation
     const float formantK = 1.0f / (5.0f + 15.0f * resoNow);
     float formantG[3] { 0.1f, 0.2f, 0.3f };
+
+    if (! smoothReady)
+    {
+        prevGain = smoothGain = voiceGain;
+        prevBaseOct = baseOct;
+        prevPan = pan;
+        for (int o = 0; o < numOscillators; ++o)
+        {
+            prevLevel[o] = stacks[o].level;
+            prevShape[o] = stacks[o].shape;
+            prevCount[o] = stacks[o].count;
+            for (int k = 0; k < stacks[o].count; ++k) prevInc[o][k] = stacks[o].inc[k];
+        }
+        smoothReady = true;
+    }
+    for (int o = 0; o < numOscillators; ++o)
+        if (prevCount[o] != stacks[o].count)   // unison count changed: no ramp for this block
+        {
+            prevCount[o] = stacks[o].count;
+            for (int k = 0; k < stacks[o].count; ++k) prevInc[o][k] = stacks[o].inc[k];
+        }
+    const float invN = 1.0f / (float) numSamples;
+    const float gainCoef = 1.0f - std::exp (-1.0f / (0.0015f * fs));   // ~1.5 ms: turns LFO jumps (saw wrap, square) into soft edges
 
     float g = 0.0f;
     const float mixStep = 1.0f / (0.01f * fs);
@@ -347,12 +370,15 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
     for (int i = 0; i < numSamples; ++i)
     {
         float l = 0.0f, r = 0.0f;
+        const float ramp = (float) (i + 1) * invN;   // 0 -> 1 across the block
 
         for (int o = 0; o < numOscillators; ++o)
         {
             auto& s = stacks[o];
             if (s.count == 0) continue;
 
+            const float level = prevLevel[o] + ramp * (s.level - prevLevel[o]);
+            const float shape = prevShape[o] + ramp * (s.shape - prevShape[o]);
             float ol = 0.0f, orr = 0.0f;
 
             if (s.wave == Piano)
@@ -362,7 +388,7 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
             else if (s.wave == Noise)
             {
                 const float white = random.nextFloat() * 2.0f - 1.0f;
-                const float coeff = 0.05f + 0.95f * (1.0f - s.shape);
+                const float coeff = 0.05f + 0.95f * (1.0f - shape);
                 noiseState[(size_t) o] += coeff * (white - noiseState[(size_t) o]);
                 ol = orr = noiseState[(size_t) o];
             }
@@ -372,19 +398,19 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
                 for (int k = 0; k < s.count; ++k)
                 {
                     const float t = ph[(size_t) k];
-                    const float dt = s.inc[k];
+                    const float dt = prevInc[o][k] + ramp * (s.inc[k] - prevInc[o][k]);
                     float v = 0.0f;
 
                     switch (s.wave)
                     {
                         case Saw:
                         case Supersaw: v = sawWave (t, dt); break;
-                        case Square:   v = pulseWave (t, dt, 0.5f + 0.45f * s.shape); break;
-                        case Sine:     v = std::sin (twoPi * t + s.shape * 1.5f * std::sin (twoPi * t)); break;
+                        case Square:   v = pulseWave (t, dt, 0.5f + 0.45f * shape); break;
+                        case Sine:     v = std::sin (twoPi * t + shape * 1.5f * std::sin (twoPi * t)); break;
                         case Triangle: v = triWave (t); break;
                         case Wavetable:
                         {
-                            const float morph = s.shape * 3.0f;
+                            const float morph = shape * 3.0f;
                             const int seg = juce::jmin (2, (int) morph);
                             const float x = morph - (float) seg;
                             float a, b;
@@ -404,25 +430,32 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
 
                 if (s.wave == Saw || s.wave == Triangle)
                 {
-                    ol  = softSat (ol, s.shape);
-                    orr = softSat (orr, s.shape);
+                    ol  = softSat (ol, shape);
+                    orr = softSat (orr, shape);
                 }
             }
 
-            l += ol * s.level;
-            r += orr * s.level;
+            l += ol * level;
+            r += orr * level;
         }
 
         // ---- filter (coefficients refreshed every 8 samples) ----
         const float fenv = filterEnv.getNextSample();
         lastEnv2 = fenv;
         lastEnv3 = modEnv.getNextSample();
-        if ((i & 7) == 0)
+        float ladderFb = 0.0f;
         {
-            const float oct = baseOct + p.envAmount * 7.0f * fenv * velScale;
+            const float oct = prevBaseOct + ramp * (baseOct - prevBaseOct) + p.envAmount * 7.0f * fenv * velScale;
             const float fc = juce::jlimit (20.0f, maxFc, std::exp2 (oct));
             g = std::tan (juce::MathConstants<float>::pi * fc / fs);
-
+            // The ladder's feedback runs through a one-sample delay, so the amount that makes it
+            // self-oscillate drops as the cutoff rises (4.0 at low cutoff, ~1.2 near Nyquist).
+            // Scale it so Resonance = 100 % is always just below that edge: no squeal at high notes.
+            ladderFb = ladderFeedback * (0.94f / (1.0f + 2.7f * (g / (1.0f + g))));
+        }
+        if ((i & 3) == 0)
+        {
+            const float oct = prevBaseOct + ramp * (baseOct - prevBaseOct) + p.envAmount * 7.0f * fenv * velScale;
             if (p.fltMode == Formant)
             {
                 // the cutoff (and everything that moves it) sweeps through the vowels A - E - I - O - U
@@ -456,7 +489,7 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
                 {
                     // 4-pole ladder: four one-pole stages, saturated feedback from the last one
                     const float G = g / (1.0f + g);
-                    float u = std::tanh (in[c] - ladderFeedback * ladderOut[c]);
+                    float u = std::tanh (in[c] - ladderFb * ladderOut[c]);
                     for (int st = 0; st < 4; ++st)
                     {
                         const float v = (u - ladder[c][st]) * G;
@@ -494,9 +527,22 @@ void Voice::render (float* left, float* right, int numSamples, const VoiceParams
             out[1] += r * dry;
         }
 
-        const float amp = ampEnv.getNextSample() * voiceGain;
-        left[i]  += out[0] * amp * panL;
-        right[i] += out[1] * amp * panR;
+        smoothGain += gainCoef * ((prevGain + ramp * (voiceGain - prevGain)) - smoothGain);
+        const float panNow = prevPan + ramp * (pan - prevPan);
+        const float amp = ampEnv.getNextSample() * smoothGain;
+        left[i]  += out[0] * amp * juce::jmin (1.0f, 1.0f - panNow);
+        right[i] += out[1] * amp * juce::jmin (1.0f, 1.0f + panNow);
+    }
+
+    // this block's targets are the next block's starting points
+    prevGain = voiceGain;
+    prevBaseOct = baseOct;
+    prevPan = pan;
+    for (int o = 0; o < numOscillators; ++o)
+    {
+        prevLevel[o] = stacks[o].level;
+        prevShape[o] = stacks[o].shape;
+        for (int k = 0; k < stacks[o].count; ++k) prevInc[o][k] = stacks[o].inc[k];
     }
 
     if (! ampEnv.isActive())
