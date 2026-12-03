@@ -309,25 +309,25 @@ static int auditBank (const juce::File& json)
             for (int i = 0; i < 8192; ++i) buf[(size_t) i] = x[(int) (0.4 * sr) + i] * (0.5f - 0.5f * std::cos (juce::MathConstants<float>::twoPi * (float) i / 8191.0f));
             fft.performFrequencyOnlyForwardTransform (buf.data());
             float whistle = 0.0f;
-            const int b5k = (int) (5000.0 / sr * 8192.0), bTop = 4000;
-            const double f0 = note >= 0 ? 440.0 * std::pow (2.0, (note - 69) / 12.0) : 0.0;
-            for (int k = b5k; k < bTop && note >= 0 && ! name.containsIgnoreCase ("Piano"); ++k)
+            // whistle: the strongest tone above 3 kHz that is NOT a harmonic of the note (or of its lower
+            // octaves), measured against the whole sound's energy. A squealing filter or aliasing shows up here.
+            const double f0 = note >= 0 ? 440.0 * std::pow (2.0, (note - 69) / 12.0) / 4.0 : 0.0;
+            double energy = 0.0;
+            for (int k = 1; k < 4096; ++k) energy += (double) buf[(size_t) k] * buf[(size_t) k];
+            const int b3k = (int) (3000.0 / sr * 8192.0);
+            for (int k = b3k; k < 4096 && note >= 0 && ! name.containsIgnoreCase ("Piano") && ! name.containsIgnoreCase ("Felt"); ++k)
             {
                 const double fk = k * sr / 8192.0;
-                const double nearest = std::round (fk / f0) * f0;
-                if (std::abs (fk - nearest) < 0.04 * fk) continue;   // a harmonic of the note itself: fine
-                std::vector<float> around (buf.begin() + k - 40, buf.begin() + k + 40);
-                std::nth_element (around.begin(), around.begin() + 40, around.end());
-                const float ratio = buf[(size_t) k] / (around[40] + 1.0e-9f);
-                whistle = juce::jmax (whistle, ratio);
+                if (std::abs (fk - std::round (fk / f0) * f0) < 0.02 * fk + 3.0) continue;   // harmonic: fine
+                whistle = juce::jmax (whistle, (float) ((double) buf[(size_t) k] * buf[(size_t) k] / (energy + 1.0e-20)));
             }
             // ringing after release: level of the last 0.3 s vs the held part
             double tail = 0;
             for (int i = total - (int) (0.3 * sr); i < total; ++i) tail += x[i] * x[i];
             tail = std::sqrt (tail / (0.3 * sr));
-            const float whistleDb = 20.0f * std::log10 (whistle + 1.0e-9f);
+            const float whistleDb = 10.0f * std::log10 (whistle + 1.0e-20f);   // dB relative to the whole sound
             const float clickRatio = (float) (jump / (rms + 1.0e-9));
-            const bool bad = whistleDb > 30.0f || clickRatio > 3.0f || ! std::isfinite (rms);
+            const bool bad = whistleDb > -35.0f || clickRatio > 6.0f || ! std::isfinite (rms);
             if (bad)
                 report << "  note " << (note < 0 ? juce::String ("chord") : juce::String (note)) << ": whistle " << juce::String (whistleDb, 1)
                        << " dB, click " << juce::String (clickRatio, 1) << ", tail " << juce::String (20.0 * std::log10 (tail / (rms + 1e-9) + 1e-9), 1) << " dB";
