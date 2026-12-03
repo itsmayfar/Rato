@@ -263,6 +263,81 @@ static int renderBank (const juce::File& json, const juce::File& dir)
     return 0;
 }
 
+// Audit: every preset of a bank, single notes across the keyboard and a chord, at 48 kHz with the
+// host "playing" at 124 BPM (like FL Studio). Flags whistles (strong narrow tones far above the
+// note's own harmonics), clicks (sample jumps) and sound that keeps ringing after the release.
+static int auditBank (const juce::File& json)
+{
+    constexpr double sr = 48000.0;
+    constexpr int block = 256;
+    auto bank = juce::JSON::parse (json);
+    auto* list = bank["presets"].getArray();
+    if (list == nullptr) return 1;
+    RatoProcessor proc;
+    juce::dsp::FFT fft (13);
+    std::vector<float> win (8192), buf (16384);
+    int flagged = 0;
+    for (const auto& preset : *list)
+    {
+        const auto name = preset["name"].toString();
+        juce::String report;
+        for (int note : { 36, 48, 60, 72, 84, -1 })
+        {
+            proc.prepareToPlay (sr, block);
+            proc.presets.applyPresetData (preset);
+            const int total = (int) (sr * 2.5), offAt = (int) (sr * 1.5);
+            juce::AudioBuffer<float> out (2, total), b (2, block);
+            for (int pos = 0; pos < total; pos += block)
+            {
+                const int n = juce::jmin (block, total - pos);
+                juce::MidiBuffer midi;
+                auto add = [&] (int nn, bool on, int at) { if (at >= pos && at < pos + n) midi.addEvent (on ? juce::MidiMessage::noteOn (1, nn, (juce::uint8) 100) : juce::MidiMessage::noteOff (1, nn), at - pos); };
+                const int chord[] = { 60, 64, 67, 71 };
+                if (note >= 0) { add (note, true, 0); add (note, false, offAt); }
+                else for (int c : chord) { add (c, true, 0); add (c, false, offAt); }
+                b.setSize (2, n, false, false, true);
+                proc.processBlock (b, midi);
+                for (int c = 0; c < 2; ++c) out.copyFrom (c, pos, b, c, 0, n);
+            }
+            const float* x = out.getReadPointer (0);
+            // clicks: largest sample-to-sample jump against the signal level
+            double rms = 0, jump = 0;
+            for (int i = 1; i < offAt; ++i) { rms += x[i] * x[i]; jump = juce::jmax (jump, (double) std::abs (x[i] - x[i - 1])); }
+            rms = std::sqrt (rms / offAt);
+            // whistle: spectrum of the held part, strongest narrow peak above 5 kHz vs the median around it
+            std::fill (buf.begin(), buf.end(), 0.0f);
+            for (int i = 0; i < 8192; ++i) buf[(size_t) i] = x[(int) (0.4 * sr) + i] * (0.5f - 0.5f * std::cos (juce::MathConstants<float>::twoPi * (float) i / 8191.0f));
+            fft.performFrequencyOnlyForwardTransform (buf.data());
+            float whistle = 0.0f;
+            const int b5k = (int) (5000.0 / sr * 8192.0), bTop = 4000;
+            const double f0 = note >= 0 ? 440.0 * std::pow (2.0, (note - 69) / 12.0) : 0.0;
+            for (int k = b5k; k < bTop && note >= 0 && ! name.containsIgnoreCase ("Piano"); ++k)
+            {
+                const double fk = k * sr / 8192.0;
+                const double nearest = std::round (fk / f0) * f0;
+                if (std::abs (fk - nearest) < 0.04 * fk) continue;   // a harmonic of the note itself: fine
+                std::vector<float> around (buf.begin() + k - 40, buf.begin() + k + 40);
+                std::nth_element (around.begin(), around.begin() + 40, around.end());
+                const float ratio = buf[(size_t) k] / (around[40] + 1.0e-9f);
+                whistle = juce::jmax (whistle, ratio);
+            }
+            // ringing after release: level of the last 0.3 s vs the held part
+            double tail = 0;
+            for (int i = total - (int) (0.3 * sr); i < total; ++i) tail += x[i] * x[i];
+            tail = std::sqrt (tail / (0.3 * sr));
+            const float whistleDb = 20.0f * std::log10 (whistle + 1.0e-9f);
+            const float clickRatio = (float) (jump / (rms + 1.0e-9));
+            const bool bad = whistleDb > 30.0f || clickRatio > 3.0f || ! std::isfinite (rms);
+            if (bad)
+                report << "  note " << (note < 0 ? juce::String ("chord") : juce::String (note)) << ": whistle " << juce::String (whistleDb, 1)
+                       << " dB, click " << juce::String (clickRatio, 1) << ", tail " << juce::String (20.0 * std::log10 (tail / (rms + 1e-9) + 1e-9), 1) << " dB";
+        }
+        if (report.isNotEmpty()) { ++flagged; std::printf ("FLAG %s%s\n", name.toRawUTF8(), report.toRawUTF8()); }
+    }
+    std::printf ("AUDIT %s: %d of %d presets flagged\n", json.getFileName().toRawUTF8(), flagged, list->size());
+    return 0;
+}
+
 // Stress test: every preset, random chords, random parameter moves, odd block sizes.
 // Prints one summary line; exit code 1 if any output sample was not finite or above full scale.
 static int stressTest()
@@ -316,6 +391,9 @@ int main (int argc, char** argv)
     if (argc > 3 && juce::String (argv[1]) == "--bank")
         return renderBank (juce::File::getCurrentWorkingDirectory().getChildFile (argv[2]),
                            juce::File::getCurrentWorkingDirectory().getChildFile (argv[3]));
+
+    if (argc > 2 && juce::String (argv[1]) == "--audit")
+        return auditBank (juce::File::getCurrentWorkingDirectory().getChildFile (argv[2]));
 
     if (argc > 1 && juce::String (argv[1]) == "--stress")
         return stressTest();

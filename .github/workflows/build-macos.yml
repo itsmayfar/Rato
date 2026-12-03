@@ -101,6 +101,7 @@ jobs:
           "$S" --stress 2>&1 | tee logs/stress.log
           for b in bank/*.json; do
             n=$(basename "$b" .json)
+            "$S" --audit "$b" 2>&1 | tee "logs/audit-$n.log"
             "$S" --bank "$b" "bankwav/$n" 2>&1 | tee "logs/bank-$n.log"
             mkdir -p "logs/bank/$n"
             for f in bankwav/$n/*.wav; do afconvert -f m4af -d aac -b 192000 "$f" "logs/bank/$n/$(basename "${f%.wav}").m4a"; done
