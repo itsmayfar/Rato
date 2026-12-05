@@ -2,7 +2,7 @@
 
 *Where sound becomes feeling.*
 
-RATO is a 4-oscillator synthesizer for House, Deep House and EDM, with 565 factory presets.
+RATO is a 4-oscillator synthesizer for House, Deep House and EDM, with 445 factory presets.
 Formats: **VST3**, **Audio Unit (AU)** and **Standalone** for macOS 11+ (Apple Silicon and Intel).
 
 ## Engine

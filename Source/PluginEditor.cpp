@@ -584,7 +584,7 @@ void ActivationPanel::paint (juce::Graphics& g)
     if (on)
     {
         r.removeFromTop (14);
-        g.drawText ("All 565 presets and preset saving are unlocked.", r.removeFromTop (20), juce::Justification::centred);
+        g.drawText ("All presets and preset saving are unlocked.", r.removeFromTop (20), juce::Justification::centred);
         const auto mail = license.getEmail();
         if (mail.isNotEmpty())
         {
@@ -594,7 +594,7 @@ void ActivationPanel::paint (juce::Graphics& g)
     }
     else
     {
-        g.drawText (reason.isNotEmpty() ? reason : juce::String ("Enter the license key from your purchase email to unlock all 565 presets."),
+        g.drawText (reason.isNotEmpty() ? reason : juce::String ("Enter the license key from your purchase email to unlock every preset."),
                     r.removeFromTop (22), juce::Justification::centred);
     }
 
