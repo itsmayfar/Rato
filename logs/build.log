@@ -1,0 +1,268 @@
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm:35:
+/Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:61:2: warning: This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [-W#pragma-messages]
+   61 |  JUCE_COMPILER_WARNING ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm:35:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:55:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_core/juce_core.h:215:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_core/system/juce_StandardHeader.h:94:
+/Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_core/system/juce_PlatformDefs.h:286:38: note: expanded from macro 'JUCE_COMPILER_WARNING'
+  286 |  #define JUCE_COMPILER_WARNING(msg)  _Pragma (JUCE_STRINGIFY (message (msg)))
+      |                                      ^
+<scratch space>:45:2: note: expanded from here
+   45 |  message ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm:35:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:187:
+/Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/native/juce_NSViewComponentPeer_mac.mm:1636:23: warning: variable 'target' set but not used [-Wunused-but-set-variable]
+ 1636 |             if (auto* target = findCurrentTextInputTarget())
+      |                       ^
+2 warnings generated.
+In file included from /Users/runner/work/Rato/Rato/Source/SynthVoice.cpp:1:
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |             ~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:36: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                             ~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:57: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                            ~~~~~~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:74: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                                                 ~~~~~~~~ ^  ~
+4 warnings generated.
+In file included from /Users/runner/work/Rato/Rato/Source/PresetBrowser.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.h:3:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:4:
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |             ~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:36: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                             ~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:57: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                            ~~~~~~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:74: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                                                 ~~~~~~~~ ^  ~
+In file included from /Users/runner/work/Rato/Rato/Source/PresetBrowser.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.h:3:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:7:
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:18: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |             ~~~~ ^  ~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:41: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                 ~~~~~~~ ^  ~~~~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:71: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                                           ~~~~~~~~~~~ ^  ~~~~~
+7 warnings generated.
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:4:
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |             ~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:36: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                             ~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:57: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                            ~~~~~~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:74: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                                                 ~~~~~~~~ ^  ~
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:7:
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:18: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |             ~~~~ ^  ~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:41: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                 ~~~~~~~ ^  ~~~~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:71: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                                           ~~~~~~~~~~~ ^  ~~~~~
+7 warnings generated.
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.h:3:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:4:
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |             ~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:36: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                             ~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:57: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                            ~~~~~~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:74: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                                                 ~~~~~~~~ ^  ~
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.h:3:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:7:
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:18: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |             ~~~~ ^  ~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:41: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                 ~~~~~~~ ^  ~~~~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:71: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                                           ~~~~~~~~~~~ ^  ~~~~~
+/Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:101:6: warning: no previous prototype for function 'drawTrackedCentred' [-Wmissing-prototypes]
+  101 | void drawTrackedCentred (juce::Graphics& g, const juce::String& text, const juce::Font& font, juce::Rectangle<float> area)
+      |      ^
+/Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:101:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  101 | void drawTrackedCentred (juce::Graphics& g, const juce::String& text, const juce::Font& font, juce::Rectangle<float> area)
+      | ^
+      | static 
+/Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:281:7: warning: no previous prototype for function 'filterMagnitude' [-Wmissing-prototypes]
+  281 | float filterMagnitude (int mode, float f, float fc, float reso)
+      |       ^
+/Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:281:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  281 | float filterMagnitude (int mode, float f, float fc, float reso)
+      | ^
+      | static 
+9 warnings generated.
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm:35:
+/Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:61:2: warning: This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [-W#pragma-messages]
+   61 |  JUCE_COMPILER_WARNING ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm:35:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:55:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_core/juce_core.h:215:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_core/system/juce_StandardHeader.h:94:
+/Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_core/system/juce_PlatformDefs.h:286:38: note: expanded from macro 'JUCE_COMPILER_WARNING'
+  286 |  #define JUCE_COMPILER_WARNING(msg)  _Pragma (JUCE_STRINGIFY (message (msg)))
+      |                                      ^
+<scratch space>:201:2: note: expanded from here
+  201 |  message ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm:35:
+In file included from /Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:187:
+/Users/runner/work/Rato/Rato/build/_deps/juce-src/modules/juce_gui_basics/native/juce_NSViewComponentPeer_mac.mm:1636:23: warning: variable 'target' set but not used [-Wunused-but-set-variable]
+ 1636 |             if (auto* target = findCurrentTextInputTarget())
+      |                       ^
+2 warnings generated.
+In file included from /Users/runner/work/Rato/Rato/Source/SynthVoice.cpp:1:
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |             ~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:36: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                             ~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:57: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                            ~~~~~~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:74: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                                                 ~~~~~~~~ ^  ~
+4 warnings generated.
+In file included from /Users/runner/work/Rato/Rato/Source/PresetBrowser.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.h:3:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:4:
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |             ~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:36: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                             ~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:57: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                            ~~~~~~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:74: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                                                 ~~~~~~~~ ^  ~
+In file included from /Users/runner/work/Rato/Rato/Source/PresetBrowser.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.h:3:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:7:
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:18: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |             ~~~~ ^  ~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:41: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                 ~~~~~~~ ^  ~~~~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:71: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                                           ~~~~~~~~~~~ ^  ~~~~~
+7 warnings generated.
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:4:
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |             ~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:36: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                             ~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:57: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                            ~~~~~~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:74: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                                                 ~~~~~~~~ ^  ~
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:7:
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:18: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |             ~~~~ ^  ~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:41: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                 ~~~~~~~ ^  ~~~~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:71: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                                           ~~~~~~~~~~~ ^  ~~~~~
+7 warnings generated.
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.h:3:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:4:
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:21: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |             ~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:36: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                             ~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:57: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                            ~~~~~~~~~~~~ ^  ~
+/Users/runner/work/Rato/Rato/Source/SynthVoice.h:57:74: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   57 |         if (attackS != a || decayS != d || sustainLevel != s || releaseS != r)
+      |                                                                 ~~~~~~~~ ^  ~
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:1:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginEditor.h:3:
+In file included from /Users/runner/work/Rato/Rato/Source/PluginProcessor.h:7:
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:18: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |             ~~~~ ^  ~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:41: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                 ~~~~~~~ ^  ~~~~~~~~~~~
+/Users/runner/work/Rato/Rato/Source/FdnReverb.h:38:71: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   38 |         if (size == lastSize && damping == lastDamping && stereoWidth == width)
+      |                                                           ~~~~~~~~~~~ ^  ~~~~~
+/Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:101:6: warning: no previous prototype for function 'drawTrackedCentred' [-Wmissing-prototypes]
+  101 | void drawTrackedCentred (juce::Graphics& g, const juce::String& text, const juce::Font& font, juce::Rectangle<float> area)
+      |      ^
+/Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:101:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  101 | void drawTrackedCentred (juce::Graphics& g, const juce::String& text, const juce::Font& font, juce::Rectangle<float> area)
+      | ^
+      | static 
+/Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:281:7: warning: no previous prototype for function 'filterMagnitude' [-Wmissing-prototypes]
+  281 | float filterMagnitude (int mode, float f, float fc, float reso)
+      |       ^
+/Users/runner/work/Rato/Rato/Source/PluginEditor.cpp:281:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  281 | float filterMagnitude (int mode, float f, float fc, float reso)
+      | ^
+      | static 
+9 warnings generated.
+note: Run script build phase 'Generate CMakeFiles/ZERO_CHECK' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ZERO_CHECK' from project 'RATO')
+note: Run script build phase 'CMake PostBuild Rules' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'RATO_VST3' from project 'RATO')
+note: Run script build phase 'CMake PostBuild Rules' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'RATO_Standalone' from project 'RATO')
+note: Run script build phase 'CMake PostBuild Rules' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'RATO_AU' from project 'RATO')

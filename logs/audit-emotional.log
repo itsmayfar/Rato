@@ -1,0 +1,3 @@
+FLAG EMO Pain Lead  note 84: whistle -30.1 dB, click 1.1, tail -12.2 dB
+FLAG EMO Scream Of Love Lead  note 84: whistle -32.9 dB, click 1.1, tail -9.4 dB
+AUDIT emotional.json: 2 of 33 presets flagged
